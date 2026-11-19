@@ -117,7 +117,16 @@ export const submitForChecks = async (req: PublishRequest): Promise<string> => {
   const res = await send('check', { method: 'POST', body })
   const reviewed = new URL(res.url)
   if (res.ok && reviewed.pathname.endsWith('/forms/review')) return reviewed.href
-  // The forms panel answers refusals with a plain-text/HTML page.
-  const text = (await res.text()).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/\s*Back\s*$/, '').trim()
+  // The forms panel answers refusals with an HTML page; its message is the
+  // red banner (fall back to the page's plain text).
+  const page = await res.text()
+  let text = ''
+  try {
+    const dom = new DOMParser().parseFromString(page, 'text/html')
+    text = dom.querySelector('.banner.bad')?.textContent ?? dom.body.textContent ?? ''
+  } catch {
+    text = page.replace(/<[^>]+>/g, ' ')
+  }
+  text = text.replace(/\s+/g, ' ').trim()
   throw new ChtError(text.slice(0, 400) || `The CHT server answered ${res.status}.`, 'server')
 }
