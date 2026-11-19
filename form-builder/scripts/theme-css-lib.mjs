@@ -117,6 +117,8 @@ export const ACCENT_GEN = [
   { id: 'teal', anchor: '#0d9488' },
   { id: 'amber', anchor: '#f59e0b', contrast: 'var(--p-surface-900)' },
   { id: 'rose', anchor: '#e11d48' },
+  // Satoru Foundation brand olive (satorufoundation.org).
+  { id: 'satoru', anchor: '#5e6f47' },
 ]
 
 /** Effective primary-500 each accent renders (for cross-checking the swatch). */

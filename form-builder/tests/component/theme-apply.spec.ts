@@ -94,7 +94,7 @@ describe('applyTheme', () => {
     expect(root.dataset.ffTheme).toBe('dark')
     expect(root.dataset.ffAccent).toBe('blue')
     expect(metaContent('color-scheme')).toBe('dark')
-    expect(metaContent('theme-color')).toBe('#0f172a')
+    expect(metaContent('theme-color')).toBe('#1e2b26')
   })
 
   it('renders the blue default accent hex in light', () => {

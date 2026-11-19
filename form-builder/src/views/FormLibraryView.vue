@@ -61,7 +61,7 @@ const importVisible = ref(false)
 const centralVisible = ref(false)
 const chtOpenVisible = ref(false)
 const inCht = chtEnabled()
-const logoUrl = `${import.meta.env.BASE_URL}favicon.svg`
+const logoUrl = `${import.meta.env.BASE_URL}satoru-mark.png`
 const newFormVisible = ref(false)
 
 const openNewFormDialog = (): void => {
@@ -523,7 +523,9 @@ const languageBadge = (record: FormRecord): string =>
 
 .library-logo {
   flex-shrink: 0;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
 }
 
 .library-empty-actions {
@@ -536,7 +538,18 @@ const languageBadge = (record: FormRecord): string =>
 .library-title h1 {
   margin: 0;
   white-space: nowrap;
+  color: var(--odk-primary-text-color);
   font-size: var(--odk-heading-font-size);
+}
+
+.library-title h1::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: var(--satoru-gold, #ecc750);
 }
 
 .library-subtitle {

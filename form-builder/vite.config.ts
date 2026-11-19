@@ -36,8 +36,8 @@ export default defineConfig({
         short_name: 'Form Builder',
         description: pkg.description,
         display: 'standalone',
-        theme_color: '#0f766e',
-        background_color: '#ffffff',
+        theme_color: '#5e6f47',
+        background_color: '#f4f6f0',
         start_url: '.',
         scope: '.',
         icons: [

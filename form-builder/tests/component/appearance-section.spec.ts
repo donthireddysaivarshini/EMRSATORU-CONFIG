@@ -80,8 +80,8 @@ describe('SettingsView appearance section', () => {
     const wrapper = mountView(pinia)
 
     // Default accent stays until a swatch is chosen.
-    expect(ui.accent).toBe('teal')
-    expect(findTestId(wrapper, 'accent-swatch-teal').attributes('aria-pressed')).toBe('true')
+    expect(ui.accent).toBe('satoru')
+    expect(findTestId(wrapper, 'accent-swatch-satoru').attributes('aria-pressed')).toBe('true')
 
     await findTestId(wrapper, 'accent-swatch-blue').trigger('click')
     await nextTick()

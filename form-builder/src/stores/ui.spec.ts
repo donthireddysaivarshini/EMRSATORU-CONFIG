@@ -95,10 +95,10 @@ describe('ui store theme + accent persistence', () => {
     expect(ui.accent).toBe('rose')
   })
 
-  it("defaults to 'system' / 'teal' when storage is missing", () => {
+  it("defaults to 'system' / 'satoru' when storage is missing", () => {
     const ui = useUiStore()
     expect(ui.theme).toBe('system')
-    expect(ui.accent).toBe('teal')
+    expect(ui.accent).toBe('satoru')
   })
 
   it('falls back to defaults when the persisted theme/accent are invalid', () => {
@@ -107,7 +107,7 @@ describe('ui store theme + accent persistence', () => {
 
     const ui = useUiStore()
     expect(ui.theme).toBe('system')
-    expect(ui.accent).toBe('teal')
+    expect(ui.accent).toBe('satoru')
   })
 
   it('discards a persisted theme/accent on a version mismatch', () => {
@@ -116,7 +116,7 @@ describe('ui store theme + accent persistence', () => {
 
     const ui = useUiStore()
     expect(ui.theme).toBe('system')
-    expect(ui.accent).toBe('teal')
+    expect(ui.accent).toBe('satoru')
   })
 })
 

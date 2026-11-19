@@ -33,7 +33,7 @@ export * from './constants'
 
 const ACCENT_HEX = Object.fromEntries(ACCENTS.map((a) => [a.id, a.hex500])) as Record<AccentId, string>
 /** Dark chrome surface (slate-900) — the browser-UI theme-color while dark. */
-const DARK_THEME_COLOR = '#0f172a'
+const DARK_THEME_COLOR = '#1e2b26'
 
 /** Minimal reactive shape this controller reads from the ui store. */
 interface ThemeSource {

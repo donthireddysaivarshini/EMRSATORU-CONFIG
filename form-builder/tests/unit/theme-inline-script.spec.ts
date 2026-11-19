@@ -56,9 +56,9 @@ describe('no-FOUC inline theme bootstrap', () => {
   })
 
   it('uses the same dark theme-color as the runtime controller', () => {
-    // src/theme/index.ts hard-codes DARK_THEME_COLOR = '#0f172a'; the inline
+    // src/theme/index.ts hard-codes DARK_THEME_COLOR = '#1e2b26'; the inline
     // script must match so the pre-paint browser-chrome colour agrees.
-    expect(inlineScript).toContain('#0f172a')
+    expect(inlineScript).toContain('#1e2b26')
   })
 
   it('version-gates the persisted blob like the ui store (STORAGE_VERSION 1)', () => {

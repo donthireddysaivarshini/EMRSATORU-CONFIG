@@ -17,6 +17,8 @@ import '@/styles/generated/theme-accents-aa.css'
 import '@/styles/generated/theme-contrast-accents.css'
 import '@/styles/builder-dark.css'
 import '@/styles/builder-contrast.css'
+// Satoru Foundation colours — must stay after the theme files above.
+import '@/styles/satoru-brand.css'
 
 import { createPinia } from 'pinia'
 import PrimeVue from 'primevue/config'

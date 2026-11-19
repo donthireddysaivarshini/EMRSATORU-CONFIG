@@ -15,7 +15,7 @@ export type ResolvedScheme = 'light' | 'dark'
 export const THEME_SCHEMES: readonly ThemeScheme[] = ['light', 'dark', 'system']
 export const DEFAULT_THEME: ThemeScheme = 'system'
 
-export type AccentId = 'blue' | 'purple' | 'green' | 'teal' | 'amber' | 'rose'
+export type AccentId = 'blue' | 'purple' | 'green' | 'teal' | 'amber' | 'rose' | 'satoru'
 
 export interface AccentDef {
   id: AccentId
@@ -42,10 +42,12 @@ export const ACCENTS: readonly AccentDef[] = [
   { id: 'teal', hex500: '#0d9488' },
   { id: 'amber', hex500: '#f59e0b' },
   { id: 'rose', hex500: '#e11d48' },
+  // Satoru Foundation brand olive.
+  { id: 'satoru', hex500: '#5e6f47' },
 ]
 
 export const ACCENT_IDS: readonly AccentId[] = ACCENTS.map((a) => a.id)
-export const DEFAULT_ACCENT: AccentId = 'teal'
+export const DEFAULT_ACCENT: AccentId = 'satoru'
 
 export const isThemeScheme = (value: unknown): value is ThemeScheme =>
   typeof value === 'string' && (THEME_SCHEMES as readonly string[]).includes(value)
