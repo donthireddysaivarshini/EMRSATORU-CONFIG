@@ -1,4 +1,4 @@
-# only scripts/, forms/app/, translations/ and tests/forms/ are copied into the image
+# only scripts/, forms/app/, translations/, tests/forms/ and form-builder/ are copied into the image
 .git
 .venv
 .snapshots
@@ -6,3 +6,6 @@ backups
 out
 **/node_modules
 **/__pycache__
+form-builder/dist
+form-builder/coverage
+form-builder/test-results

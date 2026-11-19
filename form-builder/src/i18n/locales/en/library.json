@@ -1,0 +1,105 @@
+{
+  "library": {
+    "header": {
+      "title": "Satoru Form Builder",
+      "subtitle": "Forms are stored in this browser only — nothing leaves your device.",
+      "importForm": "Import form",
+      "newForm": "New form"
+    },
+    "empty": {
+      "title": "No forms yet",
+      "hint": "Create a new form to get started."
+    },
+    "card": {
+      "separator": "·",
+      "version": "v{version}",
+      "questionCount": "{count} question | {count} questions",
+      "languagesTitle": "Languages: {languages}",
+      "updated": "Edited {date}",
+      "actionsFor": "Actions for {title}"
+    },
+    "menu": {
+      "rename": "Rename",
+      "duplicate": "Duplicate",
+      "saveTemplate": "Save as template"
+    },
+    "toast": {
+      "duplicated": "Form duplicated",
+      "templateSaved": "Template saved",
+      "templateSavedDetail": "{name} — find it under New form."
+    },
+    "newFormDialog": {
+      "header": "New form",
+      "formTitle": "Form title",
+      "placeholder": "e.g. Household Survey",
+      "create": "Create",
+      "blankTitle": "Blank form",
+      "blankDescription": "Start from an empty canvas.",
+      "galleryLabel": "Or start from a template",
+      "localTag": "Local",
+      "allTemplates": "All templates",
+      "deleteLocal": "Delete template {title}",
+      "createHint": "Enter a form title to enable Create — picking a starting point above suggests one.",
+      "loadFailed": "The template could not be loaded.",
+      "deleteLocalConfirmHeader": "Delete template",
+      "deleteLocalConfirmMessage": "Delete \"{title}\"? This cannot be undone.",
+      "editLocal": "Edit template {title}",
+      "editHeader": "Edit template",
+      "editName": "Name",
+      "editDescription": "Description",
+      "editContentHint": "Editing changes the name and description only. To update the form itself, open a form and use Save as template → Replace.",
+      "hideStarter": "Hide starter template {title}",
+      "unhideStarter": "Restore starter template {title}",
+      "hiddenStarters": "Hidden starters ({count})",
+      "restoreAllStarters": "Restore all"
+    },
+    "templates": {
+      "householdSurvey": {
+        "title": "Household survey",
+        "description": "Roster-based household questionnaire: demographics, dwelling and water access, with a repeat for household members. Bilingual English/French."
+      },
+      "individualRegistration": {
+        "title": "Individual registration",
+        "description": "Register one person per submission: identity, demographics, contact details and consent. Bilingual English/French."
+      },
+      "siteMonitoringVisit": {
+        "title": "Site monitoring visit",
+        "description": "Field-visit checklist with GPS location, observations and conditional follow-up questions. Bilingual English/French."
+      },
+      "feedbackSatisfaction": {
+        "title": "Feedback & satisfaction",
+        "description": "Short anonymous feedback questionnaire with satisfaction scales and open comments. Bilingual English/French."
+      }
+    },
+    "saveTemplateDialog": {
+      "header": "Save as template",
+      "name": "Template name",
+      "description": "Description",
+      "note": "Templates are stored in this browser. Attachments are not included.",
+      "save": "Save template",
+      "existsWarning": "A template named \"{title}\" already exists.",
+      "collisionHint": "This name is already taken — choose Replace or Save a copy below.",
+      "replace": "Replace",
+      "saveCopy": "Save a copy"
+    },
+    "renameDialog": {
+      "header": "Rename form",
+      "formTitle": "Form title",
+      "rename": "Rename"
+    },
+    "deleteConfirm": {
+      "header": "Delete form",
+      "message": "Delete \"{title}\" and its attachments? This cannot be undone."
+    },
+    "workspace": {
+      "exportArchive": "Export archive"
+    },
+    "footer": {
+      "version": "Satoru Form Builder v{version}",
+      "storagePersistent": "Storage: persistent",
+      "storageHint": "Storage may be cleared under pressure —",
+      "storageHintAction": "export a workspace backup",
+      "storageHintDismiss": "Dismiss storage hint"
+    }
+  }
+}

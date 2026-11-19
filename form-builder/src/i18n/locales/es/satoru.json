@@ -1,0 +1,48 @@
+{
+  "satoru": {
+    "open": {
+      "button": "Abrir desde CHT",
+      "title": "Abrir un formulario desde CHT",
+      "intro": "Estos son los formularios activos en este servidor CHT. Abrir uno lo copia en el editor; nada cambia en CHT hasta que publique.",
+      "search": "Buscar formularios",
+      "loading": "Cargando formularios desde CHT…",
+      "empty": "No se encontraron formularios.",
+      "reports": "ningún informe | 1 informe | {count} informes",
+      "archived": "Archivado",
+      "openDraft": "Abrir mi borrador",
+      "reloadLive": "Cargar versión activa",
+      "open": "Abrir",
+      "failed": "No se pudo abrir este formulario."
+    },
+    "publish": {
+      "button": "Publicar en CHT",
+      "tooltip": "Comprobar este formulario y enviarlo a CHT",
+      "title": "Publicar en CHT",
+      "step1": "El formulario se convierte y se comprueba en el servidor (conversión CHT, validación, pruebas de puntuación).",
+      "step2": "Verá cada comprobación en una página de revisión.",
+      "step3": "Nada se activa hasta que pulse Publicar allí. La versión actual se guarda en el historial y se puede restaurar.",
+      "loading": "Comprobando lo que hay en CHT…",
+      "badId": "\"{id}\" no sirve como identificador de CHT. En los ajustes del formulario, use minúsculas, números y _ (p. ej. hearing_screening).",
+      "hasErrors": "Corrija primero el problema de este formulario. | Corrija primero los {count} problemas de este formulario.",
+      "replaceTitle": "Reemplaza el formulario activo \"{title}\"",
+      "replaceHint": "Identificador {id}. Sin informes todavía. | Identificador {id}. 1 informe — los informes existentes conservan sus datos. | Identificador {id}. {count} informes — los informes existentes conservan sus datos.",
+      "newTitle": "Formulario nuevo",
+      "newHint": "Se añadirá a CHT como {id}.",
+      "formTitle": "Título que se muestra en CHT",
+      "filledFor": "Se rellena para",
+      "forPerson": "Una persona",
+      "forPlace": "Un lugar",
+      "cancel": "Cancelar",
+      "send": "Comprobar y revisar",
+      "failed": "No se pudo enviar el formulario a CHT.",
+      "noLink": "Este formulario no está vinculado a un participante, así que CHT no sabrá para quién se rellenó.",
+      "linkButton": "Vincular a un participante",
+      "undoLink": "Vincular a un participante",
+      "undoVersion": "Nuevo número de versión"
+    },
+    "brand": {
+      "name": "Satoru Form Builder",
+      "tagline": "Cree formularios de evaluación con puntuación automática y publíquelos en CHT."
+    }
+  }
+}

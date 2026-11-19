@@ -1,0 +1,60 @@
+{
+  "importExport": {
+    "import": {
+      "header": "Import a form",
+      "dropHint": "Drop an XForm (.xml), XLSForm (.xlsx) or form ZIP bundle here",
+      "readAs": "— read as {kind}.",
+      "kindXlsform": "XLSForm",
+      "kindXform": "XForm XML",
+      "fixAndRetry": "Fix these errors in the source file and try again.",
+      "confirm": "Import",
+      "confirmAnyway": "Import anyway",
+      "collision": "A form with ID \"{formId}\" already exists in your library.",
+      "copy": "Import as copy",
+      "replace": "Replace existing",
+      "collisionTitle": "Replace form?",
+      "replaceConfirm": "This overwrites \"{name}\" with the imported form. Its attachments are replaced too.",
+      "replaceAccept": "Replace",
+      "landFailed": "Could not import the form: {error}"
+    },
+    "export": {
+      "moreOptions": "More export options",
+      "primaryXform": "Export · XForm",
+      "primaryXlsform": "Export · XLSForm",
+      "primaryZipXform": "Export · ZIP (XForm)",
+      "primaryZipXlsform": "Export · ZIP (XLSForm)",
+      "xformItem": "XForm XML",
+      "xlsformItem": "XLSForm (.xlsx)",
+      "zipXformItem": "ZIP · XForm XML + attachments",
+      "zipXlsformItem": "ZIP · XLSForm + attachments",
+      "blockedSummary": "Fix errors before exporting",
+      "blockedDetail": "The form has validation errors — see the Problems panel.",
+      "warningSummary": "Export warning",
+      "summaryBlocked": "1 problem blocks export | {count} problems block export",
+      "summaryReady": "Ready · no warnings | Ready · 1 warning | Ready · {count} warnings",
+      "summaryUntranslated": "1 untranslated | {count} untranslated",
+      "summarySeparator": " · "
+    },
+    "workspaceArchive": {
+      "dialogTitle": "Import workspace",
+      "dropHint": "Drop a workspace archive (.formforge.zip) here",
+      "summary": "— {found} {problems}",
+      "formsFound": "no forms found. | 1 form found. | {count} forms found.",
+      "attachmentCount": "no attachments | 1 attachment | {count} attachments",
+      "importButton": "Import",
+      "importButtonCount": "Import 1 form | Import {count} forms",
+      "importedSummary": "Workspace imported",
+      "importedDetail": "1 form imported | {count} forms imported",
+      "templatesImportedPart": "1 template restored | {count} templates restored",
+      "templatesSkippedPart": "1 already present | {count} already present",
+      "importIssueSummary": "Import warning",
+      "centralSummary": "Also restores {servers} and {targets}.",
+      "serverCount": "no Central servers | 1 Central server | {count} Central servers",
+      "targetCount": "no publish targets | 1 publish target | {count} publish targets",
+      "includesCredentials": "This backup includes saved Central passwords — they'll be restored if this workspace has no vault yet.",
+      "includesPreferences": "Also restores your app preferences (theme, language, layout).",
+      "preferencesRestored": "App preferences restored",
+      "includesTemplates": "Also restores 1 saved template. | Also restores {count} saved templates."
+    }
+  }
+}

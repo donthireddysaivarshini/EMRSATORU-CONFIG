@@ -1,0 +1,105 @@
+{
+  "library": {
+    "header": {
+      "title": "Satoru Form Builder",
+      "subtitle": "Los formularios se almacenan solo en este navegador; nada sale de su dispositivo.",
+      "importForm": "Importar formulario",
+      "newForm": "Nuevo formulario"
+    },
+    "empty": {
+      "title": "Aún no hay formularios",
+      "hint": "Cree un nuevo formulario para comenzar."
+    },
+    "card": {
+      "separator": "·",
+      "version": "v{version}",
+      "questionCount": "{count} pregunta | {count} preguntas",
+      "languagesTitle": "Idiomas: {languages}",
+      "updated": "Editado el {date}",
+      "actionsFor": "Acciones para {title}"
+    },
+    "menu": {
+      "rename": "Renombrar",
+      "duplicate": "Duplicar",
+      "saveTemplate": "Guardar como plantilla"
+    },
+    "toast": {
+      "duplicated": "Formulario duplicado",
+      "templateSaved": "Plantilla guardada",
+      "templateSavedDetail": "{name} — encuéntrelo bajo Nuevo formulario."
+    },
+    "newFormDialog": {
+      "header": "Nuevo formulario",
+      "formTitle": "Título del formulario",
+      "placeholder": "ej. Encuesta de hogares",
+      "create": "Crear",
+      "blankTitle": "Formulario en blanco",
+      "blankDescription": "Comenzar desde un lienzo vacío.",
+      "galleryLabel": "O comenzar con una plantilla",
+      "localTag": "Local",
+      "allTemplates": "Todas las plantillas",
+      "deleteLocal": "Eliminar la plantilla {title}",
+      "createHint": "Escriba un título de formulario para habilitar «Crear» — elegir un punto de partida arriba sugiere uno.",
+      "loadFailed": "No se pudo cargar la plantilla.",
+      "deleteLocalConfirmHeader": "Eliminar plantilla",
+      "deleteLocalConfirmMessage": "¿Eliminar \"{title}\"? Esta acción no se puede deshacer.",
+      "editLocal": "Editar la plantilla {title}",
+      "editHeader": "Editar plantilla",
+      "editName": "Nombre",
+      "editDescription": "Descripción",
+      "editContentHint": "La edición solo cambia el nombre y la descripción. Para actualizar el formulario en sí, abra un formulario y use Guardar como plantilla → Reemplazar.",
+      "hideStarter": "Ocultar la plantilla inicial {title}",
+      "unhideStarter": "Restaurar la plantilla inicial {title}",
+      "hiddenStarters": "Plantillas iniciales ocultas ({count})",
+      "restoreAllStarters": "Restaurar todas"
+    },
+    "templates": {
+      "householdSurvey": {
+        "title": "Encuesta de hogares",
+        "description": "Cuestionario de hogar basado en un listado de miembros: demografía, vivienda y acceso al agua, con un grupo repetible para los miembros del hogar. Bilingüe inglés/francés."
+      },
+      "individualRegistration": {
+        "title": "Registro individual",
+        "description": "Registra una persona por envío: identidad, demografía, datos de contacto y consentimiento. Bilingüe inglés/francés."
+      },
+      "siteMonitoringVisit": {
+        "title": "Visita de monitoreo de sitio",
+        "description": "Lista de verificación para visita de campo con ubicación GPS, observaciones y preguntas de seguimiento condicionales. Bilingüe inglés/francés."
+      },
+      "feedbackSatisfaction": {
+        "title": "Comentarios y satisfacción",
+        "description": "Cuestionario breve y anónimo con escalas de satisfacción y comentarios abiertos. Bilingüe inglés/francés."
+      }
+    },
+    "saveTemplateDialog": {
+      "header": "Guardar como plantilla",
+      "name": "Nombre de la plantilla",
+      "description": "Descripción",
+      "note": "Las plantillas se almacenan en este navegador. Los adjuntos no se incluyen.",
+      "save": "Guardar plantilla",
+      "existsWarning": "Ya existe una plantilla llamada \"{title}\".",
+      "collisionHint": "Este nombre ya está en uso — elija Reemplazar o Guardar una copia a continuación.",
+      "replace": "Reemplazar",
+      "saveCopy": "Guardar una copia"
+    },
+    "renameDialog": {
+      "header": "Renombrar formulario",
+      "formTitle": "Título del formulario",
+      "rename": "Renombrar"
+    },
+    "deleteConfirm": {
+      "header": "Eliminar formulario",
+      "message": "¿Eliminar \"{title}\" y sus adjuntos? Esta acción no se puede deshacer."
+    },
+    "workspace": {
+      "exportArchive": "Exportar archivo"
+    },
+    "footer": {
+      "version": "Satoru Form Builder v{version}",
+      "storagePersistent": "Almacenamiento: persistente",
+      "storageHint": "El almacenamiento puede borrarse si el dispositivo se queda sin espacio —",
+      "storageHintAction": "exporte una copia de seguridad del espacio de trabajo",
+      "storageHintDismiss": "Descartar el aviso de almacenamiento"
+    }
+  }
+}

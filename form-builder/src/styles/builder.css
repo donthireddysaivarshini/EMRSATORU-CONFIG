@@ -1,0 +1,317 @@
+/*
+ * Builder chrome styles. Everything derives from the --odk-* / --p-* tokens
+ * so the app reads as one product with the ODK Web Forms preview.
+ * Builder-only variables are namespaced --builder-*.
+ */
+
+:root {
+  --builder-header-height: 56px;
+  --builder-panel-bg: var(--odk-light-background-color);
+  --builder-panel-border: 1px solid var(--odk-border-color);
+  --builder-canvas-bg: var(--odk-muted-background-color);
+
+  /* Micro-spacing one step below --odk-spacing-s (5px): the web-forms token
+   * scale has no "xs", so tight stacked labels / icon gaps use this. */
+  --builder-spacing-xs: 4px;
+
+  /* Panel sizing (runtime values are set inline by the editor from the ui store). */
+  --builder-palette-width: 250px;
+  --builder-properties-width: 360px;
+  --builder-preview-width: 420px;
+  --builder-properties-rail-width: 44px;
+  --builder-canvas-min-width: 360px;
+  --builder-split-handle-size: 6px;
+
+  /* Preview device presets (content width inside the pane). */
+  --builder-preview-content-phone: 360px;
+  --builder-preview-content-tablet: 768px;
+
+  /* Overlay drawer chrome (raw values live here — builder.css is the
+   * builder's token definition file). */
+  --builder-scrim-bg: rgba(20, 66, 90, 0.28);
+  --builder-drawer-shadow: 4px 0 16px rgba(20, 66, 90, 0.18);
+  --builder-card-shadow: 0 2px 12px rgba(20, 66, 90, 0.18);
+
+  /* Question-category accents (hex fallbacks follow the existing
+   * var(--p-orange-500, #f97316) pattern for Aura base primitives). */
+  --builder-cat-input: var(--p-sky-600, #0284c7);
+  --builder-cat-input-tint: var(--p-sky-50, #f0f9ff);
+  --builder-cat-select: var(--p-violet-600, #7c3aed);
+  --builder-cat-select-tint: var(--p-violet-50, #f5f3ff);
+  --builder-cat-datetime: var(--p-teal-600, #0d9488);
+  --builder-cat-datetime-tint: var(--p-teal-50, #f0fdfa);
+  --builder-cat-media: var(--p-rose-600, #e11d48);
+  --builder-cat-media-tint: var(--p-rose-50, #fff1f2);
+  --builder-cat-location: var(--p-green-600, #16a34a);
+  --builder-cat-location-tint: var(--p-green-50, #f0fdf4);
+  --builder-cat-display: var(--p-slate-500, #64748b);
+  --builder-cat-display-tint: var(--p-slate-50, #f8fafc);
+  --builder-cat-structure: var(--p-primary-500, #3e9fcc);
+  --builder-cat-structure-tint: var(--p-primary-50, #e9f8ff);
+  --builder-cat-meta: var(--p-gray-500, #6b7280);
+  --builder-cat-meta-tint: var(--p-gray-50, #f9fafb);
+
+  /* Motion storyboard — every transition in builder chrome reads these tokens;
+   * no literal durations/curves in component CSS. Four beats:
+   *   xs  80ms — micro feedback: hover tints, press states, tiny fade-outs
+   *   s  120ms — small moves: chevrons, pane fades, item + overlay exits
+   *   m  160ms — standard entrances: dialogs, popovers, list items, route enter
+   *   l  200ms — large surfaces: drawers, panel folds, toasts. Hard ceiling for
+   *              exits: e2e toBeHidden assertions race anything slower.
+   *   flash 900ms — one-shot attention pulse (just-added canvas card)
+   * Curves: standard = in-place property changes; enter = decelerate in;
+   * exit = accelerate out; pop = ~5% transform overshoot — transform-only,
+   * never opacity (overshot opacity clips).
+   * Reduced motion: the global media block below zeroes every duration
+   * app-wide — tokens need no reduced variants of their own. */
+  --builder-motion-duration-xs: 80ms;
+  --builder-motion-duration-s: 120ms;
+  --builder-motion-duration-m: 160ms;
+  --builder-motion-duration-l: 200ms;
+  --builder-motion-duration-flash: 900ms;
+  --builder-motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --builder-motion-ease-enter: cubic-bezier(0.16, 0.84, 0.28, 1);
+  --builder-motion-ease-exit: cubic-bezier(0.55, 0, 0.85, 0.36);
+  --builder-motion-ease-pop: cubic-bezier(0.3, 1.4, 0.45, 1);
+
+  /* Attention-flash tint pair (canvas just-added card, preview follow flash).
+     Translucent primary mix, not the raw --p-primary-50 light-scale token —
+     the dark theme never remaps that scale, so an opaque light tint would
+     flash near-white on dark surfaces. */
+  --builder-flash-tint: color-mix(in srgb, var(--p-primary-500, #3e9fcc) 16%, transparent);
+  --builder-flash-ring: color-mix(in srgb, var(--p-primary-500, #3e9fcc) 40%, transparent);
+}
+
+/*
+ * Accent-independent WCAG AA text-contrast remaps (normal/light mode; dark's
+ * own passing values live in builder-dark.css / the generated theme-dark.css).
+ * PrimeVue's runtime `:root {}` injection and odk-tokens.css's own `:root {}`
+ * block both sit at specificity (0,1,0) — scoping to the `data-ff-theme`
+ * attribute (always present, see src/theme/index.ts's `root.dataset.ffTheme =
+ * resolved`) bumps these to (0,2,0) so they win regardless of import order,
+ * same trick builder-dark.css/builder-contrast.css use for their compound
+ * selectors. This selector matches BOTH schemes, but every token below also
+ * has a same-specificity dark remap that sits later in main.ts's import
+ * order (builder-dark.css) or is the generated theme-dark.css's own default —
+ * either way the dark rule wins its own cascade tie, so nothing here needs a
+ * `[data-ff-theme='light']` qualifier. See
+ * docs/specs/2026-07-23-1748-a11y-wcag-aa-remediation/.
+ */
+:root[data-ff-theme] {
+  /* --odk-muted-text-color (surface-500) cleared white (4.76:1) and the
+   * raised #f8fafc surface (4.55:1) but fell just under the 4.5:1 floor on
+   * the #f8f8f8 template-card background (4.48:1); --odk-light-muted-text-
+   * color (surface-400) failed all three (≤2.56:1). surface-500 is the only
+   * step between the two and it doesn't clear #f8f8f8 either, so there is no
+   * scale step left for a second, lighter-but-still-passing tier — both
+   * collapse onto surface-600 (≥7.1:1 against all three) rather than ship a
+   * "light muted" tier that stays under the floor. */
+  --odk-muted-text-color: var(--p-surface-600);
+  --odk-light-muted-text-color: var(--p-surface-600);
+
+  /* ProblemsButton "Ready" chip (severity="success" text): the runtime
+   * green-500 default is 2.27:1 on white. green-700 clears 4.5:1 (5.02:1).
+   * Dark already passes via its own green-400 remap in the generated
+   * theme-dark.css, which wins the cascade tie there (later import, same
+   * specificity) — untouched. */
+  --p-button-text-success-color: var(--p-green-700);
+
+  /* ConditionBuilder's SelectButton unchecked label: surface-500 is 4.34:1 on
+   * its surface-100 track, just under the floor; surface-600 clears it
+   * (6.92:1). Dark's surface-400-on-surface-950 pairing already passes
+   * (~7.87:1) via theme-dark.css and is untouched. */
+  --p-togglebutton-color: var(--p-surface-600);
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--odk-font-family);
+  font-size: var(--odk-base-font-size);
+  color: var(--odk-text-color);
+  background: var(--odk-base-background-color);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* While a panel split-handle is being dragged. */
+body.is-panel-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+/* Match web-forms' focus treatment so focus rings are consistent app-wide.
+ * Deliberately `outline`, never `box-shadow` — the UA strips box-shadow-only
+ * focus rings under forced-colors (Windows Contrast Themes), but preserves
+ * an actual `outline` (confirmed in the high-contrast-mode forced-colors
+ * audit; see src/styles/builder-contrast.css for the thicker, fixed-colour
+ * variant under this app's own High contrast setting). */
+:focus-visible {
+  outline: 1px solid var(--p-primary-500, #3e9fcc);
+  outline-offset: 1px;
+}
+
+/* Full-viewport application: panels scroll internally, never the page. */
+#app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+a {
+  color: var(--odk-primary-text-color);
+}
+
+h1, h2, h3, h4 {
+  font-weight: 500;
+  color: var(--odk-text-color);
+}
+
+/*
+ * Question-category icon accents. Every palette/help-reference/help-drawer
+ * type icon carries a cat-<category> class (registry categories); these color
+ * the icon to match. One unscoped definition shared by all three, next to the
+ * --builder-cat-* vars it reads. Registry category keys map one-to-one.
+ * (The tinted .type-chip.cat-* variant lives in TreeNodeCard and is separate.)
+ */
+i.cat-input { color: var(--builder-cat-input); }
+i.cat-select { color: var(--builder-cat-select); }
+i.cat-datetime { color: var(--builder-cat-datetime); }
+i.cat-media { color: var(--builder-cat-media); }
+i.cat-location { color: var(--builder-cat-location); }
+i.cat-display { color: var(--builder-cat-display); }
+i.cat-structure { color: var(--builder-cat-structure); }
+i.cat-meta { color: var(--builder-cat-meta); }
+
+/*
+ * Shared "?" help-affordance look for the contextual triggers — the
+ * GuideTrigger <button> and the HelpPopover <span>. Each component keeps its
+ * own element and a11y semantics; this carries only the visual treatment
+ * (muted icon that brightens on hover/focus). One definition, no duplication.
+ */
+.help-trigger-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--odk-light-muted-text-color);
+  font-size: var(--odk-hint-font-size);
+  vertical-align: middle;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.help-trigger-icon:hover,
+.help-trigger-icon:focus-visible {
+  color: var(--odk-primary-text-color);
+}
+
+/* Rest state for row controls revealed on hover/focus (canvas card actions,
+ * palette info buttons). Opacity-only — display/visibility would drop the
+ * controls from the focus engine and break Tab reaching them. Consumers add
+ * their own reveal selectors (row :hover/:focus-within → opacity: 1). */
+.hover-reveal {
+  opacity: 0;
+  transition: opacity var(--builder-motion-duration-s) var(--builder-motion-ease-standard);
+}
+
+/* No hover on touch: revealed controls stay visible. */
+@media (hover: none) {
+  .hover-reveal {
+    opacity: 1;
+  }
+}
+
+/* All app motion is decorative — drop it app-wide when the user asks for less.
+ * 0.01ms rather than `none` so transitionend still fires and Vue <Transition>
+ * leave hooks never wedge; !important also beats PrimeVue's runtime-injected
+ * literals and Sortable's inline FLIP styles. Delays are zeroed too — the
+ * delayed-visibility fold (PropSection) must drop content from the a11y tree
+ * immediately when nothing is visibly animating. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* French/Spanish header labels run ~30% longer than English, so the editor
+   header's compact treatments (icon-only save indicator + icon-only Central
+   toggle, normally ≤1024px in FormEditorView/AppHeader) must engage earlier
+   for those locales — at 1100–1280px the full French save text otherwise
+   overflows into the undo/redo cluster. Locale arrives on <html lang> via
+   setLocale(). The save text stays in the tree for assistive tech. */
+@media (max-width: 1280px) {
+  html:is([lang='fr'], [lang='es']) .app-header [data-testid='save-indicator'] > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  html:is([lang='fr'], [lang='es']) .app-header [data-testid='central-button'] .p-button-label,
+  html:is([lang='fr'], [lang='es']) .app-header [data-testid='central-zero-state'] .p-button-label {
+    display: none;
+  }
+}
+
+/* Stable modal frame (.ff-stable-dialog): for dialogs whose body content
+   swaps in place (the attachments drill-in preview, the settings tabs).
+   Top-anchored with a fixed-height body so no swap ever resizes or
+   re-centers the frame. Pair with position="top" AND :draggable="false" —
+   PrimeVue's drag-init fires on any header mousedown and zeroes the margin,
+   yanking the dialog. */
+.p-dialog-top .ff-stable-dialog.p-dialog {
+  margin-top: 8vh;
+}
+
+/* position="top" swaps PrimeVue's enter/leave for a slide-from-top; restore
+   the zoom used by every other dialog in the app, on the builder's motion
+   tokens. */
+.p-dialog-top .ff-stable-dialog.p-dialog-enter-active {
+  transition:
+    opacity var(--builder-motion-duration-m) var(--builder-motion-ease-enter),
+    transform var(--builder-motion-duration-m) var(--builder-motion-ease-pop);
+}
+
+.p-dialog-top .ff-stable-dialog.p-dialog-leave-active {
+  transition:
+    opacity var(--builder-motion-duration-s) var(--builder-motion-ease-exit),
+    transform var(--builder-motion-duration-s) var(--builder-motion-ease-exit);
+}
+
+.p-dialog-top .ff-stable-dialog.p-dialog-enter-from {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.p-dialog-top .ff-stable-dialog.p-dialog-leave-to {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+/* Fixed body height: scrolling belongs to the views inside, so pinned rows
+   (upload button, tab bar) stay visible while the content scrolls. */
+.ff-stable-dialog .p-dialog-content {
+  height: min(70vh, 46rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}

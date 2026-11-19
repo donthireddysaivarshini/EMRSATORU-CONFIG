@@ -30,6 +30,7 @@ import argparse
 import hashlib
 import html
 import io
+import json
 import os
 import sys
 import tempfile
@@ -69,7 +70,7 @@ PAGE = """<!doctype html>
  code{{background:#eee;padding:1px 5px;border-radius:3px;font-size:12px}}
 </style></head><body><div class="wrap">
 <h1>Satoru EMR &mdash; Excel exports</h1>
-<div class="sub">Connected to <code>{host}</code> &middot; {ncamps} camps, {nparts} participants, {nreports} assessments &middot; <a href="forms/">Upload / manage forms</a></div>
+<div class="sub">Connected to <code>{host}</code> &middot; {ncamps} camps, {nparts} participants, {nreports} assessments &middot; <a href="forms/">Upload / manage forms</a> &middot; <a href="builder/">Form builder</a></div>
 
 <div class="card">
   <h2>Everyone</h2>
@@ -260,6 +261,28 @@ def same_origin(headers):
     return (urllib.parse.urlsplit(source).hostname or '').lower() == host
 
 
+BUILDER_DIR = os.environ.get('FORM_BUILDER_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'form-builder', 'dist'))
+BUILDER_TYPES = {
+    '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
+    '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
+    '.png': 'image/png', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2',
+    '.ttf': 'font/ttf', '.wasm': 'application/wasm', '.txt': 'text/plain', '.map': 'application/json',
+}
+
+
+def builder_file(rel_path):
+    """(content_type, bytes) for a file of the built form builder, or None.
+    Never serves anything outside BUILDER_DIR."""
+    root = os.path.realpath(BUILDER_DIR)
+    rel = rel_path.lstrip('/') or 'index.html'
+    full = os.path.realpath(os.path.join(root, rel))
+    if not (full == root or full.startswith(root + os.sep)) or not os.path.isfile(full):
+        return None
+    with open(full, 'rb') as f:
+        data = f.read()
+    return BUILDER_TYPES.get(os.path.splitext(full)[1].lower(), 'application/octet-stream'), data
+
+
 def make_handler(url, base_path='', require_login=True, check=None, live_forms=True):
     check = check or (lambda token: lookup_session(url, token))
     panel = forms_panel.Panel(url)
@@ -343,6 +366,17 @@ def make_handler(url, base_path='', require_login=True, check=None, live_forms=T
                 return self._fail('The forms page failed. Ask the admin to check the exports log.')
             self._send(*out)
 
+        def _forms_api(self, parsed, path):
+            try:
+                out = panel.handle_api_get(path[len('/forms'):], urllib.parse.parse_qs(parsed.query),
+                                           auth_cookie(self.headers.get('Cookie')), self.user)
+            except forms_panel.PanelError as exc:
+                return self._send(400, 'application/json', json.dumps({'error': str(exc)}))
+            except Exception as exc:                      # noqa: BLE001
+                sys.stderr.write(f'  FORMS API FAILED: {exc!r}\n')
+                return self._send(500, 'application/json', json.dumps({'error': 'The server could not read CHT. Try again.'}))
+            self._send(*out)
+
         def do_POST(self):
             if not self._allowed():
                 return
@@ -379,8 +413,17 @@ def make_handler(url, base_path='', require_login=True, check=None, live_forms=T
             if not self._allowed():
                 return
             parsed, path = self._route()
+            if path.startswith('/forms/api/'):
+                return self._forms_api(parsed, path)
             if path == '/forms' or path.startswith('/forms/'):
                 return self._forms_get(parsed, path)
+            if path == '/builder':
+                return self._redirect(f'{base_path}/builder/')
+            if path.startswith('/builder/'):
+                found = builder_file(path[len('/builder'):])
+                if found is None:
+                    return self.send_error(404)
+                return self._send(200, *found)
             if path in ('/', ''):
                 return self._page()
             if path == '/export':

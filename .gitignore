@@ -11,3 +11,8 @@ HANDOVER.md
 
 # form scoring tests
 tests/forms/node_modules/
+
+# visual form builder
+form-builder/node_modules/
+form-builder/dist/
+form-builder/coverage/
