@@ -977,6 +977,8 @@ class Panel:
             forms = []
             for doc in sorted(self.couch.app_forms(), key=lambda d: d['_id']):
                 form_id = doc['_id'][len('form:'):]
+                if not FORM_ID_RE.match(form_id):   # e.g. training:* cards
+                    continue
                 forms.append({
                     'id': form_id,
                     'title': title_text(doc),
