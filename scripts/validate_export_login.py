@@ -124,7 +124,7 @@ def test_http():
 
     built = []
     with mock.patch.object(es, '_snapshot', return_value=([], [], 0)), \
-         mock.patch.object(es.export_emr, 'build_workbook', side_effect=lambda *a: built.append(a) or SystemExit('stub')):
+         mock.patch.object(es.export_emr, 'build_workbook', side_effect=lambda *a, **kw: built.append(a) or SystemExit('stub')):
         srv = serve(fake)
         for path in ('/exports/', '/exports/export?scope=all-workbook', '/exports/nope'):
             st, h, _ = get(srv, path)
