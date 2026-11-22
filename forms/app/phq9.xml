@@ -28,6 +28,7 @@
               <sex/>
               <age/>
               <phone/>
+              <patient_unique_id/>
             </contact>
           </inputs>
           <patient_uuid/>
@@ -35,9 +36,13 @@
           <patient_name/>
           <screened_by/>
           <screened_by_name/>
+          <nims_uid/>
+          <patient_unique_id/>
           <g_participant>
             <consent_confirmed/>
             <patient_name_display/>
+            <display_patient_unique_id/>
+            <missing_patient_unique_id/>
             <assessment_date/>
             <dob/>
           </g_participant>
@@ -180,13 +185,18 @@
       <bind nodeset="/data/inputs/contact/sex" type="string"/>
       <bind nodeset="/data/inputs/contact/age" type="string"/>
       <bind nodeset="/data/inputs/contact/phone" type="string"/>
+      <bind nodeset="/data/inputs/contact/patient_unique_id" type="string"/>
       <bind nodeset="/data/patient_uuid" type="string" calculate="../inputs/contact/_id"/>
       <bind nodeset="/data/patient_id" type="string" calculate="coalesce(../inputs/contact/patient_id, ../inputs/contact/_id)"/>
       <bind nodeset="/data/patient_name" type="string" calculate="../inputs/contact/name"/>
       <bind nodeset="/data/screened_by" type="string" calculate="../inputs/user/contact_id"/>
       <bind nodeset="/data/screened_by_name" type="string" calculate="../inputs/user/name"/>
+      <bind nodeset="/data/nims_uid" type="string" calculate="normalize-space(../inputs/contact/patient_unique_id)"/>
+      <bind nodeset="/data/patient_unique_id" type="string" calculate=" /data/nims_uid "/>
       <bind nodeset="/data/g_participant/consent_confirmed" type="string" required="true()"/>
       <bind nodeset="/data/g_participant/patient_name_display" type="string" required="true()" calculate="if(. = '',  /data/patient_name , .)"/>
+      <bind nodeset="/data/g_participant/display_patient_unique_id" readonly="true()" type="string" relevant=" /data/nims_uid  != ''"/>
+      <bind nodeset="/data/g_participant/missing_patient_unique_id" readonly="true()" type="string" relevant=" /data/nims_uid  = ''"/>
       <bind nodeset="/data/g_participant/assessment_date" type="date" required="true()" calculate="if(. = '', today(), .)" constraint=". &lt;= today()" jr:constraintMsg="Date of assessment cannot be in the future."/>
       <bind nodeset="/data/g_participant/dob" type="date" required="true()" constraint=". &lt;= today()" jr:constraintMsg="Date of birth cannot be in the future."/>
       <bind nodeset="/data/grp_phq9_scale/phq9_q1" type="string" required="true()"/>
@@ -232,6 +242,12 @@
       </select1>
       <input ref="/data/g_participant/patient_name_display">
         <label>Participant Name</label>
+      </input>
+      <input ref="/data/g_participant/display_patient_unique_id">
+        <label> **Patient Unique ID:** <output value=" /data/nims_uid "/></label>
+      </input>
+      <input ref="/data/g_participant/missing_patient_unique_id">
+        <label>**Patient Unique ID not set yet.** Open the participant, choose Edit and fill in year of birth, place of birth and mother's name.</label>
       </input>
       <input ref="/data/g_participant/assessment_date">
         <label>Date of assessment</label>

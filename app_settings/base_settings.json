@@ -3775,6 +3775,7 @@
         "grp_cog5_scale.pmis_flag",
         "grp_cog5_scale.results_summary",
         "grp_cog5_scale.score_pmis_total",
+        "nims_uid",
         "patient_age",
         "patient_education",
         "patient_id",
@@ -4108,6 +4109,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4294,6 +4296,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4418,6 +4421,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4508,6 +4512,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4626,6 +4631,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",

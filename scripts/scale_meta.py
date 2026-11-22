@@ -388,6 +388,8 @@ def _hidden_scale_fields(flat, form, parsed=None):
     """
     hidden = {
         'patient_uuid',
+        # copy of the participant's NIMS ID; the report shows patient_unique_id
+        'nims_uid',
         'screened_by',
         'scoring_version',
         'result_complete',

@@ -13,6 +13,11 @@
             <cr_no/>
             <aadhaar_last4/>
             <age/>
+            <year_of_birth/>
+            <place_of_birth/>
+            <mother_name/>
+            <patient_unique_id/>
+            <patient_unique_id_note/>
             <gender/>
             <education_level/>
             <occupation/>
@@ -23,6 +28,9 @@
             <referral_complaint/>
             <notes/>
           </participant>
+          <uid_name/>
+          <uid_birthplace/>
+          <uid_mother/>
           <meta tag="hidden">
             <instanceID/>
           </meta>
@@ -47,6 +55,11 @@
       <bind nodeset="/data/participant/cr_no" type="string" required="true()"/>
       <bind nodeset="/data/participant/aadhaar_last4" type="string" required="true()"/>
       <bind nodeset="/data/participant/age" type="int" required="true()" constraint=". &gt;= 0 and . &lt;= 130" jr:constraintMsg="Age must be between 0 and 130"/>
+      <bind nodeset="/data/participant/year_of_birth" type="int" required="true()" constraint=". &gt;= 1890 and . &lt;= number(format-date(today(), '%Y')) and (string( /data/participant/age ) = '' or string( /data/participant/registration_date ) = '' or (number(format-date( /data/participant/registration_date , '%Y')) - . -  /data/participant/age  &gt;= -1 and number(format-date( /data/participant/registration_date , '%Y')) - . -  /data/participant/age  &lt;= 1))" jr:constraintMsg="Enter a 4-digit year that matches the age (within 1 year)."/>
+      <bind nodeset="/data/participant/place_of_birth" type="string" required="true()"/>
+      <bind nodeset="/data/participant/mother_name" type="string" required="true()"/>
+      <bind nodeset="/data/participant/patient_unique_id" type="string" calculate="if(normalize-space(../name) != '' and normalize-space( /data/participant/place_of_birth ) != '' and normalize-space( /data/participant/mother_name ) != '' and string( /data/participant/year_of_birth ) != '', concat( /data/uid_name ,  /data/uid_birthplace ,  /data/uid_mother , string( /data/participant/year_of_birth )), '')"/>
+      <bind nodeset="/data/participant/patient_unique_id_note" readonly="true()" type="string" relevant=" /data/participant/patient_unique_id  != ''"/>
       <bind nodeset="/data/participant/gender" type="string" required="true()"/>
       <bind nodeset="/data/participant/education_level" type="string"/>
       <bind nodeset="/data/participant/occupation" type="string"/>
@@ -56,6 +69,9 @@
       <bind nodeset="/data/participant/referred_by" type="string"/>
       <bind nodeset="/data/participant/referral_complaint" type="string"/>
       <bind nodeset="/data/participant/notes" type="string"/>
+      <bind nodeset="/data/uid_name" type="string" calculate="substr(concat(translate(translate(../participant/name, translate(../participant/name, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
+      <bind nodeset="/data/uid_birthplace" type="string" calculate="substr(concat(translate(translate( /data/participant/place_of_birth , translate( /data/participant/place_of_birth , 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
+      <bind nodeset="/data/uid_mother" type="string" calculate="substr(concat(translate(translate( /data/participant/mother_name , translate( /data/participant/mother_name , 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
     </model>
   </h:head>
@@ -83,6 +99,19 @@
       </input>
       <input ref="/data/participant/age">
         <label>Age</label>
+      </input>
+      <input ref="/data/participant/year_of_birth">
+        <label>Year of birth</label>
+        <hint>Four digits, e.g. 1956. If not known exactly, the year that matches the age.</hint>
+      </input>
+      <input ref="/data/participant/place_of_birth">
+        <label>Place of birth (village / town)</label>
+      </input>
+      <input ref="/data/participant/mother_name">
+        <label>Mother's name</label>
+      </input>
+      <input ref="/data/participant/patient_unique_id_note">
+        <label> **Patient Unique ID:** <output value=" /data/participant/patient_unique_id "/></label>
       </input>
       <select1 ref="/data/participant/gender">
         <label>Sex</label>
