@@ -215,6 +215,14 @@ class ParticipantResolver:
             if isinstance(cand, str) and cand in self.by_id:
                 return cand
 
+        # A report that names its participant's CHT id belongs to that
+        # participant only. If they are not in this export (other camp, outside
+        # the date range, deleted) the report is left out - never guessed onto
+        # someone else with the same CR number or name.
+        for cand in (fields.get('patient_uuid'), doc.get('patient_uuid'), input_contact.get('_id')):
+            if isinstance(cand, str) and cand:
+                return None
+
         # 2. Check doc.contact if it is the participant
         doc_contact = doc.get('contact')
         if isinstance(doc_contact, dict):
