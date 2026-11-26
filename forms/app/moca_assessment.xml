@@ -375,7 +375,7 @@
             <value>Date &amp; Time of Assessment</value>
           </text>
           <text id="/data/g_moca_sheets:label">
-            <value>MoCA sheet / supporting documents</value>
+            <value>Upload scale sheets</value>
           </text>
           <text id="/data/g_moca_sheets/moca_sheets:label">
             <value>MoCA sheet upload</value>

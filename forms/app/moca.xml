@@ -1057,7 +1057,7 @@
             <value> Instrument: <output value=" /data/selected_instrument "/> | TOTAL SCORE: <output value=" /data/moca_total_score "/> / 30</value>
           </text>
           <text id="/data/g_supporting_docs:label">
-            <value>Supporting Documents / Scale Upload</value>
+            <value>Upload scale sheets</value>
           </text>
           <text id="/data/g_supporting_docs/upload_scale_image:label">
             <value>Upload completed scale / assessment sheet (image)</value>

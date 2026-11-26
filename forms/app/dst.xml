@@ -1280,7 +1280,7 @@ This is a screening estimate and must be reviewed by a qualified clinician.
       <label>Chronological age is outside the DST supported range (birth through 15 years). Result marked invalid_age.</label>
     </input>
     <group ref="/data/g_supporting_docs">
-      <label>Supporting Documents / Scale Upload</label>
+      <label>Upload scale sheets</label>
       <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*">
         <label>Upload completed scale / assessment sheet (image)</label>
         <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG. For PDF use next field.</hint>

@@ -88,10 +88,10 @@
             <qc_check_date/>
           </g_office>
           <g_assessment_sheets>
-            <assessment_sheets jr:template="">
-              <assessment_image type="binary"/>
-              <assessment_pdf type="binary"/>
-            </assessment_sheets>
+            <assessment_sheet_format/>
+            <assessment_pdf type="binary"/>
+            <assessment_image_front type="binary"/>
+            <assessment_image_back type="binary"/>
           </g_assessment_sheets>
           <g_supporting_docs>
             <upload_scale_image/>
@@ -126,6 +126,18 @@
           <item>
             <name>verbal</name>
             <label>Verbal</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="assessment_sheet_format_list">
+        <root>
+          <item>
+            <name>pdf</name>
+            <label>PDF document</label>
+          </item>
+          <item>
+            <name>image</name>
+            <label>Photos / Images (Front &amp; Back)</label>
           </item>
         </root>
       </instance>
@@ -179,8 +191,10 @@
       <bind nodeset="/data/g_office/qc_checked_by" type="string"/>
       <bind nodeset="/data/g_office/record_id" type="string"/>
       <bind nodeset="/data/g_office/qc_check_date" type="date"/>
-      <bind nodeset="/data/g_assessment_sheets/assessment_sheets/assessment_image" type="binary"/>
-      <bind nodeset="/data/g_assessment_sheets/assessment_sheets/assessment_pdf" type="binary"/>
+      <bind nodeset="/data/g_assessment_sheets/assessment_sheet_format" type="select1" required="true()"/>
+      <bind nodeset="/data/g_assessment_sheets/assessment_pdf" type="binary" relevant="../assessment_sheet_format = 'pdf'" required="../assessment_sheet_format = 'pdf'"/>
+      <bind nodeset="/data/g_assessment_sheets/assessment_image_front" type="binary" relevant="../assessment_sheet_format = 'image'" required="../assessment_sheet_format = 'image'"/>
+      <bind nodeset="/data/g_assessment_sheets/assessment_image_back" type="binary" relevant="../assessment_sheet_format = 'image'" required="../assessment_sheet_format = 'image'"/>
       <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary"/>
       <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary"/>
       <bind nodeset="/data/g_supporting_docs/upload_caption" type="string"/>
@@ -328,23 +342,33 @@
       </input>
     </group>
     <group appearance="field-list" ref="/data/g_assessment_sheets">
-      <label>Assessment sheet</label>
-      <group ref="/data/g_assessment_sheets/assessment_sheets">
-        <label>Assessment sheet upload</label>
-        <repeat nodeset="/data/g_assessment_sheets/assessment_sheets" appearance="field-list">
-          <upload ref="/data/g_assessment_sheets/assessment_sheets/assessment_image" mediatype="image/*">
-            <label>Upload assessment sheet (image)</label>
-            <hint>Upload clear photo of assessment sheet. Accepts JPG, JPEG, PNG.</hint>
-          </upload>
-          <upload ref="/data/g_assessment_sheets/assessment_sheets/assessment_pdf" mediatype="application/*">
-            <label>Upload assessment sheet (PDF)</label>
-            <hint>Upload PDF of assessment sheet. Accepts PDF.</hint>
-          </upload>
-        </repeat>
-      </group>
+      <label>Upload Assessment Sheet</label>
+      <select1 ref="/data/g_assessment_sheets/assessment_sheet_format">
+        <label>How would you like to upload the assessment sheet?</label>
+        <item>
+          <label>PDF document</label>
+          <value>pdf</value>
+        </item>
+        <item>
+          <label>Photos / Images (Front &amp; Back)</label>
+          <value>image</value>
+        </item>
+      </select1>
+      <upload ref="/data/g_assessment_sheets/assessment_pdf" mediatype="application/*">
+        <label>Upload assessment sheet (PDF)</label>
+        <hint>Upload PDF of assessment sheet. Accepts PDF.</hint>
+      </upload>
+      <upload ref="/data/g_assessment_sheets/assessment_image_front" mediatype="image/*">
+        <label>Assessment sheet — Front side (Photo)</label>
+        <hint>Upload clear photo of front side of assessment sheet. Accepts JPG, JPEG, PNG.</hint>
+      </upload>
+      <upload ref="/data/g_assessment_sheets/assessment_image_back" mediatype="image/*">
+        <label>Assessment sheet — Back side (Photo)</label>
+        <hint>Upload clear photo of back side of assessment sheet. Accepts JPG, JPEG, PNG.</hint>
+      </upload>
     </group>
     <group appearance="field-list" ref="/data/g_supporting_docs">
-      <label>Supporting Documents / Scale Upload</label>
+      <label>Upload scale sheets</label>
       <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*">
         <label>Upload completed scale / assessment sheet (image)</label>
         <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG. For PDF use next field.</hint>

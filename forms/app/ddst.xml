@@ -1616,7 +1616,7 @@
       <label> Overall: <output value=" /data/overall "/> — PS:<output value=" /data/d_ps_status "/> FM:<output value=" /data/d_fm_status "/> LANG:<output value=" /data/d_lang_status "/> GM:<output value=" /data/d_gm_status "/> (Scoring: ddst-ii-nims-v1) </label>
     </input>
     <group ref="/data/g_supporting_docs">
-      <label>Supporting Documents / Scale Upload</label>
+      <label>Upload scale sheets</label>
       <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*">
         <label>Upload completed scale / assessment sheet (image)</label>
         <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG. For PDF use next field.</hint>

@@ -1,0 +1,1464 @@
+<?xml version="1.0"?>
+<h:html xmlns="http://www.w3.org/2002/xforms" xmlns:h="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:jr="http://openrosa.org/javarosa" xmlns:orx="http://openrosa.org/xforms" xmlns:odk="http://www.opendatakit.org/xforms">
+  <h:head>
+    <h:title>Vineland Social Maturity Scale (VSMS)</h:title>
+    <model odk:xforms-version="1.0.0">
+      <instance>
+        <data id="vsms" version="2026-10-29 02-00" prefix="J1!vsms!" delimiter="#">
+          <inputs>
+            <meta>
+              <location>
+                <lat/>
+                <long/>
+                <error/>
+                <message/>
+              </location>
+            </meta>
+            <source/>
+            <source_id/>
+            <user>
+              <contact_id/>
+              <name/>
+            </user>
+            <contact>
+              <_id/>
+              <patient_id/>
+              <name/>
+              <date_of_birth/>
+              <sex/>
+            </contact>
+          </inputs>
+          <patient_uuid/>
+          <patient_id/>
+          <patient_name/>
+          <screened_by/>
+          <screened_by_name/>
+          <g_intro>
+            <vsms_disclaimer/>
+            <acknowledged/>
+          </g_intro>
+          <g_child>
+            <assessment_date/>
+            <child_dob/>
+            <ca_days/>
+            <ca_months_dec/>
+            <ca_months_floor/>
+            <ca_years_display/>
+            <ca_rem_months/>
+            <age_valid/>
+            <dob_warning/>
+            <ca_display/>
+            <show_all>no</show_all>
+          </g_child>
+          <ca_band/>
+          <g_y0_1>
+            <item_1/>
+            <item_2/>
+            <item_3/>
+            <item_4/>
+            <item_5/>
+            <item_6/>
+            <item_7/>
+            <item_8/>
+            <item_9/>
+            <item_10/>
+            <item_11/>
+            <item_12/>
+            <item_13/>
+            <item_14/>
+            <item_15/>
+            <item_16/>
+            <item_17/>
+          </g_y0_1>
+          <g_y1_2>
+            <item_18/>
+            <item_19/>
+            <item_20/>
+            <item_21/>
+            <item_22/>
+            <item_23/>
+            <item_24/>
+            <item_25/>
+            <item_26/>
+            <item_27/>
+            <item_28/>
+            <item_29/>
+            <item_30/>
+            <item_31/>
+            <item_32/>
+            <item_33/>
+            <item_34/>
+          </g_y1_2>
+          <g_y2_3>
+            <item_35/>
+            <item_36/>
+            <item_37/>
+            <item_38/>
+            <item_39/>
+            <item_40/>
+            <item_41/>
+            <item_42/>
+            <item_43/>
+            <item_44/>
+          </g_y2_3>
+          <g_y3_4>
+            <item_45/>
+            <item_46/>
+            <item_47/>
+            <item_48/>
+            <item_49/>
+            <item_50/>
+          </g_y3_4>
+          <g_y4_5>
+            <item_51/>
+            <item_52/>
+            <item_53/>
+            <item_54/>
+            <item_55/>
+            <item_56/>
+          </g_y4_5>
+          <g_y5_6>
+            <item_57/>
+            <item_58/>
+            <item_59/>
+            <item_60/>
+            <item_61/>
+          </g_y5_6>
+          <g_y6_7>
+            <item_62/>
+            <item_63/>
+            <item_64/>
+            <item_65/>
+          </g_y6_7>
+          <g_y7_8>
+            <item_66/>
+            <item_67/>
+            <item_68/>
+            <item_69/>
+            <item_70/>
+          </g_y7_8>
+          <g_y8_9>
+            <item_71/>
+            <item_72/>
+            <item_73/>
+            <item_74/>
+          </g_y8_9>
+          <g_y9_10>
+            <item_75/>
+            <item_76/>
+            <item_77/>
+          </g_y9_10>
+          <g_y10_11>
+            <item_78/>
+            <item_79/>
+            <item_80/>
+            <item_81/>
+          </g_y10_11>
+          <g_y11_12>
+            <item_82/>
+            <item_83/>
+            <item_84/>
+          </g_y11_12>
+          <g_y12_15>
+            <item_85/>
+            <item_86/>
+            <item_87/>
+            <item_88/>
+            <item_89/>
+          </g_y12_15>
+          <item_1_score/>
+          <item_2_score/>
+          <item_3_score/>
+          <item_4_score/>
+          <item_5_score/>
+          <item_6_score/>
+          <item_7_score/>
+          <item_8_score/>
+          <item_9_score/>
+          <item_10_score/>
+          <item_11_score/>
+          <item_12_score/>
+          <item_13_score/>
+          <item_14_score/>
+          <item_15_score/>
+          <item_16_score/>
+          <item_17_score/>
+          <item_18_score/>
+          <item_19_score/>
+          <item_20_score/>
+          <item_21_score/>
+          <item_22_score/>
+          <item_23_score/>
+          <item_24_score/>
+          <item_25_score/>
+          <item_26_score/>
+          <item_27_score/>
+          <item_28_score/>
+          <item_29_score/>
+          <item_30_score/>
+          <item_31_score/>
+          <item_32_score/>
+          <item_33_score/>
+          <item_34_score/>
+          <item_35_score/>
+          <item_36_score/>
+          <item_37_score/>
+          <item_38_score/>
+          <item_39_score/>
+          <item_40_score/>
+          <item_41_score/>
+          <item_42_score/>
+          <item_43_score/>
+          <item_44_score/>
+          <item_45_score/>
+          <item_46_score/>
+          <item_47_score/>
+          <item_48_score/>
+          <item_49_score/>
+          <item_50_score/>
+          <item_51_score/>
+          <item_52_score/>
+          <item_53_score/>
+          <item_54_score/>
+          <item_55_score/>
+          <item_56_score/>
+          <item_57_score/>
+          <item_58_score/>
+          <item_59_score/>
+          <item_60_score/>
+          <item_61_score/>
+          <item_62_score/>
+          <item_63_score/>
+          <item_64_score/>
+          <item_65_score/>
+          <item_66_score/>
+          <item_67_score/>
+          <item_68_score/>
+          <item_69_score/>
+          <item_70_score/>
+          <item_71_score/>
+          <item_72_score/>
+          <item_73_score/>
+          <item_74_score/>
+          <item_75_score/>
+          <item_76_score/>
+          <item_77_score/>
+          <item_78_score/>
+          <item_79_score/>
+          <item_80_score/>
+          <item_81_score/>
+          <item_82_score/>
+          <item_83_score/>
+          <item_84_score/>
+          <item_85_score/>
+          <item_86_score/>
+          <item_87_score/>
+          <item_88_score/>
+          <item_89_score/>
+          <band_1_item_count/>
+          <band_1_yes_count/>
+          <band_1_no_count/>
+          <band_1_not_assessed/>
+          <band_1_multiplier/>
+          <band_1_score/>
+          <band_2_item_count/>
+          <band_2_yes_count/>
+          <band_2_no_count/>
+          <band_2_not_assessed/>
+          <band_2_multiplier/>
+          <band_2_score/>
+          <band_3_item_count/>
+          <band_3_yes_count/>
+          <band_3_no_count/>
+          <band_3_not_assessed/>
+          <band_3_multiplier/>
+          <band_3_score/>
+          <band_4_item_count/>
+          <band_4_yes_count/>
+          <band_4_no_count/>
+          <band_4_not_assessed/>
+          <band_4_multiplier/>
+          <band_4_score/>
+          <band_5_item_count/>
+          <band_5_yes_count/>
+          <band_5_no_count/>
+          <band_5_not_assessed/>
+          <band_5_multiplier/>
+          <band_5_score/>
+          <band_6_item_count/>
+          <band_6_yes_count/>
+          <band_6_no_count/>
+          <band_6_not_assessed/>
+          <band_6_multiplier/>
+          <band_6_score/>
+          <band_7_item_count/>
+          <band_7_yes_count/>
+          <band_7_no_count/>
+          <band_7_not_assessed/>
+          <band_7_multiplier/>
+          <band_7_score/>
+          <band_8_item_count/>
+          <band_8_yes_count/>
+          <band_8_no_count/>
+          <band_8_not_assessed/>
+          <band_8_multiplier/>
+          <band_8_score/>
+          <band_9_item_count/>
+          <band_9_yes_count/>
+          <band_9_no_count/>
+          <band_9_not_assessed/>
+          <band_9_multiplier/>
+          <band_9_score/>
+          <band_10_item_count/>
+          <band_10_yes_count/>
+          <band_10_no_count/>
+          <band_10_not_assessed/>
+          <band_10_multiplier/>
+          <band_10_score/>
+          <band_11_item_count/>
+          <band_11_yes_count/>
+          <band_11_no_count/>
+          <band_11_not_assessed/>
+          <band_11_multiplier/>
+          <band_11_score/>
+          <band_12_item_count/>
+          <band_12_yes_count/>
+          <band_12_no_count/>
+          <band_12_not_assessed/>
+          <band_12_multiplier/>
+          <band_12_score/>
+          <band_13_item_count/>
+          <band_13_yes_count/>
+          <band_13_no_count/>
+          <band_13_not_assessed/>
+          <band_13_multiplier/>
+          <band_13_score/>
+          <total_yes_items/>
+          <total_no_items/>
+          <total_not_assessed_items/>
+          <raw_score/>
+          <social_age_months/>
+          <social_age_years/>
+          <social_age_remaining_months/>
+          <score_status/>
+          <social_quotient_raw/>
+          <social_quotient_rounded/>
+          <sq_interpretation/>
+          <na_reason/>
+          <clinical_notes/>
+          <result_complete/>
+          <result_incomplete/>
+          <result_invalid/>
+          <g_supporting_docs>
+            <upload_scale_image type="binary"/>
+            <upload_scale_pdf type="binary"/>
+            <upload_caption/>
+          </g_supporting_docs>
+          <scoring_version/>
+          <scoring_notes/>
+          <meta tag="hidden">
+            <instanceID/>
+          </meta>
+        </data>
+      </instance>
+      <instance id="contact-summary"/>
+      <instance id="user-contact-summary"/>
+      <instance id="yesno">
+        <root>
+          <item>
+            <name>yes</name>
+            <label>Yes</label>
+          </item>
+          <item>
+            <name>no</name>
+            <label>No</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="vsms_response">
+        <root>
+          <item>
+            <name>yes</name>
+            <label>Yes</label>
+          </item>
+          <item>
+            <name>no</name>
+            <label>No</label>
+          </item>
+          <item>
+            <name>not_assessed</name>
+            <label>Not Assessed</label>
+          </item>
+        </root>
+      </instance>
+      <bind nodeset="/data/inputs" relevant="./source = 'user'"/>
+      <bind nodeset="/data/inputs/source" type="string"/>
+      <bind nodeset="/data/inputs/source_id" type="string"/>
+      <bind nodeset="/data/inputs/user/contact_id" type="string"/>
+      <bind nodeset="/data/inputs/user/name" type="string"/>
+      <bind nodeset="/data/inputs/contact/_id" type="db:person"/>
+      <bind nodeset="/data/inputs/contact/patient_id" type="string"/>
+      <bind nodeset="/data/inputs/contact/name" type="string"/>
+      <bind nodeset="/data/inputs/contact/date_of_birth" type="string"/>
+      <bind nodeset="/data/inputs/contact/sex" type="string"/>
+      <bind nodeset="/data/patient_uuid" type="string" calculate="../inputs/contact/_id"/>
+      <bind nodeset="/data/patient_id" type="string" calculate="../inputs/contact/patient_id"/>
+      <bind nodeset="/data/patient_name" type="string" calculate="../inputs/contact/name"/>
+      <bind nodeset="/data/screened_by" type="string" calculate="../inputs/user/contact_id"/>
+      <bind nodeset="/data/screened_by_name" type="string" calculate="../inputs/user/name"/>
+      <bind nodeset="/data/g_intro/vsms_disclaimer" readonly="true()" type="string"/>
+      <bind nodeset="/data/g_intro/acknowledged" type="string" required="true()" constraint=". = 'yes'" jr:constraintMsg="You must confirm before continuing."/>
+      <bind nodeset="/data/g_child/assessment_date" type="date" required="true()" constraint=". &lt;= today()" jr:constraintMsg="The date cannot be in the future." calculate="if(. = '', today(), .)"/>
+      <bind nodeset="/data/g_child/child_dob" type="date" required="true()" constraint=". &lt;=  /data/g_child/assessment_date  and  /data/g_child/assessment_date  - . &lt;= 5479" jr:constraintMsg="Date of birth must be on or before the assessment date, and the child must be 15 years or younger on that date."/>
+      <bind nodeset="/data/g_child/ca_days" type="string" calculate="int( /data/g_child/assessment_date  -  /data/g_child/child_dob )"/>
+      <bind nodeset="/data/g_child/ca_months_dec" type="string" calculate=" /data/g_child/ca_days  div 30.4375"/>
+      <bind nodeset="/data/g_child/ca_months_floor" type="string" calculate="floor( /data/g_child/ca_months_dec )"/>
+      <bind nodeset="/data/g_child/ca_years_display" type="string" calculate="floor( /data/g_child/ca_days  div 365.25)"/>
+      <bind nodeset="/data/g_child/ca_rem_months" type="string" calculate="floor(( /data/g_child/ca_days  mod 365) div 30.4375)"/>
+      <bind nodeset="/data/g_child/age_valid" type="string" calculate="if( /data/g_child/ca_days  &gt;= 0 and  /data/g_child/ca_months_dec  &lt;= 180 and  /data/g_intro/acknowledged  = 'yes', 'yes', 'no')"/>
+      <bind nodeset="/data/g_child/dob_warning" readonly="true()" type="string" relevant=" /data/g_child/child_dob  = '' or  /data/g_child/age_valid  != 'yes'"/>
+      <bind nodeset="/data/g_child/ca_display" readonly="true()" type="string" relevant=" /data/g_child/age_valid  = 'yes'"/>
+      <bind nodeset="/data/g_child/show_all" type="string"/>
+      <bind nodeset="/data/ca_band" type="string" calculate="if( /data/g_child/ca_months_dec  &lt; 12, 1, if( /data/g_child/ca_months_dec  &lt; 24, 2, if( /data/g_child/ca_months_dec  &lt; 36, 3, if( /data/g_child/ca_months_dec  &lt; 48, 4, if( /data/g_child/ca_months_dec  &lt; 60, 5, if( /data/g_child/ca_months_dec  &lt; 72, 6, if( /data/g_child/ca_months_dec  &lt; 84, 7, if( /data/g_child/ca_months_dec  &lt; 96, 8, if( /data/g_child/ca_months_dec  &lt; 108, 9, if( /data/g_child/ca_months_dec  &lt; 120, 10, if( /data/g_child/ca_months_dec  &lt; 132, 11, if( /data/g_child/ca_months_dec  &lt; 144, 12, 13))))))))))))"/>
+      <bind nodeset="/data/g_y0_1" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1"/>
+      <bind nodeset="/data/g_y0_1/item_1" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_2" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_3" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_4" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_5" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_6" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_7" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_8" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_9" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_10" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_11" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_12" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_13" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_14" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_15" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_16" type="string" required="true()"/>
+      <bind nodeset="/data/g_y0_1/item_17" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2"/>
+      <bind nodeset="/data/g_y1_2/item_18" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_19" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_20" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_21" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_22" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_23" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_24" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_25" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_26" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_27" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_28" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_29" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_30" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_31" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_32" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_33" type="string" required="true()"/>
+      <bind nodeset="/data/g_y1_2/item_34" type="string" required="true()"/>
+      <bind nodeset="/data/g_y2_3" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3"/>
+      <bind nodeset="/data/g_y2_3/item_35" type="string" required="true()"/>
+      <bind nodeset="/data/g_y2_3/item_36" type="string" required="true()"/>
+      <bind nodeset="/data/g_y2_3/item_37" type="string" required="true()"/>
+      <bind nodeset="/data/g_y2_3/item_38" type="string" required="true()"/>
+      <bind nodeset="/data/g_y2_3/item_39" type="string" required="true()"/>
+      <bind nodeset="/data/g_y2_3/item_40" type="string" required="true()"/>
+      <bind nodeset="/data/g_y2_3/item_41" type="string" required="true()"/>
+      <bind nodeset="/data/g_y2_3/item_42" type="string" required="true()"/>
+      <bind nodeset="/data/g_y2_3/item_43" type="string" required="true()"/>
+      <bind nodeset="/data/g_y2_3/item_44" type="string" required="true()"/>
+      <bind nodeset="/data/g_y3_4" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4"/>
+      <bind nodeset="/data/g_y3_4/item_45" type="string" required="true()"/>
+      <bind nodeset="/data/g_y3_4/item_46" type="string" required="true()"/>
+      <bind nodeset="/data/g_y3_4/item_47" type="string" required="true()"/>
+      <bind nodeset="/data/g_y3_4/item_48" type="string" required="true()"/>
+      <bind nodeset="/data/g_y3_4/item_49" type="string" required="true()"/>
+      <bind nodeset="/data/g_y3_4/item_50" type="string" required="true()"/>
+      <bind nodeset="/data/g_y4_5" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5"/>
+      <bind nodeset="/data/g_y4_5/item_51" type="string" required="true()"/>
+      <bind nodeset="/data/g_y4_5/item_52" type="string" required="true()"/>
+      <bind nodeset="/data/g_y4_5/item_53" type="string" required="true()"/>
+      <bind nodeset="/data/g_y4_5/item_54" type="string" required="true()"/>
+      <bind nodeset="/data/g_y4_5/item_55" type="string" required="true()"/>
+      <bind nodeset="/data/g_y4_5/item_56" type="string" required="true()"/>
+      <bind nodeset="/data/g_y5_6" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6"/>
+      <bind nodeset="/data/g_y5_6/item_57" type="string" required="true()"/>
+      <bind nodeset="/data/g_y5_6/item_58" type="string" required="true()"/>
+      <bind nodeset="/data/g_y5_6/item_59" type="string" required="true()"/>
+      <bind nodeset="/data/g_y5_6/item_60" type="string" required="true()"/>
+      <bind nodeset="/data/g_y5_6/item_61" type="string" required="true()"/>
+      <bind nodeset="/data/g_y6_7" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7"/>
+      <bind nodeset="/data/g_y6_7/item_62" type="string" required="true()"/>
+      <bind nodeset="/data/g_y6_7/item_63" type="string" required="true()"/>
+      <bind nodeset="/data/g_y6_7/item_64" type="string" required="true()"/>
+      <bind nodeset="/data/g_y6_7/item_65" type="string" required="true()"/>
+      <bind nodeset="/data/g_y7_8" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8"/>
+      <bind nodeset="/data/g_y7_8/item_66" type="string" required="true()"/>
+      <bind nodeset="/data/g_y7_8/item_67" type="string" required="true()"/>
+      <bind nodeset="/data/g_y7_8/item_68" type="string" required="true()"/>
+      <bind nodeset="/data/g_y7_8/item_69" type="string" required="true()"/>
+      <bind nodeset="/data/g_y7_8/item_70" type="string" required="true()"/>
+      <bind nodeset="/data/g_y8_9" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9"/>
+      <bind nodeset="/data/g_y8_9/item_71" type="string" required="true()"/>
+      <bind nodeset="/data/g_y8_9/item_72" type="string" required="true()"/>
+      <bind nodeset="/data/g_y8_9/item_73" type="string" required="true()"/>
+      <bind nodeset="/data/g_y8_9/item_74" type="string" required="true()"/>
+      <bind nodeset="/data/g_y9_10" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10"/>
+      <bind nodeset="/data/g_y9_10/item_75" type="string" required="true()"/>
+      <bind nodeset="/data/g_y9_10/item_76" type="string" required="true()"/>
+      <bind nodeset="/data/g_y9_10/item_77" type="string" required="true()"/>
+      <bind nodeset="/data/g_y10_11" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11"/>
+      <bind nodeset="/data/g_y10_11/item_78" type="string" required="true()"/>
+      <bind nodeset="/data/g_y10_11/item_79" type="string" required="true()"/>
+      <bind nodeset="/data/g_y10_11/item_80" type="string" required="true()"/>
+      <bind nodeset="/data/g_y10_11/item_81" type="string" required="true()"/>
+      <bind nodeset="/data/g_y11_12" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12"/>
+      <bind nodeset="/data/g_y11_12/item_82" type="string" required="true()"/>
+      <bind nodeset="/data/g_y11_12/item_83" type="string" required="true()"/>
+      <bind nodeset="/data/g_y11_12/item_84" type="string" required="true()"/>
+      <bind nodeset="/data/g_y12_15" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13"/>
+      <bind nodeset="/data/g_y12_15/item_85" type="string" required="true()"/>
+      <bind nodeset="/data/g_y12_15/item_86" type="string" required="true()"/>
+      <bind nodeset="/data/g_y12_15/item_87" type="string" required="true()"/>
+      <bind nodeset="/data/g_y12_15/item_88" type="string" required="true()"/>
+      <bind nodeset="/data/g_y12_15/item_89" type="string" required="true()"/>
+      <bind nodeset="/data/item_1_score" type="string" calculate="if( /data/g_y0_1/item_1  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_2_score" type="string" calculate="if( /data/g_y0_1/item_2  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_3_score" type="string" calculate="if( /data/g_y0_1/item_3  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_4_score" type="string" calculate="if( /data/g_y0_1/item_4  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_5_score" type="string" calculate="if( /data/g_y0_1/item_5  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_6_score" type="string" calculate="if( /data/g_y0_1/item_6  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_7_score" type="string" calculate="if( /data/g_y0_1/item_7  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_8_score" type="string" calculate="if( /data/g_y0_1/item_8  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_9_score" type="string" calculate="if( /data/g_y0_1/item_9  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_10_score" type="string" calculate="if( /data/g_y0_1/item_10  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_11_score" type="string" calculate="if( /data/g_y0_1/item_11  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_12_score" type="string" calculate="if( /data/g_y0_1/item_12  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_13_score" type="string" calculate="if( /data/g_y0_1/item_13  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_14_score" type="string" calculate="if( /data/g_y0_1/item_14  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_15_score" type="string" calculate="if( /data/g_y0_1/item_15  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_16_score" type="string" calculate="if( /data/g_y0_1/item_16  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_17_score" type="string" calculate="if( /data/g_y0_1/item_17  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_18_score" type="string" calculate="if( /data/g_y1_2/item_18  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_19_score" type="string" calculate="if( /data/g_y1_2/item_19  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_20_score" type="string" calculate="if( /data/g_y1_2/item_20  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_21_score" type="string" calculate="if( /data/g_y1_2/item_21  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_22_score" type="string" calculate="if( /data/g_y1_2/item_22  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_23_score" type="string" calculate="if( /data/g_y1_2/item_23  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_24_score" type="string" calculate="if( /data/g_y1_2/item_24  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_25_score" type="string" calculate="if( /data/g_y1_2/item_25  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_26_score" type="string" calculate="if( /data/g_y1_2/item_26  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_27_score" type="string" calculate="if( /data/g_y1_2/item_27  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_28_score" type="string" calculate="if( /data/g_y1_2/item_28  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_29_score" type="string" calculate="if( /data/g_y1_2/item_29  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_30_score" type="string" calculate="if( /data/g_y1_2/item_30  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_31_score" type="string" calculate="if( /data/g_y1_2/item_31  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_32_score" type="string" calculate="if( /data/g_y1_2/item_32  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_33_score" type="string" calculate="if( /data/g_y1_2/item_33  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_34_score" type="string" calculate="if( /data/g_y1_2/item_34  = 'yes', 0.7, 0)"/>
+      <bind nodeset="/data/item_35_score" type="string" calculate="if( /data/g_y2_3/item_35  = 'yes', 1.2, 0)"/>
+      <bind nodeset="/data/item_36_score" type="string" calculate="if( /data/g_y2_3/item_36  = 'yes', 1.2, 0)"/>
+      <bind nodeset="/data/item_37_score" type="string" calculate="if( /data/g_y2_3/item_37  = 'yes', 1.2, 0)"/>
+      <bind nodeset="/data/item_38_score" type="string" calculate="if( /data/g_y2_3/item_38  = 'yes', 1.2, 0)"/>
+      <bind nodeset="/data/item_39_score" type="string" calculate="if( /data/g_y2_3/item_39  = 'yes', 1.2, 0)"/>
+      <bind nodeset="/data/item_40_score" type="string" calculate="if( /data/g_y2_3/item_40  = 'yes', 1.2, 0)"/>
+      <bind nodeset="/data/item_41_score" type="string" calculate="if( /data/g_y2_3/item_41  = 'yes', 1.2, 0)"/>
+      <bind nodeset="/data/item_42_score" type="string" calculate="if( /data/g_y2_3/item_42  = 'yes', 1.2, 0)"/>
+      <bind nodeset="/data/item_43_score" type="string" calculate="if( /data/g_y2_3/item_43  = 'yes', 1.2, 0)"/>
+      <bind nodeset="/data/item_44_score" type="string" calculate="if( /data/g_y2_3/item_44  = 'yes', 1.2, 0)"/>
+      <bind nodeset="/data/item_45_score" type="string" calculate="if( /data/g_y3_4/item_45  = 'yes', 2.0, 0)"/>
+      <bind nodeset="/data/item_46_score" type="string" calculate="if( /data/g_y3_4/item_46  = 'yes', 2.0, 0)"/>
+      <bind nodeset="/data/item_47_score" type="string" calculate="if( /data/g_y3_4/item_47  = 'yes', 2.0, 0)"/>
+      <bind nodeset="/data/item_48_score" type="string" calculate="if( /data/g_y3_4/item_48  = 'yes', 2.0, 0)"/>
+      <bind nodeset="/data/item_49_score" type="string" calculate="if( /data/g_y3_4/item_49  = 'yes', 2.0, 0)"/>
+      <bind nodeset="/data/item_50_score" type="string" calculate="if( /data/g_y3_4/item_50  = 'yes', 2.0, 0)"/>
+      <bind nodeset="/data/item_51_score" type="string" calculate="if( /data/g_y4_5/item_51  = 'yes', 2.0, 0)"/>
+      <bind nodeset="/data/item_52_score" type="string" calculate="if( /data/g_y4_5/item_52  = 'yes', 2.0, 0)"/>
+      <bind nodeset="/data/item_53_score" type="string" calculate="if( /data/g_y4_5/item_53  = 'yes', 2.0, 0)"/>
+      <bind nodeset="/data/item_54_score" type="string" calculate="if( /data/g_y4_5/item_54  = 'yes', 2.0, 0)"/>
+      <bind nodeset="/data/item_55_score" type="string" calculate="if( /data/g_y4_5/item_55  = 'yes', 2.0, 0)"/>
+      <bind nodeset="/data/item_56_score" type="string" calculate="if( /data/g_y4_5/item_56  = 'yes', 2.0, 0)"/>
+      <bind nodeset="/data/item_57_score" type="string" calculate="if( /data/g_y5_6/item_57  = 'yes', 2.4, 0)"/>
+      <bind nodeset="/data/item_58_score" type="string" calculate="if( /data/g_y5_6/item_58  = 'yes', 2.4, 0)"/>
+      <bind nodeset="/data/item_59_score" type="string" calculate="if( /data/g_y5_6/item_59  = 'yes', 2.4, 0)"/>
+      <bind nodeset="/data/item_60_score" type="string" calculate="if( /data/g_y5_6/item_60  = 'yes', 2.4, 0)"/>
+      <bind nodeset="/data/item_61_score" type="string" calculate="if( /data/g_y5_6/item_61  = 'yes', 2.4, 0)"/>
+      <bind nodeset="/data/item_62_score" type="string" calculate="if( /data/g_y6_7/item_62  = 'yes', 3.0, 0)"/>
+      <bind nodeset="/data/item_63_score" type="string" calculate="if( /data/g_y6_7/item_63  = 'yes', 3.0, 0)"/>
+      <bind nodeset="/data/item_64_score" type="string" calculate="if( /data/g_y6_7/item_64  = 'yes', 3.0, 0)"/>
+      <bind nodeset="/data/item_65_score" type="string" calculate="if( /data/g_y6_7/item_65  = 'yes', 3.0, 0)"/>
+      <bind nodeset="/data/item_66_score" type="string" calculate="if( /data/g_y7_8/item_66  = 'yes', 2.4, 0)"/>
+      <bind nodeset="/data/item_67_score" type="string" calculate="if( /data/g_y7_8/item_67  = 'yes', 2.4, 0)"/>
+      <bind nodeset="/data/item_68_score" type="string" calculate="if( /data/g_y7_8/item_68  = 'yes', 2.4, 0)"/>
+      <bind nodeset="/data/item_69_score" type="string" calculate="if( /data/g_y7_8/item_69  = 'yes', 2.4, 0)"/>
+      <bind nodeset="/data/item_70_score" type="string" calculate="if( /data/g_y7_8/item_70  = 'yes', 2.4, 0)"/>
+      <bind nodeset="/data/item_71_score" type="string" calculate="if( /data/g_y8_9/item_71  = 'yes', 3.0, 0)"/>
+      <bind nodeset="/data/item_72_score" type="string" calculate="if( /data/g_y8_9/item_72  = 'yes', 3.0, 0)"/>
+      <bind nodeset="/data/item_73_score" type="string" calculate="if( /data/g_y8_9/item_73  = 'yes', 3.0, 0)"/>
+      <bind nodeset="/data/item_74_score" type="string" calculate="if( /data/g_y8_9/item_74  = 'yes', 3.0, 0)"/>
+      <bind nodeset="/data/item_75_score" type="string" calculate="if( /data/g_y9_10/item_75  = 'yes', 4.0, 0)"/>
+      <bind nodeset="/data/item_76_score" type="string" calculate="if( /data/g_y9_10/item_76  = 'yes', 4.0, 0)"/>
+      <bind nodeset="/data/item_77_score" type="string" calculate="if( /data/g_y9_10/item_77  = 'yes', 4.0, 0)"/>
+      <bind nodeset="/data/item_78_score" type="string" calculate="if( /data/g_y10_11/item_78  = 'yes', 3.0, 0)"/>
+      <bind nodeset="/data/item_79_score" type="string" calculate="if( /data/g_y10_11/item_79  = 'yes', 3.0, 0)"/>
+      <bind nodeset="/data/item_80_score" type="string" calculate="if( /data/g_y10_11/item_80  = 'yes', 3.0, 0)"/>
+      <bind nodeset="/data/item_81_score" type="string" calculate="if( /data/g_y10_11/item_81  = 'yes', 3.0, 0)"/>
+      <bind nodeset="/data/item_82_score" type="string" calculate="if( /data/g_y11_12/item_82  = 'yes', 4.0, 0)"/>
+      <bind nodeset="/data/item_83_score" type="string" calculate="if( /data/g_y11_12/item_83  = 'yes', 4.0, 0)"/>
+      <bind nodeset="/data/item_84_score" type="string" calculate="if( /data/g_y11_12/item_84  = 'yes', 4.0, 0)"/>
+      <bind nodeset="/data/item_85_score" type="string" calculate="if( /data/g_y12_15/item_85  = 'yes', 2.5, 0)"/>
+      <bind nodeset="/data/item_86_score" type="string" calculate="if( /data/g_y12_15/item_86  = 'yes', 2.5, 0)"/>
+      <bind nodeset="/data/item_87_score" type="string" calculate="if( /data/g_y12_15/item_87  = 'yes', 2.5, 0)"/>
+      <bind nodeset="/data/item_88_score" type="string" calculate="if( /data/g_y12_15/item_88  = 'yes', 2.5, 0)"/>
+      <bind nodeset="/data/item_89_score" type="string" calculate="if( /data/g_y12_15/item_89  = 'yes', 2.5, 0)"/>
+      <bind nodeset="/data/band_1_item_count" type="string" calculate="17"/>
+      <bind nodeset="/data/band_1_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1), if( /data/g_y0_1/item_1  = 'yes', 1, 0) + if( /data/g_y0_1/item_2  = 'yes', 1, 0) + if( /data/g_y0_1/item_3  = 'yes', 1, 0) + if( /data/g_y0_1/item_4  = 'yes', 1, 0) + if( /data/g_y0_1/item_5  = 'yes', 1, 0) + if( /data/g_y0_1/item_6  = 'yes', 1, 0) + if( /data/g_y0_1/item_7  = 'yes', 1, 0) + if( /data/g_y0_1/item_8  = 'yes', 1, 0) + if( /data/g_y0_1/item_9  = 'yes', 1, 0) + if( /data/g_y0_1/item_10  = 'yes', 1, 0) + if( /data/g_y0_1/item_11  = 'yes', 1, 0) + if( /data/g_y0_1/item_12  = 'yes', 1, 0) + if( /data/g_y0_1/item_13  = 'yes', 1, 0) + if( /data/g_y0_1/item_14  = 'yes', 1, 0) + if( /data/g_y0_1/item_15  = 'yes', 1, 0) + if( /data/g_y0_1/item_16  = 'yes', 1, 0) + if( /data/g_y0_1/item_17  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_1_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1), if( /data/g_y0_1/item_1  = 'no', 1, 0) + if( /data/g_y0_1/item_2  = 'no', 1, 0) + if( /data/g_y0_1/item_3  = 'no', 1, 0) + if( /data/g_y0_1/item_4  = 'no', 1, 0) + if( /data/g_y0_1/item_5  = 'no', 1, 0) + if( /data/g_y0_1/item_6  = 'no', 1, 0) + if( /data/g_y0_1/item_7  = 'no', 1, 0) + if( /data/g_y0_1/item_8  = 'no', 1, 0) + if( /data/g_y0_1/item_9  = 'no', 1, 0) + if( /data/g_y0_1/item_10  = 'no', 1, 0) + if( /data/g_y0_1/item_11  = 'no', 1, 0) + if( /data/g_y0_1/item_12  = 'no', 1, 0) + if( /data/g_y0_1/item_13  = 'no', 1, 0) + if( /data/g_y0_1/item_14  = 'no', 1, 0) + if( /data/g_y0_1/item_15  = 'no', 1, 0) + if( /data/g_y0_1/item_16  = 'no', 1, 0) + if( /data/g_y0_1/item_17  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_1_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1), if( /data/g_y0_1/item_1  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_2  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_3  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_4  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_5  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_6  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_7  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_8  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_9  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_10  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_11  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_12  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_13  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_14  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_15  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_16  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_17  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_1_multiplier" type="string" calculate="0.7"/>
+      <bind nodeset="/data/band_1_score" type="string" calculate="round( /data/band_1_yes_count  * 0.7 * 100) div 100"/>
+      <bind nodeset="/data/band_2_item_count" type="string" calculate="17"/>
+      <bind nodeset="/data/band_2_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2), if( /data/g_y1_2/item_18  = 'yes', 1, 0) + if( /data/g_y1_2/item_19  = 'yes', 1, 0) + if( /data/g_y1_2/item_20  = 'yes', 1, 0) + if( /data/g_y1_2/item_21  = 'yes', 1, 0) + if( /data/g_y1_2/item_22  = 'yes', 1, 0) + if( /data/g_y1_2/item_23  = 'yes', 1, 0) + if( /data/g_y1_2/item_24  = 'yes', 1, 0) + if( /data/g_y1_2/item_25  = 'yes', 1, 0) + if( /data/g_y1_2/item_26  = 'yes', 1, 0) + if( /data/g_y1_2/item_27  = 'yes', 1, 0) + if( /data/g_y1_2/item_28  = 'yes', 1, 0) + if( /data/g_y1_2/item_29  = 'yes', 1, 0) + if( /data/g_y1_2/item_30  = 'yes', 1, 0) + if( /data/g_y1_2/item_31  = 'yes', 1, 0) + if( /data/g_y1_2/item_32  = 'yes', 1, 0) + if( /data/g_y1_2/item_33  = 'yes', 1, 0) + if( /data/g_y1_2/item_34  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_2_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2), if( /data/g_y1_2/item_18  = 'no', 1, 0) + if( /data/g_y1_2/item_19  = 'no', 1, 0) + if( /data/g_y1_2/item_20  = 'no', 1, 0) + if( /data/g_y1_2/item_21  = 'no', 1, 0) + if( /data/g_y1_2/item_22  = 'no', 1, 0) + if( /data/g_y1_2/item_23  = 'no', 1, 0) + if( /data/g_y1_2/item_24  = 'no', 1, 0) + if( /data/g_y1_2/item_25  = 'no', 1, 0) + if( /data/g_y1_2/item_26  = 'no', 1, 0) + if( /data/g_y1_2/item_27  = 'no', 1, 0) + if( /data/g_y1_2/item_28  = 'no', 1, 0) + if( /data/g_y1_2/item_29  = 'no', 1, 0) + if( /data/g_y1_2/item_30  = 'no', 1, 0) + if( /data/g_y1_2/item_31  = 'no', 1, 0) + if( /data/g_y1_2/item_32  = 'no', 1, 0) + if( /data/g_y1_2/item_33  = 'no', 1, 0) + if( /data/g_y1_2/item_34  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_2_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2), if( /data/g_y1_2/item_18  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_19  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_20  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_21  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_22  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_23  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_24  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_25  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_26  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_27  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_28  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_29  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_30  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_31  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_32  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_33  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_34  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_2_multiplier" type="string" calculate="0.7"/>
+      <bind nodeset="/data/band_2_score" type="string" calculate="round( /data/band_2_yes_count  * 0.7 * 100) div 100"/>
+      <bind nodeset="/data/band_3_item_count" type="string" calculate="10"/>
+      <bind nodeset="/data/band_3_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3), if( /data/g_y2_3/item_35  = 'yes', 1, 0) + if( /data/g_y2_3/item_36  = 'yes', 1, 0) + if( /data/g_y2_3/item_37  = 'yes', 1, 0) + if( /data/g_y2_3/item_38  = 'yes', 1, 0) + if( /data/g_y2_3/item_39  = 'yes', 1, 0) + if( /data/g_y2_3/item_40  = 'yes', 1, 0) + if( /data/g_y2_3/item_41  = 'yes', 1, 0) + if( /data/g_y2_3/item_42  = 'yes', 1, 0) + if( /data/g_y2_3/item_43  = 'yes', 1, 0) + if( /data/g_y2_3/item_44  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_3_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3), if( /data/g_y2_3/item_35  = 'no', 1, 0) + if( /data/g_y2_3/item_36  = 'no', 1, 0) + if( /data/g_y2_3/item_37  = 'no', 1, 0) + if( /data/g_y2_3/item_38  = 'no', 1, 0) + if( /data/g_y2_3/item_39  = 'no', 1, 0) + if( /data/g_y2_3/item_40  = 'no', 1, 0) + if( /data/g_y2_3/item_41  = 'no', 1, 0) + if( /data/g_y2_3/item_42  = 'no', 1, 0) + if( /data/g_y2_3/item_43  = 'no', 1, 0) + if( /data/g_y2_3/item_44  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_3_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3), if( /data/g_y2_3/item_35  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_36  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_37  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_38  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_39  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_40  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_41  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_42  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_43  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_44  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_3_multiplier" type="string" calculate="1.2"/>
+      <bind nodeset="/data/band_3_score" type="string" calculate="round( /data/band_3_yes_count  * 1.2 * 100) div 100"/>
+      <bind nodeset="/data/band_4_item_count" type="string" calculate="6"/>
+      <bind nodeset="/data/band_4_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4), if( /data/g_y3_4/item_45  = 'yes', 1, 0) + if( /data/g_y3_4/item_46  = 'yes', 1, 0) + if( /data/g_y3_4/item_47  = 'yes', 1, 0) + if( /data/g_y3_4/item_48  = 'yes', 1, 0) + if( /data/g_y3_4/item_49  = 'yes', 1, 0) + if( /data/g_y3_4/item_50  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_4_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4), if( /data/g_y3_4/item_45  = 'no', 1, 0) + if( /data/g_y3_4/item_46  = 'no', 1, 0) + if( /data/g_y3_4/item_47  = 'no', 1, 0) + if( /data/g_y3_4/item_48  = 'no', 1, 0) + if( /data/g_y3_4/item_49  = 'no', 1, 0) + if( /data/g_y3_4/item_50  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_4_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4), if( /data/g_y3_4/item_45  = 'not_assessed', 1, 0) + if( /data/g_y3_4/item_46  = 'not_assessed', 1, 0) + if( /data/g_y3_4/item_47  = 'not_assessed', 1, 0) + if( /data/g_y3_4/item_48  = 'not_assessed', 1, 0) + if( /data/g_y3_4/item_49  = 'not_assessed', 1, 0) + if( /data/g_y3_4/item_50  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_4_multiplier" type="string" calculate="2.0"/>
+      <bind nodeset="/data/band_4_score" type="string" calculate="round( /data/band_4_yes_count  * 2.0 * 100) div 100"/>
+      <bind nodeset="/data/band_5_item_count" type="string" calculate="6"/>
+      <bind nodeset="/data/band_5_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5), if( /data/g_y4_5/item_51  = 'yes', 1, 0) + if( /data/g_y4_5/item_52  = 'yes', 1, 0) + if( /data/g_y4_5/item_53  = 'yes', 1, 0) + if( /data/g_y4_5/item_54  = 'yes', 1, 0) + if( /data/g_y4_5/item_55  = 'yes', 1, 0) + if( /data/g_y4_5/item_56  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_5_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5), if( /data/g_y4_5/item_51  = 'no', 1, 0) + if( /data/g_y4_5/item_52  = 'no', 1, 0) + if( /data/g_y4_5/item_53  = 'no', 1, 0) + if( /data/g_y4_5/item_54  = 'no', 1, 0) + if( /data/g_y4_5/item_55  = 'no', 1, 0) + if( /data/g_y4_5/item_56  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_5_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5), if( /data/g_y4_5/item_51  = 'not_assessed', 1, 0) + if( /data/g_y4_5/item_52  = 'not_assessed', 1, 0) + if( /data/g_y4_5/item_53  = 'not_assessed', 1, 0) + if( /data/g_y4_5/item_54  = 'not_assessed', 1, 0) + if( /data/g_y4_5/item_55  = 'not_assessed', 1, 0) + if( /data/g_y4_5/item_56  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_5_multiplier" type="string" calculate="2.0"/>
+      <bind nodeset="/data/band_5_score" type="string" calculate="round( /data/band_5_yes_count  * 2.0 * 100) div 100"/>
+      <bind nodeset="/data/band_6_item_count" type="string" calculate="5"/>
+      <bind nodeset="/data/band_6_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6), if( /data/g_y5_6/item_57  = 'yes', 1, 0) + if( /data/g_y5_6/item_58  = 'yes', 1, 0) + if( /data/g_y5_6/item_59  = 'yes', 1, 0) + if( /data/g_y5_6/item_60  = 'yes', 1, 0) + if( /data/g_y5_6/item_61  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_6_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6), if( /data/g_y5_6/item_57  = 'no', 1, 0) + if( /data/g_y5_6/item_58  = 'no', 1, 0) + if( /data/g_y5_6/item_59  = 'no', 1, 0) + if( /data/g_y5_6/item_60  = 'no', 1, 0) + if( /data/g_y5_6/item_61  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_6_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6), if( /data/g_y5_6/item_57  = 'not_assessed', 1, 0) + if( /data/g_y5_6/item_58  = 'not_assessed', 1, 0) + if( /data/g_y5_6/item_59  = 'not_assessed', 1, 0) + if( /data/g_y5_6/item_60  = 'not_assessed', 1, 0) + if( /data/g_y5_6/item_61  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_6_multiplier" type="string" calculate="2.4"/>
+      <bind nodeset="/data/band_6_score" type="string" calculate="round( /data/band_6_yes_count  * 2.4 * 100) div 100"/>
+      <bind nodeset="/data/band_7_item_count" type="string" calculate="4"/>
+      <bind nodeset="/data/band_7_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7), if( /data/g_y6_7/item_62  = 'yes', 1, 0) + if( /data/g_y6_7/item_63  = 'yes', 1, 0) + if( /data/g_y6_7/item_64  = 'yes', 1, 0) + if( /data/g_y6_7/item_65  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_7_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7), if( /data/g_y6_7/item_62  = 'no', 1, 0) + if( /data/g_y6_7/item_63  = 'no', 1, 0) + if( /data/g_y6_7/item_64  = 'no', 1, 0) + if( /data/g_y6_7/item_65  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_7_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7), if( /data/g_y6_7/item_62  = 'not_assessed', 1, 0) + if( /data/g_y6_7/item_63  = 'not_assessed', 1, 0) + if( /data/g_y6_7/item_64  = 'not_assessed', 1, 0) + if( /data/g_y6_7/item_65  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_7_multiplier" type="string" calculate="3.0"/>
+      <bind nodeset="/data/band_7_score" type="string" calculate="round( /data/band_7_yes_count  * 3.0 * 100) div 100"/>
+      <bind nodeset="/data/band_8_item_count" type="string" calculate="5"/>
+      <bind nodeset="/data/band_8_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8), if( /data/g_y7_8/item_66  = 'yes', 1, 0) + if( /data/g_y7_8/item_67  = 'yes', 1, 0) + if( /data/g_y7_8/item_68  = 'yes', 1, 0) + if( /data/g_y7_8/item_69  = 'yes', 1, 0) + if( /data/g_y7_8/item_70  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_8_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8), if( /data/g_y7_8/item_66  = 'no', 1, 0) + if( /data/g_y7_8/item_67  = 'no', 1, 0) + if( /data/g_y7_8/item_68  = 'no', 1, 0) + if( /data/g_y7_8/item_69  = 'no', 1, 0) + if( /data/g_y7_8/item_70  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_8_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8), if( /data/g_y7_8/item_66  = 'not_assessed', 1, 0) + if( /data/g_y7_8/item_67  = 'not_assessed', 1, 0) + if( /data/g_y7_8/item_68  = 'not_assessed', 1, 0) + if( /data/g_y7_8/item_69  = 'not_assessed', 1, 0) + if( /data/g_y7_8/item_70  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_8_multiplier" type="string" calculate="2.4"/>
+      <bind nodeset="/data/band_8_score" type="string" calculate="round( /data/band_8_yes_count  * 2.4 * 100) div 100"/>
+      <bind nodeset="/data/band_9_item_count" type="string" calculate="4"/>
+      <bind nodeset="/data/band_9_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9), if( /data/g_y8_9/item_71  = 'yes', 1, 0) + if( /data/g_y8_9/item_72  = 'yes', 1, 0) + if( /data/g_y8_9/item_73  = 'yes', 1, 0) + if( /data/g_y8_9/item_74  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_9_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9), if( /data/g_y8_9/item_71  = 'no', 1, 0) + if( /data/g_y8_9/item_72  = 'no', 1, 0) + if( /data/g_y8_9/item_73  = 'no', 1, 0) + if( /data/g_y8_9/item_74  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_9_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9), if( /data/g_y8_9/item_71  = 'not_assessed', 1, 0) + if( /data/g_y8_9/item_72  = 'not_assessed', 1, 0) + if( /data/g_y8_9/item_73  = 'not_assessed', 1, 0) + if( /data/g_y8_9/item_74  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_9_multiplier" type="string" calculate="3.0"/>
+      <bind nodeset="/data/band_9_score" type="string" calculate="round( /data/band_9_yes_count  * 3.0 * 100) div 100"/>
+      <bind nodeset="/data/band_10_item_count" type="string" calculate="3"/>
+      <bind nodeset="/data/band_10_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10), if( /data/g_y9_10/item_75  = 'yes', 1, 0) + if( /data/g_y9_10/item_76  = 'yes', 1, 0) + if( /data/g_y9_10/item_77  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_10_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10), if( /data/g_y9_10/item_75  = 'no', 1, 0) + if( /data/g_y9_10/item_76  = 'no', 1, 0) + if( /data/g_y9_10/item_77  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_10_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10), if( /data/g_y9_10/item_75  = 'not_assessed', 1, 0) + if( /data/g_y9_10/item_76  = 'not_assessed', 1, 0) + if( /data/g_y9_10/item_77  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_10_multiplier" type="string" calculate="4.0"/>
+      <bind nodeset="/data/band_10_score" type="string" calculate="round( /data/band_10_yes_count  * 4.0 * 100) div 100"/>
+      <bind nodeset="/data/band_11_item_count" type="string" calculate="4"/>
+      <bind nodeset="/data/band_11_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11), if( /data/g_y10_11/item_78  = 'yes', 1, 0) + if( /data/g_y10_11/item_79  = 'yes', 1, 0) + if( /data/g_y10_11/item_80  = 'yes', 1, 0) + if( /data/g_y10_11/item_81  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_11_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11), if( /data/g_y10_11/item_78  = 'no', 1, 0) + if( /data/g_y10_11/item_79  = 'no', 1, 0) + if( /data/g_y10_11/item_80  = 'no', 1, 0) + if( /data/g_y10_11/item_81  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_11_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11), if( /data/g_y10_11/item_78  = 'not_assessed', 1, 0) + if( /data/g_y10_11/item_79  = 'not_assessed', 1, 0) + if( /data/g_y10_11/item_80  = 'not_assessed', 1, 0) + if( /data/g_y10_11/item_81  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_11_multiplier" type="string" calculate="3.0"/>
+      <bind nodeset="/data/band_11_score" type="string" calculate="round( /data/band_11_yes_count  * 3.0 * 100) div 100"/>
+      <bind nodeset="/data/band_12_item_count" type="string" calculate="3"/>
+      <bind nodeset="/data/band_12_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12), if( /data/g_y11_12/item_82  = 'yes', 1, 0) + if( /data/g_y11_12/item_83  = 'yes', 1, 0) + if( /data/g_y11_12/item_84  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_12_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12), if( /data/g_y11_12/item_82  = 'no', 1, 0) + if( /data/g_y11_12/item_83  = 'no', 1, 0) + if( /data/g_y11_12/item_84  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_12_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12), if( /data/g_y11_12/item_82  = 'not_assessed', 1, 0) + if( /data/g_y11_12/item_83  = 'not_assessed', 1, 0) + if( /data/g_y11_12/item_84  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_12_multiplier" type="string" calculate="4.0"/>
+      <bind nodeset="/data/band_12_score" type="string" calculate="round( /data/band_12_yes_count  * 4.0 * 100) div 100"/>
+      <bind nodeset="/data/band_13_item_count" type="string" calculate="5"/>
+      <bind nodeset="/data/band_13_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13), if( /data/g_y12_15/item_85  = 'yes', 1, 0) + if( /data/g_y12_15/item_86  = 'yes', 1, 0) + if( /data/g_y12_15/item_87  = 'yes', 1, 0) + if( /data/g_y12_15/item_88  = 'yes', 1, 0) + if( /data/g_y12_15/item_89  = 'yes', 1, 0), 0)"/>
+      <bind nodeset="/data/band_13_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13), if( /data/g_y12_15/item_85  = 'no', 1, 0) + if( /data/g_y12_15/item_86  = 'no', 1, 0) + if( /data/g_y12_15/item_87  = 'no', 1, 0) + if( /data/g_y12_15/item_88  = 'no', 1, 0) + if( /data/g_y12_15/item_89  = 'no', 1, 0), 0)"/>
+      <bind nodeset="/data/band_13_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13), if( /data/g_y12_15/item_85  = 'not_assessed', 1, 0) + if( /data/g_y12_15/item_86  = 'not_assessed', 1, 0) + if( /data/g_y12_15/item_87  = 'not_assessed', 1, 0) + if( /data/g_y12_15/item_88  = 'not_assessed', 1, 0) + if( /data/g_y12_15/item_89  = 'not_assessed', 1, 0), 0)"/>
+      <bind nodeset="/data/band_13_multiplier" type="string" calculate="2.5"/>
+      <bind nodeset="/data/band_13_score" type="string" calculate="round( /data/band_13_yes_count  * 2.5 * 100) div 100"/>
+      <bind nodeset="/data/total_yes_items" type="string" calculate=" /data/band_1_yes_count  +  /data/band_2_yes_count  +  /data/band_3_yes_count  +  /data/band_4_yes_count  +  /data/band_5_yes_count  +  /data/band_6_yes_count  +  /data/band_7_yes_count  +  /data/band_8_yes_count  +  /data/band_9_yes_count  +  /data/band_10_yes_count  +  /data/band_11_yes_count  +  /data/band_12_yes_count  +  /data/band_13_yes_count "/>
+      <bind nodeset="/data/total_no_items" type="string" calculate=" /data/band_1_no_count  +  /data/band_2_no_count  +  /data/band_3_no_count  +  /data/band_4_no_count  +  /data/band_5_no_count  +  /data/band_6_no_count  +  /data/band_7_no_count  +  /data/band_8_no_count  +  /data/band_9_no_count  +  /data/band_10_no_count  +  /data/band_11_no_count  +  /data/band_12_no_count  +  /data/band_13_no_count "/>
+      <bind nodeset="/data/total_not_assessed_items" type="string" calculate=" /data/band_1_not_assessed  +  /data/band_2_not_assessed  +  /data/band_3_not_assessed  +  /data/band_4_not_assessed  +  /data/band_5_not_assessed  +  /data/band_6_not_assessed  +  /data/band_7_not_assessed  +  /data/band_8_not_assessed  +  /data/band_9_not_assessed  +  /data/band_10_not_assessed  +  /data/band_11_not_assessed  +  /data/band_12_not_assessed  +  /data/band_13_not_assessed "/>
+      <bind nodeset="/data/raw_score" type="string" calculate=" /data/total_yes_items "/>
+      <bind nodeset="/data/social_age_months" type="string" calculate="round(( /data/band_1_score  +  /data/band_2_score  +  /data/band_3_score  +  /data/band_4_score  +  /data/band_5_score  +  /data/band_6_score  +  /data/band_7_score  +  /data/band_8_score  +  /data/band_9_score  +  /data/band_10_score  +  /data/band_11_score  +  /data/band_12_score  +  /data/band_13_score ) * 100) div 100"/>
+      <bind nodeset="/data/social_age_years" type="string" calculate="floor( /data/social_age_months  div 12)"/>
+      <bind nodeset="/data/social_age_remaining_months" type="string" calculate="round(( /data/social_age_months  - ( /data/social_age_years  * 12)) * 10) div 10"/>
+      <bind nodeset="/data/score_status" type="string" calculate="if( /data/g_child/age_valid  != 'yes', 'invalid_age', if( /data/total_not_assessed_items  &gt; 0, 'incomplete', 'complete'))"/>
+      <bind nodeset="/data/social_quotient_raw" type="string" calculate="if( /data/score_status  = 'complete' and  /data/g_child/ca_months_dec  &gt; 0,  /data/social_age_months  div  /data/g_child/ca_months_dec  * 100, '')"/>
+      <bind nodeset="/data/social_quotient_rounded" type="string" calculate="if( /data/score_status  = 'complete' and  /data/social_quotient_raw  != '', round( /data/social_quotient_raw ), '')"/>
+      <bind nodeset="/data/sq_interpretation" type="string" calculate="if( /data/score_status  != 'complete', 'Incomplete', if( /data/social_quotient_rounded  = '', 'Not interpretable (age under 1 day)', if( /data/social_quotient_rounded  &gt;= 130, 'Very Superior', if( /data/social_quotient_rounded  &gt;= 120, 'Superior', if( /data/social_quotient_rounded  &gt;= 110, 'High Average', if( /data/social_quotient_rounded  &gt;= 90, 'Average', if( /data/social_quotient_rounded  &gt;= 80, 'Low Average', if( /data/social_quotient_rounded  &gt;= 70, 'Borderline', 'Social Developmental Delay'))))))))"/>
+      <bind nodeset="/data/na_reason" type="string" required="true()" relevant=" /data/total_not_assessed_items  &gt; 0"/>
+      <bind nodeset="/data/clinical_notes" type="string"/>
+      <bind nodeset="/data/result_complete" readonly="true()" type="string" relevant=" /data/score_status  = 'complete'"/>
+      <bind nodeset="/data/result_incomplete" readonly="true()" type="string" relevant=" /data/score_status  = 'incomplete'"/>
+      <bind nodeset="/data/result_invalid" readonly="true()" type="string" relevant=" /data/score_status  = 'invalid_age'"/>
+      <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary"/>
+      <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary"/>
+      <bind nodeset="/data/g_supporting_docs/upload_caption" type="string"/>
+      <bind nodeset="/data/scoring_version" type="string" calculate="'vsms-v2-indian-adaptation'"/>
+      <bind nodeset="/data/scoring_notes" type="string" calculate="'VSMS Indian adaptation (Malin 1965): SA = sum of (Yes count * age-band multiplier). Multipliers: 0-1y:0.7, 1-2y:0.7, 2-3y:1.2, 3-4y:2.0, 4-5y:2.0, 5-6y:2.4, 6-7y:3.0, 7-8y:2.4, 8-9y:3.0, 9-10y:4.0, 10-11y:3.0, 11-12y:4.0, 12-15y:2.5.'"/>
+      <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
+    </model>
+  </h:head>
+  <h:body>
+    <group appearance="field-list" ref="/data/inputs">
+      <label>Participant</label>
+      <group appearance="field-list" ref="/data/inputs/user">
+        <label>User</label>
+      </group>
+      <group appearance="field-list" ref="/data/inputs/contact">
+        <label>Select child / beneficiary</label>
+        <input ref="/data/inputs/contact/_id" appearance="select-contact type-participant">
+          <label>Select participant</label>
+        </input>
+      </group>
+    </group>
+    <group ref="/data/g_intro">
+      <label>Vineland Social Maturity Scale (VSMS)</label>
+      <input ref="/data/g_intro/vsms_disclaimer">
+        <label>This assessment is a social maturity screening tool. It does not provide a diagnosis. Results must be interpreted by a qualified clinician.</label>
+      </input>
+      <select1 ref="/data/g_intro/acknowledged">
+        <label>I confirm that this assessment is being completed by or reviewed with a trained/authorized health worker.</label>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_child">
+      <label>Child details &amp; assessment date</label>
+      <input ref="/data/g_child/assessment_date">
+        <label>Assessment date</label>
+      </input>
+      <input ref="/data/g_child/child_dob">
+        <label>Child date of birth</label>
+        <hint>Contacts do not store date of birth, so it is captured here.</hint>
+      </input>
+      <input ref="/data/g_child/dob_warning">
+        <label>**WARNING:** Child date of birth is missing or invalid. Please enter DOB before scoring. Do not guess age.</label>
+      </input>
+      <input ref="/data/g_child/ca_display">
+        <label> Chronological age: **<output value=" /data/g_child/ca_years_display "/>y <output value=" /data/g_child/ca_rem_months "/>m** (<output value=" /data/g_child/ca_days "/> days). </label>
+      </input>
+      <select1 ref="/data/g_child/show_all">
+        <label>Show all VSMS items? (trained assessors)</label>
+        <hint>No = show birth through child age band; future bands hidden. Yes = show all bands.</hint>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y0_1">
+      <label>0–1 year</label>
+      <select1 ref="/data/g_y0_1/item_1">
+        <label>1. Cries, laughs</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_2">
+        <label>2. Balances head</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_3">
+        <label>3. Grasps object within reach</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_4">
+        <label>4. Reaches for familiar persons</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_5">
+        <label>5. Rolls over (unassisted)</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_6">
+        <label>6. Reaches for nearby objects</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_7">
+        <label>7. Occupies self unattended*</label>
+        <hint>Speech/Language-related</hint>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_8">
+        <label>8. Sits unsupported</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_9">
+        <label>9. Pulls self upright</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_10">
+        <label>10. Talks, imitates sounds</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_11">
+        <label>11. Drinks from cup or glass assisted</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_12">
+        <label>12. Moves about on floor, (creeping, crawling)</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_13">
+        <label>13. Grasps with thumb and finger</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_14">
+        <label>14. Demands personal attention</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_15">
+        <label>15. Stands alone</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_16">
+        <label>16. Does not drool</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y0_1/item_17">
+        <label>17. Follows simple instructions</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y1_2">
+      <label>1–2 years</label>
+      <select1 ref="/data/g_y1_2/item_18">
+        <label>18. Walks about room unattended</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_19">
+        <label>19. Marks with pencil or crayon</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_20">
+        <label>20. Masticates (chews) solid or semi-solid food</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_21">
+        <label>21. Removes shoes or sandals, pulls off socks</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_22">
+        <label>22. Transfers objects</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_23">
+        <label>23. Overcomes simple obstacles*</label>
+        <hint>Speech/Language-related</hint>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_24">
+        <label>24. Fetches or carries familiar objects</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_25">
+        <label>25. Drinks from cup or glass unassisted</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_26">
+        <label>26. Walks or uses a go-cart for walking*</label>
+        <hint>Speech/Language-related</hint>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_27">
+        <label>27. Plays with own hands</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_28">
+        <label>28. Eats with own hands</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_29">
+        <label>29. Goes about house or yard</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_30">
+        <label>30. Discriminates edible substances from non-edibles</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_31">
+        <label>31. Uses names of familiar objects</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_32">
+        <label>32. Walks up-stairs unassisted</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_33">
+        <label>33. Unwraps sweets, chocolates</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y1_2/item_34">
+        <label>34. Talks in short sentences</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y2_3">
+      <label>2–3 years</label>
+      <select1 ref="/data/g_y2_3/item_35">
+        <label>35. Signals (asks) to go to toilet</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y2_3/item_36">
+        <label>36. Initiates own play activities</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y2_3/item_37">
+        <label>37. Removes shirt or frock (if unbuttoned)</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y2_3/item_38">
+        <label>38. Eats with spoon</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y2_3/item_39">
+        <label>39. Drinks (water) unassisted (Gets drink unassisted)</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y2_3/item_40">
+        <label>40. Dries own hands</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y2_3/item_41">
+        <label>41. Avoids simple hazards</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y2_3/item_42">
+        <label>42. Puts on shirt or frock unassisted (need not button)</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y2_3/item_43">
+        <label>43. Can do paper folding</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y2_3/item_44">
+        <label>44. Relates experiences</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y3_4">
+      <label>3–4 years</label>
+      <select1 ref="/data/g_y3_4/item_45">
+        <label>45. Walks down stairs, one step at a time</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y3_4/item_46">
+        <label>46. Plays cooperatively at kindergarten level</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y3_4/item_47">
+        <label>47. Buttons shirt or frock</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y3_4/item_48">
+        <label>48. Helps at little household tasks</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y3_4/item_49">
+        <label>49. Performs for others</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y3_4/item_50">
+        <label>50. Washes hands unaided</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y4_5">
+      <label>4–5 years</label>
+      <select1 ref="/data/g_y4_5/item_51">
+        <label>51. Cares for self at toilet</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y4_5/item_52">
+        <label>52. Washes face unassisted</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y4_5/item_53">
+        <label>53. Goes about neighborhood unattended</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y4_5/item_54">
+        <label>54. Dresses self except for tying (tying laces, etc.)</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y4_5/item_55">
+        <label>55. Uses pencil or crayon for drawing</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y4_5/item_56">
+        <label>56. Plays competitive exercise games</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y5_6">
+      <label>5–6 years</label>
+      <select1 ref="/data/g_y5_6/item_57">
+        <label>57. Uses skates, sled, or wagon</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y5_6/item_58">
+        <label>58. Prints (writes) simple English words</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y5_6/item_59">
+        <label>59. Plays simple games requiring taking turns</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y5_6/item_60">
+        <label>60. Is trusted with money</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y5_6/item_61">
+        <label>61. Goes to school unattended</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y6_7">
+      <label>6–7 years</label>
+      <select1 ref="/data/g_y6_7/item_62">
+        <label>62. Uses table knife for spreading</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y6_7/item_63">
+        <label>63. Uses pencil for writing</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y6_7/item_64">
+        <label>64. Bathes self assisted</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y6_7/item_65">
+        <label>65. Goes to bed unassisted</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y7_8">
+      <label>7–8 years</label>
+      <select1 ref="/data/g_y7_8/item_66">
+        <label>66. Tells time to quarter hour</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y7_8/item_67">
+        <label>67. Helps himself at table (using utensils, etc.)</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y7_8/item_68">
+        <label>68. Refuses to believe in fairy tales, Santa Claus, etc.*</label>
+        <hint>Speech/Language-related</hint>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y7_8/item_69">
+        <label>69. Participates in pre-adolescent play</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y7_8/item_70">
+        <label>70. Combs or brushes hair</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y8_9">
+      <label>8–9 years</label>
+      <select1 ref="/data/g_y8_9/item_71">
+        <label>71. Uses tools or utensils</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y8_9/item_72">
+        <label>72. Does routine household tasks</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y8_9/item_73">
+        <label>73. Reads on own initiative</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y8_9/item_74">
+        <label>74. Bathes self unaided</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y9_10">
+      <label>9–10 years</label>
+      <select1 ref="/data/g_y9_10/item_75">
+        <label>75. Cares for self at table (e.g. prepares simple food)</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y9_10/item_76">
+        <label>76. Makes minor purchases</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y9_10/item_77">
+        <label>77. Goes about home town freely</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y10_11">
+      <label>10–11 years</label>
+      <select1 ref="/data/g_y10_11/item_78">
+        <label>78. Writes occasional short letters</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y10_11/item_79">
+        <label>79. Makes independent telephone calls</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y10_11/item_80">
+        <label>80. Does small remunerative work; makes creative effort</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y10_11/item_81">
+        <label>81. Answers ads; writes letters for information</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y11_12">
+      <label>11–12 years</label>
+      <select1 ref="/data/g_y11_12/item_82">
+        <label>82. Does simple creative work</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y11_12/item_83">
+        <label>83. Is left to care for self or others</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y11_12/item_84">
+        <label>84. Enjoys reading books, newspapers, magazines</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <group ref="/data/g_y12_15">
+      <label>12–15 years</label>
+      <select1 ref="/data/g_y12_15/item_85">
+        <label>85. Plays difficult games</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y12_15/item_86">
+        <label>86. Exercises complete care for dress</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y12_15/item_87">
+        <label>87. Buys own clothing accessories*</label>
+        <hint>Speech/Language-related</hint>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y12_15/item_88">
+        <label>88. Engages in adolescent group activities*</label>
+        <hint>Speech/Language-related</hint>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/g_y12_15/item_89">
+        <label>89. Performs responsible routine chores</label>
+        <itemset nodeset="instance('vsms_response')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <input ref="/data/na_reason">
+      <label>Reason for items not assessed</label>
+    </input>
+    <input ref="/data/clinical_notes">
+      <label>Clinical notes</label>
+    </input>
+    <input ref="/data/result_complete">
+      <label> **RESULTS BREAKDOWN**\n\n| Age range | Yes count | Multiplier | Calculation | Score |\n| :--- | :---: | :---: | :---: | :---: |\n| 0–1 year | <output value=" /data/band_1_yes_count "/> | 0.7 | <output value=" /data/band_1_yes_count "/> × 0.7 | <output value=" /data/band_1_score "/> |\n| 1–2 years | <output value=" /data/band_2_yes_count "/> | 0.7 | <output value=" /data/band_2_yes_count "/> × 0.7 | <output value=" /data/band_2_score "/> |\n| 2–3 years | <output value=" /data/band_3_yes_count "/> | 1.2 | <output value=" /data/band_3_yes_count "/> × 1.2 | <output value=" /data/band_3_score "/> |\n| 3–4 years | <output value=" /data/band_4_yes_count "/> | 2.0 | <output value=" /data/band_4_yes_count "/> × 2.0 | <output value=" /data/band_4_score "/> |\n| 4–5 years | <output value=" /data/band_5_yes_count "/> | 2.0 | <output value=" /data/band_5_yes_count "/> × 2.0 | <output value=" /data/band_5_score "/> |\n| 5–6 years | <output value=" /data/band_6_yes_count "/> | 2.4 | <output value=" /data/band_6_yes_count "/> × 2.4 | <output value=" /data/band_6_score "/> |\n| 6–7 years | <output value=" /data/band_7_yes_count "/> | 3.0 | <output value=" /data/band_7_yes_count "/> × 3.0 | <output value=" /data/band_7_score "/> |\n| 7–8 years | <output value=" /data/band_8_yes_count "/> | 2.4 | <output value=" /data/band_8_yes_count "/> × 2.4 | <output value=" /data/band_8_score "/> |\n| 8–9 years | <output value=" /data/band_9_yes_count "/> | 3.0 | <output value=" /data/band_9_yes_count "/> × 3.0 | <output value=" /data/band_9_score "/> |\n| 9–10 years | <output value=" /data/band_10_yes_count "/> | 4.0 | <output value=" /data/band_10_yes_count "/> × 4.0 | <output value=" /data/band_10_score "/> |\n| 10–11 years | <output value=" /data/band_11_yes_count "/> | 3.0 | <output value=" /data/band_11_yes_count "/> × 3.0 | <output value=" /data/band_11_score "/> |\n| 11–12 years | <output value=" /data/band_12_yes_count "/> | 4.0 | <output value=" /data/band_12_yes_count "/> × 4.0 | <output value=" /data/band_12_score "/> |\n| 12–15 years | <output value=" /data/band_13_yes_count "/> | 2.5 | <output value=" /data/band_13_yes_count "/> × 2.5 | <output value=" /data/band_13_score "/> |\n\n**Total Social Age (SA) score:** <output value=" /data/social_age_months "/> (<output value=" /data/social_age_years "/>y <output value=" /data/social_age_remaining_months "/>m)\n**Social Quotient (SQ):** <output value=" /data/social_quotient_rounded "/> (raw: <output value=" /data/social_quotient_raw "/>) &amp;mdash; **<output value=" /data/sq_interpretation "/>**\n\nSA = sum of age-range scores (qualifying Yes count × multiplier). SQ = SA / chronological age × 100.\nThis is a screening estimate and must be reviewed by a qualified clinician. </label>
+    </input>
+    <input ref="/data/result_incomplete">
+      <label>⚠️ Score incomplete — clinician review required. Some items were NOT ASSESSED; Social Age and SQ are withheld.</label>
+    </input>
+    <input ref="/data/result_invalid">
+      <label>❌ Chronological age is outside the VSMS supported range (birth through 15 years). Result marked invalid_age.</label>
+    </input>
+    <group ref="/data/g_supporting_docs">
+      <label>Supporting Documents / Scale Upload</label>
+      <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*">
+        <label>Upload completed scale / assessment sheet (image)</label>
+        <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG. For PDF use next field.</hint>
+      </upload>
+      <upload ref="/data/g_supporting_docs/upload_scale_pdf" mediatype="application/*">
+        <label>Upload completed scale / assessment sheet (PDF)</label>
+        <hint>Upload a PDF of the completed paper scale if not already uploaded as image. Accepts PDF.</hint>
+      </upload>
+      <input ref="/data/g_supporting_docs/upload_caption">
+        <label>Attachment caption / description (optional)</label>
+      </input>
+    </group>
+  </h:body>
+</h:html>

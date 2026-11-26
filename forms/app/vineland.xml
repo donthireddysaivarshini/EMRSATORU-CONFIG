@@ -1298,7 +1298,7 @@
       <label>❌ Invalid age: child must be 0–15 years for VSMS.</label>
     </input>
     <group ref="/data/g_supporting_docs">
-      <label>Supporting Documents / Scale Upload</label>
+      <label>Upload scale sheets</label>
       <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*">
         <label>Upload completed scale / assessment sheet (image)</label>
         <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG. For PDF use next field.</hint>

@@ -361,7 +361,7 @@ AD8 <output value=" /data/g_ad8/ad8_total "/>/8 | HMSE <output value=" /data/g_h
             <value>Assessor notes</value>
           </text>
           <text id="/data/g_supporting_docs:label">
-            <value>Supporting Documents / Scale Upload</value>
+            <value>Upload scale sheets</value>
           </text>
           <text id="/data/g_supporting_docs/upload_scale_image:label">
             <value>Upload completed scale / assessment sheet (image)</value>
