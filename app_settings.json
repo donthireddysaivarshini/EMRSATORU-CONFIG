@@ -6726,5 +6726,13 @@
       ]
     }
   },
-  "purge": {}
+  "purge": {},
+  "place_hierarchy_types": [
+    "screening_camp"
+  ],
+  "place_hierarchy": {
+    "types": [
+      "screening_camp"
+    ]
+  }
 }
