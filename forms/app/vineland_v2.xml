@@ -27,6 +27,7 @@
               <date_of_birth/>
               <sex/>
               <cr_no/>
+              <age/>
             </contact>
           </inputs>
           <patient_uuid/>
@@ -865,6 +866,7 @@
       <bind nodeset="/data/scoring_version" type="string" calculate="'vsms-v2-indian-adaptation'"/>
       <bind nodeset="/data/scoring_notes" type="string" calculate="'VSMS Indian adaptation (Malin 1965): SA = sum of (Yes count * age-band multiplier). Multipliers: 0-1y:0.7, 1-2y:0.7, 2-3y:1.2, 3-4y:2.0, 4-5y:2.0, 5-6y:2.4, 6-7y:3.0, 7-8y:2.4, 8-9y:3.0, 9-10y:4.0, 10-11y:3.0, 11-12y:4.0, 12-15y:2.5.'"/>
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
+      <bind nodeset="/data/inputs/contact/age" type="string"/>
       <bind nodeset="/data/band_1_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1), if( /data/g_y0_1/item_1  = 'half', 1, 0) + if( /data/g_y0_1/item_2  = 'half', 1, 0) + if( /data/g_y0_1/item_3  = 'half', 1, 0) + if( /data/g_y0_1/item_4  = 'half', 1, 0) + if( /data/g_y0_1/item_5  = 'half', 1, 0) + if( /data/g_y0_1/item_6  = 'half', 1, 0) + if( /data/g_y0_1/item_7  = 'half', 1, 0) + if( /data/g_y0_1/item_8  = 'half', 1, 0) + if( /data/g_y0_1/item_9  = 'half', 1, 0) + if( /data/g_y0_1/item_10  = 'half', 1, 0) + if( /data/g_y0_1/item_11  = 'half', 1, 0) + if( /data/g_y0_1/item_12  = 'half', 1, 0) + if( /data/g_y0_1/item_13  = 'half', 1, 0) + if( /data/g_y0_1/item_14  = 'half', 1, 0) + if( /data/g_y0_1/item_15  = 'half', 1, 0) + if( /data/g_y0_1/item_16  = 'half', 1, 0) + if( /data/g_y0_1/item_17  = 'half', 1, 0), 0)"/>
       <bind nodeset="/data/band_2_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2), if( /data/g_y1_2/item_18  = 'half', 1, 0) + if( /data/g_y1_2/item_19  = 'half', 1, 0) + if( /data/g_y1_2/item_20  = 'half', 1, 0) + if( /data/g_y1_2/item_21  = 'half', 1, 0) + if( /data/g_y1_2/item_22  = 'half', 1, 0) + if( /data/g_y1_2/item_23  = 'half', 1, 0) + if( /data/g_y1_2/item_24  = 'half', 1, 0) + if( /data/g_y1_2/item_25  = 'half', 1, 0) + if( /data/g_y1_2/item_26  = 'half', 1, 0) + if( /data/g_y1_2/item_27  = 'half', 1, 0) + if( /data/g_y1_2/item_28  = 'half', 1, 0) + if( /data/g_y1_2/item_29  = 'half', 1, 0) + if( /data/g_y1_2/item_30  = 'half', 1, 0) + if( /data/g_y1_2/item_31  = 'half', 1, 0) + if( /data/g_y1_2/item_32  = 'half', 1, 0) + if( /data/g_y1_2/item_33  = 'half', 1, 0) + if( /data/g_y1_2/item_34  = 'half', 1, 0), 0)"/>
       <bind nodeset="/data/band_3_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3), if( /data/g_y2_3/item_35  = 'half', 1, 0) + if( /data/g_y2_3/item_36  = 'half', 1, 0) + if( /data/g_y2_3/item_37  = 'half', 1, 0) + if( /data/g_y2_3/item_38  = 'half', 1, 0) + if( /data/g_y2_3/item_39  = 'half', 1, 0) + if( /data/g_y2_3/item_40  = 'half', 1, 0) + if( /data/g_y2_3/item_41  = 'half', 1, 0) + if( /data/g_y2_3/item_42  = 'half', 1, 0) + if( /data/g_y2_3/item_43  = 'half', 1, 0) + if( /data/g_y2_3/item_44  = 'half', 1, 0), 0)"/>

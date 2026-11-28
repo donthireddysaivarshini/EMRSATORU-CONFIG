@@ -256,6 +256,13 @@ def fix_first_load(text, form):
     if not sets:
         return text, None
     for ref, value in sets:
+        # the value may read a contact field the form never loaded (vsms and
+        # vineland_v2 had no inputs/contact/age); load it
+        for field in re.findall(r'/data/inputs/contact/([a-z_]+)', value):
+            if not re.search(r'<contact>.*?<%s/>.*?</contact>' % field, text, re.S):
+                text = once(text, '            </contact>', f'              <{field}/>\n            </contact>',
+                            f'{form} contact inputs')
+                text = add_binds(text, [f'<bind nodeset="/data/inputs/contact/{field}" type="string"/>'])
         m = re.search(r'<bind nodeset="%s"([^>]*)/>' % re.escape(ref), text)
         if not m:
             raise SystemExit(f'{form}: no bind for {ref}')
