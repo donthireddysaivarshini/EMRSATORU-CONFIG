@@ -497,20 +497,49 @@ def extract_assessment_visit_columns(r=None, visit_idx=None):
     att = attachment_names(r)
     rep_id = r.get('_id')
     att_cell = f'=HYPERLINK("{ATTACHMENT_BASE_URL}{rep_id}/{att[0]}", "View Attachment")' if (att and rep_id) else (', '.join(att) if att else None)
+    respondent = None
+    if fields.get('g_patient.attendant_name'):
+        rel = fields.get('g_patient.attendant_relation')
+        respondent = f"{fields.get('g_patient.attendant_name')} ({rel})" if rel else fields.get('g_patient.attendant_name')
+    elif fields.get('g_patient.other_name'):
+        respondent = f"{fields.get('g_patient.other_name')} (Other)"
+    else:
+        respondent = fields.get('g_informant.informant_name')
+
+    # Scale score summary for multi-select scales
+    scale_used = fields.get('g_assessment.scale_list') or fields.get('g_assessment.g_scale.scale_name')
+    score = fields.get('g_assessment.g_scale.score')
+    interpretation = fields.get('g_assessment.g_scale.interpretation')
+    if not score and scale_used:
+        scale_keys = [s for s in scale_used.split() if s]
+        scores_list = []
+        interp_list = []
+        for sk in scale_keys:
+            sc = fields.get(f'g_assessment.g_{sk}.{sk}_score')
+            inp = fields.get(f'g_assessment.g_{sk}.{sk}_interpretation')
+            if sc:
+                scores_list.append(f"{sk}: {sc}")
+            if inp:
+                interp_list.append(f"{sk}: {inp}")
+        if scores_list:
+            score = '; '.join(scores_list)
+        if interp_list:
+            interpretation = '; '.join(interp_list)
+
     return {
         'Visit #': visit_idx or 1,
-        'Date & time of assessment': iso_datetime(fields.get('g_assessment.assessment_datetime') or r.get('reported_date')),
+        'Date & time of assessment': iso_datetime(fields.get('g_assessment.assessment_date') or fields.get('g_assessment.assessment_datetime') or r.get('reported_date')),
         'Administered by (staff name/s)': fields.get('g_assessment.administered_by'),
         'Uploaded by': fields.get('g_assessment.uploaded_by'),
-        'Patient Name (Confirmed)': fields.get('g_patient.patient_name_confirm'),
-        'CR (Case Record) No. (Confirmed)': fields.get('g_patient.patient_cr_confirm'),
+        'Patient Name (Confirmed)': fields.get('g_patient.patient_name') or fields.get('g_patient.patient_name_confirm'),
+        'CR (Case Record) No. (Confirmed)': fields.get('g_patient.patient_cr') or fields.get('g_patient.patient_cr_confirm'),
         'Type of consent obtained': {'written': 'Written', 'verbal': 'Verbal'}.get(consent_mode, consent_mode),
         'Consent given for screening': {'yes': 'Yes', 'no': 'No'}.get(consent_given, consent_given),
-        'Respondent name & relation': fields.get('g_informant.informant_name'),
-        'Informant phone number': fields.get('g_informant.informant_phone'),
-        'Assessment scale used': fields.get('g_assessment.g_scale.scale_name'),
-        'Score / result': fields.get('g_assessment.g_scale.score'),
-        'Interpretation': fields.get('g_assessment.g_scale.interpretation'),
+        'Respondent name & relation': respondent,
+        'Informant phone number': fields.get('g_patient.attendant_phone') or fields.get('g_informant.informant_phone'),
+        'Assessment scale used': scale_used,
+        'Score / result': score,
+        'Interpretation': interpretation,
         'Provisional diagnosis (post-assessment) / Clinical impression': fields.get('g_clinical.clinical_impression'),
         'Follow-up / next visit date': iso_datetime(fields.get('g_followup.next_visit_date')),
         'Notes (Assessment)': fields.get('g_followup.notes'),
@@ -518,7 +547,7 @@ def extract_assessment_visit_columns(r=None, visit_idx=None):
         'Reviewed by (staff - name & signature)': fields.get('g_followup.reviewed_by'),
         'Entered in Kobo / CHT': fields.get('g_office.entered_in_cht'),
         'Quality control - checked by (name)': fields.get('g_office.qc_checked_by'),
-        'Participant kobo / Record ID': fields.get('g_office.record_id'),
+        'Participant kobo / Record ID': fields.get('g_office.participant_cht_id') or fields.get('g_office.record_id'),
         'Quality control checking date': iso_datetime(fields.get('g_office.qc_check_date')),
         'Supporting Docs Caption': fields.get('g_supporting_docs.upload_caption'),
         'Assessment Attachments': att_cell,

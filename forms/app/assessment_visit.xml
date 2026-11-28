@@ -4,7 +4,7 @@
     <h:title>Assessment Visit</h:title>
     <model odk:xforms-version="1.0.0">
       <instance>
-        <data id="assessment_visit" version="2026-11-18 16-40" prefix="J1!assessment_visit!" delimiter="#">
+        <data id="assessment_visit" version="2026-11-28 00-00" prefix="J1!assessment_visit!" delimiter="#">
           <inputs>
             <meta>
               <location>
@@ -39,34 +39,88 @@
           <patient_phone/>
           <patient_education/>
           <patient_cr_no/>
-          <screened_by_name/>
           <g_patient>
+            <assessment_conducted_for>patient</assessment_conducted_for>
+            <attendant_name/>
+            <attendant_relation/>
+            <attendant_phone/>
+            <other_person_name/>
             <patient_name_confirm/>
             <patient_cr_confirm/>
           </g_patient>
           <g_consent>
-            <consent_mode/>
-            <consent_given/>
-            <consent_recorded_at/>
-            <consent_version/>
-            <consent_docs jr:template="">
-              <consent_image type="binary"/>
-              <consent_pdf type="binary"/>
-            </consent_docs>
+            <consent_mode>written</consent_mode>
+            <consent_given>yes</consent_given>
+            <consent_doc type="binary"/>
           </g_consent>
-          <g_informant>
-            <informant_name/>
-            <informant_phone/>
-          </g_informant>
           <g_assessment>
             <assessment_datetime/>
             <administered_by/>
-            <uploaded_by/>
-            <g_scale>
-              <scale_name/>
-              <score/>
-              <interpretation/>
-            </g_scale>
+            <uploaded_by>project_staff</uploaded_by>
+            <scale_used/>
+            <scales>
+            <moca>
+              <moca_score/>
+              <moca_interpretation/>
+            </moca>
+            <moca_b>
+              <moca_b_score/>
+              <moca_b_interpretation/>
+            </moca_b>
+            <moca_telugu>
+              <moca_telugu_score/>
+              <moca_telugu_interpretation/>
+            </moca_telugu>
+            <cog5>
+              <cog5_score/>
+              <cog5_interpretation/>
+            </cog5>
+            <ad8>
+              <ad8_score/>
+              <ad8_interpretation/>
+            </ad8>
+            <ddst>
+              <ddst_score/>
+              <ddst_interpretation/>
+            </ddst>
+            <dst>
+              <dst_score/>
+              <dst_interpretation/>
+            </dst>
+            <easi>
+              <easi_score/>
+              <easi_interpretation/>
+            </easi>
+            <gds15>
+              <gds15_score/>
+              <gds15_interpretation/>
+            </gds15>
+            <mse>
+              <mse_score/>
+              <mse_interpretation/>
+            </mse>
+            <phq9>
+              <phq9_score/>
+              <phq9_interpretation/>
+            </phq9>
+            <vineland>
+              <vineland_score/>
+              <vineland_interpretation/>
+            </vineland>
+            <stage1>
+              <stage1_score/>
+              <stage1_interpretation/>
+            </stage1>
+            <stage2>
+              <stage2_score/>
+              <stage2_interpretation/>
+            </stage2>
+            <other>
+              <other_name/>
+              <other_score/>
+              <other_interpretation/>
+            </other>
+            </scales>
           </g_assessment>
           <g_clinical>
             <clinical_impression/>
@@ -74,312 +128,545 @@
           <g_followup>
             <next_visit_date/>
             <notes/>
-            <notes_docs jr:template="">
-              <notes_image type="binary"/>
-              <notes_pdf type="binary"/>
-            </notes_docs>
+            <notes_upload_format>none</notes_upload_format>
+            <notes_image type="binary"/>
+            <notes_pdf type="binary"/>
             <assessed_by/>
             <reviewed_by/>
           </g_followup>
           <g_office>
-            <entered_in_cht/>
             <qc_checked_by/>
             <record_id/>
+            <record_id_display/>
             <qc_check_date/>
           </g_office>
           <g_assessment_sheets>
-            <assessment_sheet_format/>
+            <assessment_sheet_format>image</assessment_sheet_format>
             <assessment_pdf type="binary"/>
             <assessment_image_front type="binary"/>
             <assessment_image_back type="binary"/>
-          </g_assessment_sheets>
-          <g_supporting_docs>
-            <upload_scale_image/>
-            <upload_scale_pdf/>
             <upload_caption/>
-          </g_supporting_docs>
+          </g_assessment_sheets>
           <meta tag="hidden">
             <instanceID/>
           </meta>
         </data>
       </instance>
-      <instance id="contact-summary"/>
-      <instance id="user-contact-summary"/>
-      <instance id="yes_no">
+
+      <!-- Dropdown Instances -->
+      <instance id="assessment_for_list">
         <root>
-          <item>
-            <name>yes</name>
-            <label>Yes</label>
-          </item>
-          <item>
-            <name>no</name>
-            <label>No</label>
-          </item>
+          <item><name>patient</name><label>Patient</label></item>
+          <item><name>attendant</name><label>Attendant</label></item>
+          <item><name>other</name><label>Other</label></item>
         </root>
       </instance>
+
+      <instance id="relation_list">
+        <root>
+          <item><name>spouse</name><label>Spouse (Husband / Wife)</label></item>
+          <item><name>child</name><label>Son / Daughter</label></item>
+          <item><name>parent</name><label>Father / Mother</label></item>
+          <item><name>sibling</name><label>Brother / Sister</label></item>
+          <item><name>other</name><label>Other relative / Caregiver</label></item>
+        </root>
+      </instance>
+
       <instance id="consent_mode_list">
         <root>
-          <item>
-            <name>written</name>
-            <label>Written</label>
-          </item>
-          <item>
-            <name>verbal</name>
-            <label>Verbal</label>
-          </item>
+          <item><name>written</name><label>Written</label></item>
+          <item><name>verbal</name><label>Verbal</label></item>
         </root>
       </instance>
-      <instance id="assessment_sheet_format_list">
+
+      <instance id="yes_no">
         <root>
-          <item>
-            <name>pdf</name>
-            <label>PDF document</label>
-          </item>
-          <item>
-            <name>image</name>
-            <label>Photos / Images (Front &amp; Back)</label>
-          </item>
+          <item><name>yes</name><label>Yes</label></item>
+          <item><name>no</name><label>No</label></item>
         </root>
       </instance>
-      <bind nodeset="/data/inputs" relevant="./source = 'user'"/>
-      <bind nodeset="/data/inputs/source" type="string"/>
-      <bind nodeset="/data/inputs/source_id" type="string"/>
-      <bind nodeset="/data/inputs/user/contact_id" type="string"/>
-      <bind nodeset="/data/inputs/user/name" type="string"/>
-      <bind nodeset="/data/inputs/contact" relevant="../source = 'user'"/>
-      <bind nodeset="/data/inputs/contact/_id" type="db:person"/>
-      <bind nodeset="/data/inputs/contact/patient_id" type="string"/>
-      <bind nodeset="/data/inputs/contact/name" type="string"/>
-      <bind nodeset="/data/inputs/contact/age" type="string"/>
-      <bind nodeset="/data/inputs/contact/gender" type="string"/>
-      <bind nodeset="/data/inputs/contact/phone" type="string"/>
-      <bind nodeset="/data/inputs/contact/education_level" type="string"/>
-      <bind nodeset="/data/inputs/contact/cr_no" type="string"/>
-      <bind nodeset="/data/patient_id" type="string" calculate="coalesce(../inputs/contact/patient_id, ../inputs/contact/_id, ../inputs/source_id)"/>
-      <bind nodeset="/data/patient_uuid" type="string" calculate="coalesce(../inputs/contact/_id, ../inputs/source_id)"/>
-      <bind nodeset="/data/patient_name" type="string" calculate="coalesce(../inputs/contact/name, '')"/>
-      <bind nodeset="/data/patient_sex" type="string" calculate="../inputs/contact/gender"/>
-      <bind nodeset="/data/patient_age" type="string" calculate="../inputs/contact/age"/>
-      <bind nodeset="/data/patient_phone" type="string" calculate="../inputs/contact/phone"/>
-      <bind nodeset="/data/patient_education" type="string" calculate="../inputs/contact/education_level"/>
-      <bind nodeset="/data/patient_cr_no" type="string" calculate="../inputs/contact/cr_no"/>
-      <bind nodeset="/data/screened_by_name" type="string" calculate="../inputs/user/name"/>
+
+      <instance id="uploaded_by_list">
+        <root>
+          <item><name>office_admin</name><label>Office Administration</label></item>
+          <item><name>project_staff</name><label>Project Staff</label></item>
+        </root>
+      </instance>
+
+      <instance id="scale_list">
+        <root>
+          <item><name>moca</name><label>Montreal Cognitive Assessment (MoCA)</label></item>
+          <item><name>moca_b</name><label>MoCA-B (Basic)</label></item>
+          <item><name>moca_telugu</name><label>MoCA Version 7.1 Telugu</label></item>
+          <item><name>cog5</name><label>CoG5 - Memory Screening Battery</label></item>
+          <item><name>ad8</name><label>AD8 Dementia Screening Interview</label></item>
+          <item><name>ddst</name><label>Denver Developmental Screening Test II (DDST-II)</label></item>
+          <item><name>dst</name><label>Developmental Screening Test (DST)</label></item>
+          <item><name>easi</name><label>Everyday Abilities Scale for India (EASI)</label></item>
+          <item><name>gds15</name><label>Geriatric Depression Scale (GDS-15)</label></item>
+          <item><name>mse</name><label>Mental State Examination (MSE)</label></item>
+          <item><name>phq9</name><label>PHQ-9 Depression Screening</label></item>
+          <item><name>vineland</name><label>Vineland Social Maturity Scale (VSMS)</label></item>
+          <item><name>stage1</name><label>Stage 1 - Memory Screening</label></item>
+          <item><name>stage2</name><label>Stage 2 - Memory Assessment</label></item>
+          <item><name>other</name><label>Other Assessment Scale</label></item>
+        </root>
+      </instance>
+
+      <instance id="notes_format_list">
+        <root>
+          <item><name>none</name><label>No document upload</label></item>
+          <item><name>image</name><label>Image</label></item>
+          <item><name>pdf</name><label>PDF</label></item>
+        </root>
+      </instance>
+
+      <instance id="sheet_format_list">
+        <root>
+          <item><name>image</name><label>Upload Photos (Front and Back)</label></item>
+          <item><name>pdf</name><label>Upload PDF Document</label></item>
+        </root>
+      </instance>
+
+      <!-- Auto-populate Contact Linkage -->
+      <bind nodeset="/data/inputs" relevant="false()"/>
+      <bind nodeset="/data/patient_id" type="string" calculate=" /data/inputs/contact/_id "/>
+      <bind nodeset="/data/patient_uuid" type="string" calculate=" /data/inputs/contact/_id "/>
+      <bind nodeset="/data/patient_name" type="string" calculate=" /data/inputs/contact/name "/>
+      <bind nodeset="/data/patient_sex" type="string" calculate=" /data/inputs/contact/gender "/>
+      <bind nodeset="/data/patient_age" type="string" calculate=" /data/inputs/contact/age "/>
+      <bind nodeset="/data/patient_phone" type="string" calculate=" /data/inputs/contact/phone "/>
+      <bind nodeset="/data/patient_education" type="string" calculate=" /data/inputs/contact/education_level "/>
+      <bind nodeset="/data/patient_cr_no" type="string" calculate=" /data/inputs/contact/cr_no "/>
+
+      <!-- 1. Patient / Attendant / Other Details -->
+      <bind nodeset="/data/g_patient/assessment_conducted_for" type="string" required="true()"/>
+      <bind nodeset="/data/g_patient/attendant_name" type="string" relevant="/data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'attendant'"/>
+      <bind nodeset="/data/g_patient/attendant_relation" type="string" relevant="/data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'attendant'"/>
+      <bind nodeset="/data/g_patient/attendant_phone" type="string" relevant="/data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'attendant'" constraint="regex(., '^[0-9]{10}$')" jr:constraintMsg="Enter a valid 10-digit mobile number."/>
+      <bind nodeset="/data/g_patient/other_person_name" type="string" relevant="/data/g_patient/assessment_conducted_for = 'other'" required="/data/g_patient/assessment_conducted_for = 'other'"/>
       <bind nodeset="/data/g_patient/patient_name_confirm" type="string" required="true()"/>
-      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" required="true()"/>
+      <setvalue ref="/data/g_patient/patient_name_confirm" value=" /data/inputs/contact/name " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" required="/data/g_patient/assessment_conducted_for = 'patient'"/>
+      <setvalue ref="/data/g_patient/patient_cr_confirm" value=" /data/inputs/contact/cr_no " event="odk-instance-first-load"/>
+
+      <!-- 2. Consent Details -->
       <bind nodeset="/data/g_consent/consent_mode" type="string" required="true()"/>
       <bind nodeset="/data/g_consent/consent_given" type="string" required="true()"/>
-      <bind nodeset="/data/g_consent/consent_recorded_at" type="string" calculate="now()"/>
-      <bind nodeset="/data/g_consent/consent_version" type="string" calculate="'SATORU-CONSENT-v1.0-2026'"/>
-      <bind nodeset="/data/g_consent/consent_docs/consent_image" type="binary"/>
-      <bind nodeset="/data/g_consent/consent_docs/consent_pdf" type="binary"/>
-      <bind nodeset="/data/g_informant/informant_name" type="string"/>
-      <bind nodeset="/data/g_informant/informant_phone" type="tel" constraint="true()" jr:constraintMsg="Please enter a valid phone number."/>
-      <bind nodeset="/data/g_assessment/assessment_datetime" type="dateTime" required="true()" calculate="if(. = '', now(), .)"/>
+      <bind nodeset="/data/g_consent/consent_doc" type="binary" required="false()"/>
+
+      <!-- 3. Assessment Date & Staff Details -->
+      <bind nodeset="/data/g_assessment/assessment_datetime" type="dateTime" required="true()"/>
+      <setvalue ref="/data/g_assessment/assessment_datetime" value="now()" event="odk-instance-first-load"/>
       <bind nodeset="/data/g_assessment/administered_by" type="string" required="true()"/>
-      <bind nodeset="/data/g_assessment/uploaded_by" type="string"/>
-      <bind nodeset="/data/g_assessment/g_scale/scale_name" type="string" required="true()"/>
-      <bind nodeset="/data/g_assessment/g_scale/score" type="string"/>
-      <bind nodeset="/data/g_assessment/g_scale/interpretation" type="string"/>
-      <bind nodeset="/data/g_clinical/clinical_impression" type="string" required="true()"/>
-      <bind nodeset="/data/g_followup/next_visit_date" type="date"/>
-      <bind nodeset="/data/g_followup/notes" type="string"/>
-      <bind nodeset="/data/g_followup/notes_docs/notes_image" type="binary"/>
-      <bind nodeset="/data/g_followup/notes_docs/notes_pdf" type="binary"/>
+      <bind nodeset="/data/g_assessment/uploaded_by" type="string" required="true()"/>
+
+      <!-- 4. Assessment Scales Multi-Select -->
+      <bind nodeset="/data/g_assessment/scale_used" type="string" required="true()"/>
+      <bind nodeset="/data/g_assessment/scales/moca/moca_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca')" required="selected(/data/g_assessment/scale_used, 'moca')"/>
+      <bind nodeset="/data/g_assessment/scales/moca/moca_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca')" required="selected(/data/g_assessment/scale_used, 'moca')"/>
+      <bind nodeset="/data/g_assessment/scales/moca_b/moca_b_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca_b')" required="selected(/data/g_assessment/scale_used, 'moca_b')"/>
+      <bind nodeset="/data/g_assessment/scales/moca_b/moca_b_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca_b')" required="selected(/data/g_assessment/scale_used, 'moca_b')"/>
+      <bind nodeset="/data/g_assessment/scales/moca_telugu/moca_telugu_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca_telugu')" required="selected(/data/g_assessment/scale_used, 'moca_telugu')"/>
+      <bind nodeset="/data/g_assessment/scales/moca_telugu/moca_telugu_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca_telugu')" required="selected(/data/g_assessment/scale_used, 'moca_telugu')"/>
+      <bind nodeset="/data/g_assessment/scales/cog5/cog5_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'cog5')" required="selected(/data/g_assessment/scale_used, 'cog5')"/>
+      <bind nodeset="/data/g_assessment/scales/cog5/cog5_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'cog5')" required="selected(/data/g_assessment/scale_used, 'cog5')"/>
+      <bind nodeset="/data/g_assessment/scales/ad8/ad8_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'ad8')" required="selected(/data/g_assessment/scale_used, 'ad8')"/>
+      <bind nodeset="/data/g_assessment/scales/ad8/ad8_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'ad8')" required="selected(/data/g_assessment/scale_used, 'ad8')"/>
+      <bind nodeset="/data/g_assessment/scales/ddst/ddst_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'ddst')" required="selected(/data/g_assessment/scale_used, 'ddst')"/>
+      <bind nodeset="/data/g_assessment/scales/ddst/ddst_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'ddst')" required="selected(/data/g_assessment/scale_used, 'ddst')"/>
+      <bind nodeset="/data/g_assessment/scales/dst/dst_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'dst')" required="selected(/data/g_assessment/scale_used, 'dst')"/>
+      <bind nodeset="/data/g_assessment/scales/dst/dst_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'dst')" required="selected(/data/g_assessment/scale_used, 'dst')"/>
+      <bind nodeset="/data/g_assessment/scales/easi/easi_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'easi')" required="selected(/data/g_assessment/scale_used, 'easi')"/>
+      <bind nodeset="/data/g_assessment/scales/easi/easi_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'easi')" required="selected(/data/g_assessment/scale_used, 'easi')"/>
+      <bind nodeset="/data/g_assessment/scales/gds15/gds15_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'gds15')" required="selected(/data/g_assessment/scale_used, 'gds15')"/>
+      <bind nodeset="/data/g_assessment/scales/gds15/gds15_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'gds15')" required="selected(/data/g_assessment/scale_used, 'gds15')"/>
+      <bind nodeset="/data/g_assessment/scales/mse/mse_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'mse')" required="selected(/data/g_assessment/scale_used, 'mse')"/>
+      <bind nodeset="/data/g_assessment/scales/mse/mse_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'mse')" required="selected(/data/g_assessment/scale_used, 'mse')"/>
+      <bind nodeset="/data/g_assessment/scales/phq9/phq9_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'phq9')" required="selected(/data/g_assessment/scale_used, 'phq9')"/>
+      <bind nodeset="/data/g_assessment/scales/phq9/phq9_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'phq9')" required="selected(/data/g_assessment/scale_used, 'phq9')"/>
+      <bind nodeset="/data/g_assessment/scales/vineland/vineland_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'vineland')" required="selected(/data/g_assessment/scale_used, 'vineland')"/>
+      <bind nodeset="/data/g_assessment/scales/vineland/vineland_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'vineland')" required="selected(/data/g_assessment/scale_used, 'vineland')"/>
+      <bind nodeset="/data/g_assessment/scales/stage1/stage1_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'stage1')" required="selected(/data/g_assessment/scale_used, 'stage1')"/>
+      <bind nodeset="/data/g_assessment/scales/stage1/stage1_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'stage1')" required="selected(/data/g_assessment/scale_used, 'stage1')"/>
+      <bind nodeset="/data/g_assessment/scales/stage2/stage2_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'stage2')" required="selected(/data/g_assessment/scale_used, 'stage2')"/>
+      <bind nodeset="/data/g_assessment/scales/stage2/stage2_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'stage2')" required="selected(/data/g_assessment/scale_used, 'stage2')"/>
+      <bind nodeset="/data/g_assessment/scales/other/other_name" type="string" relevant="selected(/data/g_assessment/scale_used, 'other')" required="selected(/data/g_assessment/scale_used, 'other')"/>
+      <bind nodeset="/data/g_assessment/scales/other/other_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'other')" required="selected(/data/g_assessment/scale_used, 'other')"/>
+      <bind nodeset="/data/g_assessment/scales/other/other_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'other')" required="selected(/data/g_assessment/scale_used, 'other')"/>
+
+      <!-- 5. Clinical Diagnosis & Follow-up -->
+      <bind nodeset="/data/g_clinical/clinical_impression" type="string" required="false()"/>
+      <bind nodeset="/data/g_followup/next_visit_date" type="date" required="false()"/>
+
+      <!-- 6. Notes & Attachments -->
+      <bind nodeset="/data/g_followup/notes" type="string" required="false()"/>
+      <bind nodeset="/data/g_followup/notes_upload_format" type="string" required="false()"/>
+      <bind nodeset="/data/g_followup/notes_image" type="binary" relevant="/data/g_followup/notes_upload_format = 'image'" required="/data/g_followup/notes_upload_format = 'image'"/>
+      <bind nodeset="/data/g_followup/notes_pdf" type="binary" relevant="/data/g_followup/notes_upload_format = 'pdf'" required="/data/g_followup/notes_upload_format = 'pdf'"/>
+
+      <!-- 7. Staff Names (Assessed by / Reviewed by) -->
       <bind nodeset="/data/g_followup/assessed_by" type="string" required="true()"/>
-      <bind nodeset="/data/g_followup/reviewed_by" type="string"/>
-      <bind nodeset="/data/g_office/entered_in_cht" type="string" required="true()"/>
-      <bind nodeset="/data/g_office/qc_checked_by" type="string"/>
-      <bind nodeset="/data/g_office/record_id" type="string"/>
-      <bind nodeset="/data/g_office/qc_check_date" type="date"/>
-      <bind nodeset="/data/g_assessment_sheets/assessment_sheet_format" type="select1" required="true()"/>
-      <bind nodeset="/data/g_assessment_sheets/assessment_pdf" type="binary" relevant="../assessment_sheet_format = 'pdf'" required="../assessment_sheet_format = 'pdf'"/>
-      <bind nodeset="/data/g_assessment_sheets/assessment_image_front" type="binary" relevant="../assessment_sheet_format = 'image'" required="../assessment_sheet_format = 'image'"/>
-      <bind nodeset="/data/g_assessment_sheets/assessment_image_back" type="binary" relevant="../assessment_sheet_format = 'image'" required="../assessment_sheet_format = 'image'"/>
-      <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary"/>
-      <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary"/>
-      <bind nodeset="/data/g_supporting_docs/upload_caption" type="string"/>
+      <setvalue ref="/data/g_followup/assessed_by" value=" /data/inputs/user/name " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_followup/reviewed_by" type="string" required="false()"/>
+      <setvalue ref="/data/g_followup/reviewed_by" value=" /data/inputs/user/name " event="odk-instance-first-load"/>
+
+      <!-- 8. Quality Control -->
+      <bind nodeset="/data/g_office/qc_checked_by" type="string" required="false()"/>
+      <bind nodeset="/data/g_office/record_id" type="string" calculate="if(string( /data/inputs/contact/patient_id ) != '', /data/inputs/contact/patient_id , /data/inputs/contact/_id )"/>
+      <bind nodeset="/data/g_office/record_id_display" type="string" readonly="true()"/>
+      <bind nodeset="/data/g_office/qc_check_date" type="date" required="false()"/>
+
+      <!-- 9. Assessment Sheet Upload -->
+      <bind nodeset="/data/g_assessment_sheets/assessment_sheet_format" type="string" required="true()"/>
+      <bind nodeset="/data/g_assessment_sheets/assessment_pdf" type="binary" relevant="/data/g_assessment_sheets/assessment_sheet_format = 'pdf'" required="/data/g_assessment_sheets/assessment_sheet_format = 'pdf'"/>
+      <bind nodeset="/data/g_assessment_sheets/assessment_image_front" type="binary" relevant="/data/g_assessment_sheets/assessment_sheet_format = 'image'" required="/data/g_assessment_sheets/assessment_sheet_format = 'image'"/>
+      <bind nodeset="/data/g_assessment_sheets/assessment_image_back" type="binary" relevant="/data/g_assessment_sheets/assessment_sheet_format = 'image'" required="/data/g_assessment_sheets/assessment_sheet_format = 'image'"/>
+      <bind nodeset="/data/g_assessment_sheets/upload_caption" type="string" required="false()"/>
+
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
     </model>
   </h:head>
   <h:body>
     <group appearance="field-list" ref="/data/inputs">
-      <label>Participant</label>
-      <group appearance="field-list" ref="/data/inputs/user">
-        <label>User</label>
+      <label>NO_LABEL</label>
+      <group ref="/data/inputs/user">
+        <label>NO_LABEL</label>
+        <input ref="/data/inputs/user/contact_id"><label>NO_LABEL</label></input>
+        <input ref="/data/inputs/user/name"><label>NO_LABEL</label></input>
       </group>
-      <group appearance="field-list" ref="/data/inputs/contact">
-        <label>Participant</label>
-        <input ref="/data/inputs/contact/_id" appearance="select-contact type-participant">
-          <label>Select participant</label>
-        </input>
+      <group ref="/data/inputs/contact">
+        <label>NO_LABEL</label>
+        <input ref="/data/inputs/contact/_id"><label>NO_LABEL</label></input>
+        <input ref="/data/inputs/contact/patient_id"><label>NO_LABEL</label></input>
+        <input ref="/data/inputs/contact/name"><label>NO_LABEL</label></input>
+        <input ref="/data/inputs/contact/age"><label>NO_LABEL</label></input>
+        <input ref="/data/inputs/contact/gender"><label>NO_LABEL</label></input>
+        <input ref="/data/inputs/contact/phone"><label>NO_LABEL</label></input>
+        <input ref="/data/inputs/contact/education_level"><label>NO_LABEL</label></input>
+        <input ref="/data/inputs/contact/cr_no"><label>NO_LABEL</label></input>
       </group>
     </group>
+
+    <!-- 1. Patient / Attendant / Other Details -->
     <group appearance="field-list" ref="/data/g_patient">
-      <label>Patient</label>
-      <input ref="/data/g_patient/patient_name_confirm">
-        <label>Patient Name</label>
+      <label>Patient &amp; Respondent Details</label>
+
+      <select1 ref="/data/g_patient/assessment_conducted_for">
+        <label>Assessment is being conducted for*</label>
+        <itemset nodeset="instance('assessment_for_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+
+      <input ref="/data/g_patient/attendant_name">
+        <label>Attendant Name*</label>
       </input>
+      <select1 ref="/data/g_patient/attendant_relation">
+        <label>Attendant Relation to Patient*</label>
+        <itemset nodeset="instance('relation_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_patient/attendant_phone">
+        <label>Attendant Phone Number (10 digits)*</label>
+      </input>
+
+      <input ref="/data/g_patient/other_person_name">
+        <label>Person Name*</label>
+      </input>
+
+      <input ref="/data/g_patient/patient_name_confirm">
+        <label>Patient Name*</label>
+        <hint>Automatically retrieved from Patient Registration. Edit if needed.</hint>
+      </input>
+
       <input ref="/data/g_patient/patient_cr_confirm">
         <label>CR (Case Record) No.</label>
+        <hint>Mandatory when assessment is for Patient; optional for Attendant or Other.</hint>
       </input>
     </group>
+
+    <!-- 2. Consent Details -->
     <group appearance="field-list" ref="/data/g_consent">
       <label>Consent</label>
       <select1 ref="/data/g_consent/consent_mode">
-        <label>Type of consent obtained</label>
+        <label>Type of consent obtained*</label>
         <itemset nodeset="instance('consent_mode_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <select1 ref="/data/g_consent/consent_given">
-        <label>Consent given for screening</label>
-        <hint>Explain purpose, confidentiality and the right to stop at any time.</hint>
+        <label>Consent given for screening*</label>
+        <hint>Explain purpose, confidentiality, and the right to stop at any time.</hint>
         <itemset nodeset="instance('yes_no')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
-      <group ref="/data/g_consent/consent_docs">
-        <label>Consent form / document (upload)</label>
-        <repeat nodeset="/data/g_consent/consent_docs" appearance="field-list">
-          <upload ref="/data/g_consent/consent_docs/consent_image" mediatype="image/*">
-            <label>Upload consent form / document (image)</label>
-            <hint>Upload clear photo of consent form. Accepts JPG, JPEG, PNG.</hint>
-          </upload>
-          <upload ref="/data/g_consent/consent_docs/consent_pdf" mediatype="application/*">
-            <label>Upload consent form / document (PDF)</label>
-            <hint>Upload PDF of consent form. Accepts PDF.</hint>
-          </upload>
-        </repeat>
-      </group>
+      <upload ref="/data/g_consent/consent_doc" mediatype="image/*,application/pdf">
+        <label>Consent form / document (upload optional)</label>
+        <hint>Upload photo or PDF of signed consent form (optional).</hint>
+      </upload>
     </group>
-    <group appearance="field-list" ref="/data/g_informant">
-      <label>Informant</label>
-      <input ref="/data/g_informant/informant_name">
-        <label>Respondent name &amp; relation</label>
-      </input>
-      <input ref="/data/g_informant/informant_phone">
-        <label>Informant phone number</label>
-      </input>
-    </group>
+
+    <!-- 3. Assessment Date & Staff Details -->
     <group appearance="field-list" ref="/data/g_assessment">
       <label>Assessment</label>
       <input ref="/data/g_assessment/assessment_datetime">
-        <label>Date &amp; time of assessment</label>
+        <label>Date &amp; time of assessment*</label>
       </input>
       <input ref="/data/g_assessment/administered_by">
-        <label>Administered by (staff name/s)</label>
+        <label>Administered by (staff name/s)*</label>
       </input>
-      <input ref="/data/g_assessment/uploaded_by">
-        <label>Uploaded by</label>
-      </input>
-      <group appearance="field-list" ref="/data/g_assessment/g_scale">
-        <label>Assessment scale used</label>
-        <input ref="/data/g_assessment/g_scale/scale_name">
-          <label>Assessment scale used</label>
-        </input>
-        <input ref="/data/g_assessment/g_scale/score">
-          <label>Score / result</label>
-        </input>
-        <input ref="/data/g_assessment/g_scale/interpretation">
-          <label>Interpretation</label>
-        </input>
+      <select1 ref="/data/g_assessment/uploaded_by">
+        <label>Uploaded by*</label>
+        <itemset nodeset="instance('uploaded_by_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+
+      <select ref="/data/g_assessment/scale_used">
+        <label>Assessment scale(s) used*</label>
+        <hint>Select all scales administered in this visit.</hint>
+        <itemset nodeset="instance('scale_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select>
+
+      <group ref="/data/g_assessment/scales">
+        <label>Scale Results &amp; Interpretation</label>
+        <group ref="/data/g_assessment/scales/moca" appearance="field-list">
+          <label>Montreal Cognitive Assessment (MoCA)</label>
+          <input ref="/data/g_assessment/scales/moca/moca_score">
+            <label>MoCA Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/moca/moca_interpretation">
+            <label>MoCA Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/moca_b" appearance="field-list">
+          <label>MoCA-B (Basic)</label>
+          <input ref="/data/g_assessment/scales/moca_b/moca_b_score">
+            <label>MoCA-B Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/moca_b/moca_b_interpretation">
+            <label>MoCA-B Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/moca_telugu" appearance="field-list">
+          <label>MoCA Version 7.1 Telugu</label>
+          <input ref="/data/g_assessment/scales/moca_telugu/moca_telugu_score">
+            <label>MoCA Telugu Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/moca_telugu/moca_telugu_interpretation">
+            <label>MoCA Telugu Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/cog5" appearance="field-list">
+          <label>CoG5 - Memory Screening Battery</label>
+          <input ref="/data/g_assessment/scales/cog5/cog5_score">
+            <label>CoG-5 Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/cog5/cog5_interpretation">
+            <label>CoG-5 Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/ad8" appearance="field-list">
+          <label>AD8 Dementia Screening Interview</label>
+          <input ref="/data/g_assessment/scales/ad8/ad8_score">
+            <label>AD8 Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/ad8/ad8_interpretation">
+            <label>AD8 Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/ddst" appearance="field-list">
+          <label>Denver Developmental Screening Test II (DDST-II)</label>
+          <input ref="/data/g_assessment/scales/ddst/ddst_score">
+            <label>DDST-II Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/ddst/ddst_interpretation">
+            <label>DDST-II Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/dst" appearance="field-list">
+          <label>Developmental Screening Test (DST)</label>
+          <input ref="/data/g_assessment/scales/dst/dst_score">
+            <label>DST Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/dst/dst_interpretation">
+            <label>DST Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/easi" appearance="field-list">
+          <label>Everyday Abilities Scale for India (EASI)</label>
+          <input ref="/data/g_assessment/scales/easi/easi_score">
+            <label>EASI Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/easi/easi_interpretation">
+            <label>EASI Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/gds15" appearance="field-list">
+          <label>Geriatric Depression Scale (GDS-15)</label>
+          <input ref="/data/g_assessment/scales/gds15/gds15_score">
+            <label>GDS-15 Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/gds15/gds15_interpretation">
+            <label>GDS-15 Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/mse" appearance="field-list">
+          <label>Mental State Examination (MSE)</label>
+          <input ref="/data/g_assessment/scales/mse/mse_score">
+            <label>MSE Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/mse/mse_interpretation">
+            <label>MSE Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/phq9" appearance="field-list">
+          <label>PHQ-9 Depression Screening</label>
+          <input ref="/data/g_assessment/scales/phq9/phq9_score">
+            <label>PHQ-9 Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/phq9/phq9_interpretation">
+            <label>PHQ-9 Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/vineland" appearance="field-list">
+          <label>Vineland Social Maturity Scale (VSMS)</label>
+          <input ref="/data/g_assessment/scales/vineland/vineland_score">
+            <label>VSMS Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/vineland/vineland_interpretation">
+            <label>VSMS Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/stage1" appearance="field-list">
+          <label>Stage 1 - Memory Screening</label>
+          <input ref="/data/g_assessment/scales/stage1/stage1_score">
+            <label>Stage 1 Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/stage1/stage1_interpretation">
+            <label>Stage 1 Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/stage2" appearance="field-list">
+          <label>Stage 2 - Memory Assessment</label>
+          <input ref="/data/g_assessment/scales/stage2/stage2_score">
+            <label>Stage 2 Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/stage2/stage2_interpretation">
+            <label>Stage 2 Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/other" appearance="field-list">
+          <label>Other Scale Details</label>
+          <input ref="/data/g_assessment/scales/other/other_name">
+            <label>Scale Name*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/other/other_score">
+            <label>Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/other/other_interpretation">
+            <label>Interpretation*</label>
+          </input>
+        </group>
       </group>
     </group>
+
+    <!-- 4. Clinical Diagnosis & Impression -->
     <group appearance="field-list" ref="/data/g_clinical">
-      <label>Clinical impression</label>
+      <label>Clinical Impression</label>
       <input ref="/data/g_clinical/clinical_impression" appearance="multiline">
-        <label>Provisional diagnosis (post-assessment) / Clinical impression</label>
+        <label>Professional Diagnosis / Clinical Impression</label>
+        <hint>Optional post-assessment clinical impression.</hint>
       </input>
     </group>
+
+    <!-- 5. Follow-up & Notes -->
     <group appearance="field-list" ref="/data/g_followup">
-      <label>Follow-up &amp; notes</label>
+      <label>Follow-up &amp; Notes</label>
       <input ref="/data/g_followup/next_visit_date">
         <label>Follow-up / next visit date</label>
       </input>
       <input ref="/data/g_followup/notes" appearance="multiline">
         <label>Notes</label>
-        <hint>Type your notes here, or upload a notes image below.</hint>
+        <hint>Type your clinical notes here, or attach a document below.</hint>
       </input>
-      <group ref="/data/g_followup/notes_docs">
-        <label>Notes upload</label>
-        <repeat nodeset="/data/g_followup/notes_docs" appearance="field-list">
-          <upload ref="/data/g_followup/notes_docs/notes_image" mediatype="image/*">
-            <label>Upload notes image</label>
-            <hint>Upload clear photo of notes. Accepts JPG, JPEG, PNG.</hint>
-          </upload>
-          <upload ref="/data/g_followup/notes_docs/notes_pdf" mediatype="application/*">
-            <label>Upload notes document (PDF)</label>
-            <hint>Upload PDF of notes. Accepts PDF.</hint>
-          </upload>
-        </repeat>
-      </group>
+      <select1 ref="/data/g_followup/notes_upload_format">
+        <label>Are you uploading notes as an Image or PDF?</label>
+        <itemset nodeset="instance('notes_format_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <upload ref="/data/g_followup/notes_image" mediatype="image/*">
+        <label>Upload Notes Image*</label>
+        <hint>Upload a clear photo of clinical notes. Accepts JPG, JPEG, PNG.</hint>
+      </upload>
+      <upload ref="/data/g_followup/notes_pdf" mediatype="application/pdf">
+        <label>Upload Notes PDF*</label>
+        <hint>Upload clinical notes as PDF document.</hint>
+      </upload>
       <input ref="/data/g_followup/assessed_by">
-        <label>Assessed by (staff - name &amp; signature)</label>
+        <label>Assessed by (staff - name &amp; signature)*</label>
       </input>
       <input ref="/data/g_followup/reviewed_by">
         <label>Reviewed by (staff - name &amp; signature)</label>
       </input>
     </group>
+
+    <!-- 6. Quality Control -->
     <group appearance="field-list" ref="/data/g_office">
-      <label>For office use only (not part of clinical assessment)</label>
-      <select1 ref="/data/g_office/entered_in_cht">
-        <label>Entered in Kobo / CHT</label>
-        <itemset nodeset="instance('yes_no')/root/item">
-          <value ref="name"/>
-          <label ref="label"/>
-        </itemset>
-      </select1>
+      <label>For office use only (Quality Control)</label>
+      <input ref="/data/g_office/record_id_display">
+        <label> **Participant Kobo / CHT ID:** <output value=" /data/g_office/record_id "/></label>
+      </input>
       <input ref="/data/g_office/qc_checked_by">
         <label>Quality control - checked by (name)</label>
-      </input>
-      <input ref="/data/g_office/record_id">
-        <label>Participant kobo / Record ID</label>
       </input>
       <input ref="/data/g_office/qc_check_date">
         <label>Quality control checking date</label>
       </input>
     </group>
+
+    <!-- 7. Assessment Sheet Upload -->
     <group appearance="field-list" ref="/data/g_assessment_sheets">
-      <label>Upload Assessment Sheet</label>
+      <label>Assessment Sheet Upload</label>
       <select1 ref="/data/g_assessment_sheets/assessment_sheet_format">
-        <label>How would you like to upload the assessment sheet?</label>
-        <item>
-          <label>PDF document</label>
-          <value>pdf</value>
-        </item>
-        <item>
-          <label>Photos / Images (Front &amp; Back)</label>
-          <value>image</value>
-        </item>
+        <label>Are you uploading the Assessment Sheet as Photos or PDF?*</label>
+        <itemset nodeset="instance('sheet_format_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
       </select1>
-      <upload ref="/data/g_assessment_sheets/assessment_pdf" mediatype="application/*">
-        <label>Upload assessment sheet (PDF)</label>
-        <hint>Upload PDF of assessment sheet. Accepts PDF.</hint>
-      </upload>
+
       <upload ref="/data/g_assessment_sheets/assessment_image_front" mediatype="image/*">
-        <label>Assessment sheet — Front side (Photo)</label>
-        <hint>Upload clear photo of front side of assessment sheet. Accepts JPG, JPEG, PNG.</hint>
+        <label>Upload Assessment Sheet Front Side (Photo)*</label>
+        <hint>Upload clear photo of the front page. Accepts JPG, JPEG, PNG. (&lt; 30MB)</hint>
       </upload>
       <upload ref="/data/g_assessment_sheets/assessment_image_back" mediatype="image/*">
-        <label>Assessment sheet — Back side (Photo)</label>
-        <hint>Upload clear photo of back side of assessment sheet. Accepts JPG, JPEG, PNG.</hint>
+        <label>Upload Assessment Sheet Back Side (Photo)*</label>
+        <hint>Upload clear photo of the back page. Accepts JPG, JPEG, PNG. (&lt; 30MB)</hint>
       </upload>
-    </group>
-    <group appearance="field-list" ref="/data/g_supporting_docs">
-      <label>Upload scale sheets</label>
-      <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*">
-        <label>Upload completed scale / assessment sheet (image)</label>
-        <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG. For PDF use next field.</hint>
+
+      <upload ref="/data/g_assessment_sheets/assessment_pdf" mediatype="application/pdf">
+        <label>Upload Assessment Sheet (PDF)*</label>
+        <hint>Upload completed assessment sheet as PDF. Accepts PDF. (&lt; 30MB)</hint>
       </upload>
-      <upload ref="/data/g_supporting_docs/upload_scale_pdf" mediatype="application/*">
-        <label>Upload completed scale / assessment sheet (PDF)</label>
-        <hint>Upload a PDF of the completed paper scale if not already uploaded as image. Accepts PDF.</hint>
-      </upload>
-      <input ref="/data/g_supporting_docs/upload_caption">
-        <label>Attachment caption / description (optional)</label>
+
+      <input ref="/data/g_assessment_sheets/upload_caption">
+        <label>Attachment Caption / Description (Optional)</label>
       </input>
     </group>
+
   </h:body>
 </h:html>
