@@ -2817,11 +2817,9 @@
       <!-- Standardized Patient Details & Identification -->
       <bind nodeset="/data/inputs/contact/cr_no" type="string"/>
       <bind nodeset="/data/g_patient/conducted_for" type="string" required="true()"/>
-      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="../conducted_for = 'patient' or ../conducted_for = 'attendant'" required="../conducted_for = 'patient' or ../conducted_for = 'attendant'"/>
-      <setvalue ref="/data/g_patient/patient_name_confirm" value=" /data/inputs/contact/name " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="../conducted_for = 'patient' or ../conducted_for = 'attendant'" required="../conducted_for = 'patient' or ../conducted_for = 'attendant'" calculate="if(. = '', /data/inputs/contact/name, .)"/>
       
-      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="../conducted_for = 'patient'" required="../conducted_for = 'patient'"/>
-      <setvalue ref="/data/g_patient/patient_cr_confirm" value=" /data/inputs/contact/cr_no " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="../conducted_for = 'patient'" required="../conducted_for = 'patient'" calculate="if(. = '', /data/inputs/contact/cr_no, .)"/>
 
       <bind nodeset="/data/g_patient/attendant_name" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'"/>
       <bind nodeset="/data/g_patient/attendant_relation" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'"/>
@@ -2830,8 +2828,7 @@
       <bind nodeset="/data/g_patient/other_person_name" type="string" relevant="../conducted_for = 'other'" required="../conducted_for = 'other'"/>
 
       <!-- Optional Age: retrieved from contact, editable, optional (no DOB) -->
-      <bind nodeset="/data/g_patient/patient_age" type="int" required="false()"/>
-      <setvalue ref="/data/g_patient/patient_age" value=" /data/inputs/contact/age " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_age" type="int" required="false()" calculate="if(. = '', /data/inputs/contact/age, .)"/>
 
       <!-- Start Timestamp Trigger -->
       <bind nodeset="/data/g_timing_start/action_start" type="string" required="true()"/>
@@ -2849,7 +2846,6 @@
       <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="false()"/>
       <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary" relevant="../upload_format = 'image'" required="../upload_format = 'image'"/>
       <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary" relevant="../upload_format = 'pdf'" required="../upload_format = 'pdf'"/>
-      <setvalue ref="/data/g_admin/administered_by" value=" /data/inputs/user/name " event="odk-instance-first-load"/>
 
       <bind nodeset="/data/patient_sex" type="string" calculate="../inputs/contact/gender"/>
       <bind nodeset="/data/patient_age" type="string" calculate="../inputs/contact/age"/>
@@ -3165,7 +3161,7 @@
       <bind nodeset="/data/moca_total_score" type="string" calculate="if( /data/selected_instrument  = &quot;moca_telugu&quot;,  /data/te_total_score , if( /data/selected_instrument  = &quot;moca_b&quot;,  /data/mb_total_score , if( /data/selected_instrument  = &quot;moca_8_2&quot;,  /data/m8_total_score , &quot;&quot;)))"/>
       <bind nodeset="/data/moca_mis_score" type="string" calculate="if( /data/selected_instrument  = &quot;moca_8_2&quot;,  /data/m8_mis_score , &quot;&quot;)"/>
       <bind nodeset="/data/moca_interpretation" type="string" calculate="if( /data/g_consent/consent_reconfirmed  != &quot;yes&quot;, &quot;Not assessed (no consent)&quot;, if( /data/selected_instrument  = &quot;moca_telugu&quot; or  /data/selected_instrument  = &quot;moca_8_2&quot;, if( /data/moca_total_score  &gt;= 26, &quot;Normal (&gt;= 26/30)&quot;, &quot;Below normal (&lt; 26/30)&quot;), &quot;&quot;))"/>
-      <bind nodeset="/data/g_admin/administered_by" type="string" required="true()"/>
+      <bind nodeset="/data/g_admin/administered_by" type="string" required="true()" calculate="if(. = '', /data/inputs/user/name, .)"/>
       <bind nodeset="/data/g_admin/assessment_datetime" type="dateTime" required="true()" calculate="if(. = '', now(), .)"/>
       <bind nodeset="/data/g_admin/assessment_end_time" type="time" relevant=" /data/selected_instrument  != 'none'" required="true()"/>
       <bind nodeset="/data/g_admin/score_summary_note" readonly="true()" type="string" relevant=" /data/selected_instrument  = 'moca_telugu' or  /data/selected_instrument  = 'moca_b' or  /data/selected_instrument  = 'moca_8_2'"/>

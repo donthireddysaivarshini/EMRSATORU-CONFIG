@@ -80,6 +80,7 @@
             <item_7/>
           </g_birth_to_3_months>
           <band_1_passed_count/>
+          <band_1_half_count/>
           <band_1_not_assessed/>
           <band_1_failed_count/>
           <band_1_earned_months/>
@@ -92,6 +93,7 @@
             <item_13/>
           </g_m3_to_6>
           <band_2_passed_count/>
+          <band_2_half_count/>
           <band_2_not_assessed/>
           <band_2_failed_count/>
           <band_2_earned_months/>
@@ -102,6 +104,7 @@
             <item_17/>
           </g_m6_to_9>
           <band_3_passed_count/>
+          <band_3_half_count/>
           <band_3_not_assessed/>
           <band_3_failed_count/>
           <band_3_earned_months/>
@@ -112,6 +115,7 @@
             <item_21/>
           </g_m9_to_12>
           <band_4_passed_count/>
+          <band_4_half_count/>
           <band_4_not_assessed/>
           <band_4_failed_count/>
           <band_4_earned_months/>
@@ -122,6 +126,7 @@
             <item_25/>
           </g_m12_to_18>
           <band_5_passed_count/>
+          <band_5_half_count/>
           <band_5_not_assessed/>
           <band_5_failed_count/>
           <band_5_earned_months/>
@@ -132,6 +137,7 @@
             <item_29/>
           </g_m18_to_24>
           <band_6_passed_count/>
+          <band_6_half_count/>
           <band_6_not_assessed/>
           <band_6_failed_count/>
           <band_6_earned_months/>
@@ -144,6 +150,7 @@
             <item_35/>
           </g_m24_to_36>
           <band_7_passed_count/>
+          <band_7_half_count/>
           <band_7_not_assessed/>
           <band_7_failed_count/>
           <band_7_earned_months/>
@@ -155,6 +162,7 @@
             <item_40/>
           </g_m36_to_48>
           <band_8_passed_count/>
+          <band_8_half_count/>
           <band_8_not_assessed/>
           <band_8_failed_count/>
           <band_8_earned_months/>
@@ -167,6 +175,7 @@
             <item_46/>
           </g_m48_to_60>
           <band_9_passed_count/>
+          <band_9_half_count/>
           <band_9_not_assessed/>
           <band_9_failed_count/>
           <band_9_earned_months/>
@@ -178,6 +187,7 @@
             <item_51/>
           </g_m60_to_72>
           <band_10_passed_count/>
+          <band_10_half_count/>
           <band_10_not_assessed/>
           <band_10_failed_count/>
           <band_10_earned_months/>
@@ -189,6 +199,7 @@
             <item_56/>
           </g_m72_to_84>
           <band_11_passed_count/>
+          <band_11_half_count/>
           <band_11_not_assessed/>
           <band_11_failed_count/>
           <band_11_earned_months/>
@@ -199,6 +210,7 @@
             <item_60/>
           </g_m84_to_96>
           <band_12_passed_count/>
+          <band_12_half_count/>
           <band_12_not_assessed/>
           <band_12_failed_count/>
           <band_12_earned_months/>
@@ -211,6 +223,7 @@
             <item_66/>
           </g_m96_to_108>
           <band_13_passed_count/>
+          <band_13_half_count/>
           <band_13_not_assessed/>
           <band_13_failed_count/>
           <band_13_earned_months/>
@@ -222,6 +235,7 @@
             <item_71/>
           </g_m108_to_120>
           <band_14_passed_count/>
+          <band_14_half_count/>
           <band_14_not_assessed/>
           <band_14_failed_count/>
           <band_14_earned_months/>
@@ -232,6 +246,7 @@
             <item_75/>
           </g_m120_to_132>
           <band_15_passed_count/>
+          <band_15_half_count/>
           <band_15_not_assessed/>
           <band_15_failed_count/>
           <band_15_earned_months/>
@@ -241,6 +256,7 @@
             <item_78/>
           </g_m132_to_144>
           <band_16_passed_count/>
+          <band_16_half_count/>
           <band_16_not_assessed/>
           <band_16_failed_count/>
           <band_16_earned_months/>
@@ -252,6 +268,7 @@
             <item_83/>
           </g_m144_to_156>
           <band_17_passed_count/>
+          <band_17_half_count/>
           <band_17_not_assessed/>
           <band_17_failed_count/>
           <band_17_earned_months/>
@@ -263,10 +280,12 @@
             <item_88/>
           </g_m156_to_180>
           <band_18_passed_count/>
+          <band_18_half_count/>
           <band_18_not_assessed/>
           <band_18_failed_count/>
           <band_18_earned_months/>
           <total_passed_items/>
+          <total_half_items/>
           <total_failed_items/>
           <total_not_assessed_items/>
           <developmental_age_months/>
@@ -387,6 +406,10 @@
             <label>Pass</label>
           </item>
           <item>
+            <name>half</name>
+            <label>0.5 - Can do it if given the opportunity</label>
+          </item>
+          <item>
             <name>fail</name>
             <label>Fail</label>
           </item>
@@ -412,11 +435,9 @@
       <!-- Standardized Patient Details & Identification -->
       <bind nodeset="/data/inputs/contact/cr_no" type="string"/>
       <bind nodeset="/data/g_patient/conducted_for" type="string" required="true()"/>
-      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="../conducted_for = 'patient' or ../conducted_for = 'attendant'" required="../conducted_for = 'patient' or ../conducted_for = 'attendant'"/>
-      <setvalue ref="/data/g_patient/patient_name_confirm" value=" /data/inputs/contact/name " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="../conducted_for = 'patient' or ../conducted_for = 'attendant'" required="../conducted_for = 'patient' or ../conducted_for = 'attendant'" calculate="if(. = '', /data/inputs/contact/name, .)"/>
       
-      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="../conducted_for = 'patient'" required="../conducted_for = 'patient'"/>
-      <setvalue ref="/data/g_patient/patient_cr_confirm" value=" /data/inputs/contact/cr_no " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="../conducted_for = 'patient'" required="../conducted_for = 'patient'" calculate="if(. = '', /data/inputs/contact/cr_no, .)"/>
 
       <bind nodeset="/data/g_patient/attendant_name" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'"/>
       <bind nodeset="/data/g_patient/attendant_relation" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'"/>
@@ -428,18 +449,16 @@
       <bind nodeset="/data/g_patient/assessment_date" type="date" required="true()" calculate="if(. = '', today(), .)" constraint=". &lt;= today()" jr:constraintMsg="Date of assessment cannot be in the future."/>
       
       <!-- Optional Age: retrieved from contact, editable, optional -->
-      <bind nodeset="/data/g_patient/patient_age" type="int" required="false()"/>
-      <setvalue ref="/data/g_patient/patient_age" value=" /data/inputs/contact/age " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_age" type="int" required="false()" calculate="if(. = '', /data/inputs/contact/age, .)"/>
 
       <!-- Administered By / Clinical Staff Name -->
-      <bind nodeset="/data/g_patient/administered_by" type="string" required="true()"/>
-      <setvalue ref="/data/g_patient/administered_by" value=" /data/inputs/user/name " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/administered_by" type="string" required="true()" calculate="if(. = '', /data/inputs/user/name, .)"/>
 
       <!-- Backward Compatibility & Sync for date_target -->
       <bind nodeset="/data/g_child/assessment_date" type="date" calculate="/data/g_patient/assessment_date"/>
 
       <!-- Safe DOB calculation to protect CA and DQ/SQ scoring -->
-      <bind nodeset="/data/g_child/child_dob" type="date" calculate="if(/data/inputs/contact/date_of_birth != '', /data/inputs/contact/date_of_birth, if(/data/g_patient/patient_age != '', date(decimal-date-time(today()) - (/data/g_patient/patient_age * 365.25)), ''))"/>
+      <bind nodeset="/data/g_child/child_dob" type="date" required="true()" constraint=". &lt;=  /data/g_child/assessment_date  and  /data/g_child/assessment_date  - . &lt;= 5479" jr:constraintMsg="Date of birth must be on or before the assessment date, and the child must be 15 years or younger on that date."/>
 
       <!-- Start Timestamp Trigger -->
       <bind nodeset="/data/g_timing_start/action_start" type="string" required="true()"/>
@@ -481,7 +500,7 @@
       <bind nodeset="/data/band_1_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1), if( /data/g_birth_to_3_months/item_1  = 'pass', 1, 0) + if( /data/g_birth_to_3_months/item_2  = 'pass', 1, 0) + if( /data/g_birth_to_3_months/item_3  = 'pass', 1, 0) + if( /data/g_birth_to_3_months/item_4  = 'pass', 1, 0) + if( /data/g_birth_to_3_months/item_5  = 'pass', 1, 0) + if( /data/g_birth_to_3_months/item_6  = 'pass', 1, 0) + if( /data/g_birth_to_3_months/item_7  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_1_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1), if( /data/g_birth_to_3_months/item_1  = 'not_assessed', 1, 0) + if( /data/g_birth_to_3_months/item_2  = 'not_assessed', 1, 0) + if( /data/g_birth_to_3_months/item_3  = 'not_assessed', 1, 0) + if( /data/g_birth_to_3_months/item_4  = 'not_assessed', 1, 0) + if( /data/g_birth_to_3_months/item_5  = 'not_assessed', 1, 0) + if( /data/g_birth_to_3_months/item_6  = 'not_assessed', 1, 0) + if( /data/g_birth_to_3_months/item_7  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_1_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1), if( /data/g_birth_to_3_months/item_1  = 'fail', 1, 0) + if( /data/g_birth_to_3_months/item_2  = 'fail', 1, 0) + if( /data/g_birth_to_3_months/item_3  = 'fail', 1, 0) + if( /data/g_birth_to_3_months/item_4  = 'fail', 1, 0) + if( /data/g_birth_to_3_months/item_5  = 'fail', 1, 0) + if( /data/g_birth_to_3_months/item_6  = 'fail', 1, 0) + if( /data/g_birth_to_3_months/item_7  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_1_earned_months" type="string" calculate=" /data/band_1_passed_count  * (3 div 7)"/>
+      <bind nodeset="/data/band_1_earned_months" type="string" calculate="( /data/band_1_passed_count  + 0.5 *  /data/band_1_half_count ) * (3 div 7)"/>
       <bind nodeset="/data/g_m3_to_6" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2"/>
       <bind nodeset="/data/g_m3_to_6/item_8" type="string" required="true()"/>
       <bind nodeset="/data/g_m3_to_6/item_9" type="string" required="true()"/>
@@ -492,7 +511,7 @@
       <bind nodeset="/data/band_2_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2), if( /data/g_m3_to_6/item_8  = 'pass', 1, 0) + if( /data/g_m3_to_6/item_9  = 'pass', 1, 0) + if( /data/g_m3_to_6/item_10  = 'pass', 1, 0) + if( /data/g_m3_to_6/item_11  = 'pass', 1, 0) + if( /data/g_m3_to_6/item_12  = 'pass', 1, 0) + if( /data/g_m3_to_6/item_13  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_2_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2), if( /data/g_m3_to_6/item_8  = 'not_assessed', 1, 0) + if( /data/g_m3_to_6/item_9  = 'not_assessed', 1, 0) + if( /data/g_m3_to_6/item_10  = 'not_assessed', 1, 0) + if( /data/g_m3_to_6/item_11  = 'not_assessed', 1, 0) + if( /data/g_m3_to_6/item_12  = 'not_assessed', 1, 0) + if( /data/g_m3_to_6/item_13  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_2_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2), if( /data/g_m3_to_6/item_8  = 'fail', 1, 0) + if( /data/g_m3_to_6/item_9  = 'fail', 1, 0) + if( /data/g_m3_to_6/item_10  = 'fail', 1, 0) + if( /data/g_m3_to_6/item_11  = 'fail', 1, 0) + if( /data/g_m3_to_6/item_12  = 'fail', 1, 0) + if( /data/g_m3_to_6/item_13  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_2_earned_months" type="string" calculate=" /data/band_2_passed_count  * (0.5)"/>
+      <bind nodeset="/data/band_2_earned_months" type="string" calculate="( /data/band_2_passed_count  + 0.5 *  /data/band_2_half_count ) * (0.5)"/>
       <bind nodeset="/data/g_m6_to_9" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3"/>
       <bind nodeset="/data/g_m6_to_9/item_14" type="string" required="true()"/>
       <bind nodeset="/data/g_m6_to_9/item_15" type="string" required="true()"/>
@@ -501,7 +520,7 @@
       <bind nodeset="/data/band_3_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3), if( /data/g_m6_to_9/item_14  = 'pass', 1, 0) + if( /data/g_m6_to_9/item_15  = 'pass', 1, 0) + if( /data/g_m6_to_9/item_16  = 'pass', 1, 0) + if( /data/g_m6_to_9/item_17  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_3_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3), if( /data/g_m6_to_9/item_14  = 'not_assessed', 1, 0) + if( /data/g_m6_to_9/item_15  = 'not_assessed', 1, 0) + if( /data/g_m6_to_9/item_16  = 'not_assessed', 1, 0) + if( /data/g_m6_to_9/item_17  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_3_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3), if( /data/g_m6_to_9/item_14  = 'fail', 1, 0) + if( /data/g_m6_to_9/item_15  = 'fail', 1, 0) + if( /data/g_m6_to_9/item_16  = 'fail', 1, 0) + if( /data/g_m6_to_9/item_17  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_3_earned_months" type="string" calculate=" /data/band_3_passed_count  * (0.75)"/>
+      <bind nodeset="/data/band_3_earned_months" type="string" calculate="( /data/band_3_passed_count  + 0.5 *  /data/band_3_half_count ) * (0.75)"/>
       <bind nodeset="/data/g_m9_to_12" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4"/>
       <bind nodeset="/data/g_m9_to_12/item_18" type="string" required="true()"/>
       <bind nodeset="/data/g_m9_to_12/item_19" type="string" required="true()"/>
@@ -510,7 +529,7 @@
       <bind nodeset="/data/band_4_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4), if( /data/g_m9_to_12/item_18  = 'pass', 1, 0) + if( /data/g_m9_to_12/item_19  = 'pass', 1, 0) + if( /data/g_m9_to_12/item_20  = 'pass', 1, 0) + if( /data/g_m9_to_12/item_21  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_4_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4), if( /data/g_m9_to_12/item_18  = 'not_assessed', 1, 0) + if( /data/g_m9_to_12/item_19  = 'not_assessed', 1, 0) + if( /data/g_m9_to_12/item_20  = 'not_assessed', 1, 0) + if( /data/g_m9_to_12/item_21  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_4_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4), if( /data/g_m9_to_12/item_18  = 'fail', 1, 0) + if( /data/g_m9_to_12/item_19  = 'fail', 1, 0) + if( /data/g_m9_to_12/item_20  = 'fail', 1, 0) + if( /data/g_m9_to_12/item_21  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_4_earned_months" type="string" calculate=" /data/band_4_passed_count  * (0.75)"/>
+      <bind nodeset="/data/band_4_earned_months" type="string" calculate="( /data/band_4_passed_count  + 0.5 *  /data/band_4_half_count ) * (0.75)"/>
       <bind nodeset="/data/g_m12_to_18" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5"/>
       <bind nodeset="/data/g_m12_to_18/item_22" type="string" required="true()"/>
       <bind nodeset="/data/g_m12_to_18/item_23" type="string" required="true()"/>
@@ -519,7 +538,7 @@
       <bind nodeset="/data/band_5_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5), if( /data/g_m12_to_18/item_22  = 'pass', 1, 0) + if( /data/g_m12_to_18/item_23  = 'pass', 1, 0) + if( /data/g_m12_to_18/item_24  = 'pass', 1, 0) + if( /data/g_m12_to_18/item_25  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_5_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5), if( /data/g_m12_to_18/item_22  = 'not_assessed', 1, 0) + if( /data/g_m12_to_18/item_23  = 'not_assessed', 1, 0) + if( /data/g_m12_to_18/item_24  = 'not_assessed', 1, 0) + if( /data/g_m12_to_18/item_25  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_5_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5), if( /data/g_m12_to_18/item_22  = 'fail', 1, 0) + if( /data/g_m12_to_18/item_23  = 'fail', 1, 0) + if( /data/g_m12_to_18/item_24  = 'fail', 1, 0) + if( /data/g_m12_to_18/item_25  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_5_earned_months" type="string" calculate=" /data/band_5_passed_count  * (1.5)"/>
+      <bind nodeset="/data/band_5_earned_months" type="string" calculate="( /data/band_5_passed_count  + 0.5 *  /data/band_5_half_count ) * (1.5)"/>
       <bind nodeset="/data/g_m18_to_24" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6"/>
       <bind nodeset="/data/g_m18_to_24/item_26" type="string" required="true()"/>
       <bind nodeset="/data/g_m18_to_24/item_27" type="string" required="true()"/>
@@ -528,7 +547,7 @@
       <bind nodeset="/data/band_6_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6), if( /data/g_m18_to_24/item_26  = 'pass', 1, 0) + if( /data/g_m18_to_24/item_27  = 'pass', 1, 0) + if( /data/g_m18_to_24/item_28  = 'pass', 1, 0) + if( /data/g_m18_to_24/item_29  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_6_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6), if( /data/g_m18_to_24/item_26  = 'not_assessed', 1, 0) + if( /data/g_m18_to_24/item_27  = 'not_assessed', 1, 0) + if( /data/g_m18_to_24/item_28  = 'not_assessed', 1, 0) + if( /data/g_m18_to_24/item_29  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_6_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6), if( /data/g_m18_to_24/item_26  = 'fail', 1, 0) + if( /data/g_m18_to_24/item_27  = 'fail', 1, 0) + if( /data/g_m18_to_24/item_28  = 'fail', 1, 0) + if( /data/g_m18_to_24/item_29  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_6_earned_months" type="string" calculate=" /data/band_6_passed_count  * (1.5)"/>
+      <bind nodeset="/data/band_6_earned_months" type="string" calculate="( /data/band_6_passed_count  + 0.5 *  /data/band_6_half_count ) * (1.5)"/>
       <bind nodeset="/data/g_m24_to_36" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7"/>
       <bind nodeset="/data/g_m24_to_36/item_30" type="string" required="true()"/>
       <bind nodeset="/data/g_m24_to_36/item_31" type="string" required="true()"/>
@@ -539,7 +558,7 @@
       <bind nodeset="/data/band_7_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7), if( /data/g_m24_to_36/item_30  = 'pass', 1, 0) + if( /data/g_m24_to_36/item_31  = 'pass', 1, 0) + if( /data/g_m24_to_36/item_32  = 'pass', 1, 0) + if( /data/g_m24_to_36/item_33  = 'pass', 1, 0) + if( /data/g_m24_to_36/item_34  = 'pass', 1, 0) + if( /data/g_m24_to_36/item_35  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_7_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7), if( /data/g_m24_to_36/item_30  = 'not_assessed', 1, 0) + if( /data/g_m24_to_36/item_31  = 'not_assessed', 1, 0) + if( /data/g_m24_to_36/item_32  = 'not_assessed', 1, 0) + if( /data/g_m24_to_36/item_33  = 'not_assessed', 1, 0) + if( /data/g_m24_to_36/item_34  = 'not_assessed', 1, 0) + if( /data/g_m24_to_36/item_35  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_7_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7), if( /data/g_m24_to_36/item_30  = 'fail', 1, 0) + if( /data/g_m24_to_36/item_31  = 'fail', 1, 0) + if( /data/g_m24_to_36/item_32  = 'fail', 1, 0) + if( /data/g_m24_to_36/item_33  = 'fail', 1, 0) + if( /data/g_m24_to_36/item_34  = 'fail', 1, 0) + if( /data/g_m24_to_36/item_35  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_7_earned_months" type="string" calculate=" /data/band_7_passed_count  * (2)"/>
+      <bind nodeset="/data/band_7_earned_months" type="string" calculate="( /data/band_7_passed_count  + 0.5 *  /data/band_7_half_count ) * (2)"/>
       <bind nodeset="/data/g_m36_to_48" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8"/>
       <bind nodeset="/data/g_m36_to_48/item_36" type="string" required="true()"/>
       <bind nodeset="/data/g_m36_to_48/item_37" type="string" required="true()"/>
@@ -549,7 +568,7 @@
       <bind nodeset="/data/band_8_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8), if( /data/g_m36_to_48/item_36  = 'pass', 1, 0) + if( /data/g_m36_to_48/item_37  = 'pass', 1, 0) + if( /data/g_m36_to_48/item_38  = 'pass', 1, 0) + if( /data/g_m36_to_48/item_39  = 'pass', 1, 0) + if( /data/g_m36_to_48/item_40  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_8_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8), if( /data/g_m36_to_48/item_36  = 'not_assessed', 1, 0) + if( /data/g_m36_to_48/item_37  = 'not_assessed', 1, 0) + if( /data/g_m36_to_48/item_38  = 'not_assessed', 1, 0) + if( /data/g_m36_to_48/item_39  = 'not_assessed', 1, 0) + if( /data/g_m36_to_48/item_40  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_8_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8), if( /data/g_m36_to_48/item_36  = 'fail', 1, 0) + if( /data/g_m36_to_48/item_37  = 'fail', 1, 0) + if( /data/g_m36_to_48/item_38  = 'fail', 1, 0) + if( /data/g_m36_to_48/item_39  = 'fail', 1, 0) + if( /data/g_m36_to_48/item_40  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_8_earned_months" type="string" calculate=" /data/band_8_passed_count  * (2.4)"/>
+      <bind nodeset="/data/band_8_earned_months" type="string" calculate="( /data/band_8_passed_count  + 0.5 *  /data/band_8_half_count ) * (2.4)"/>
       <bind nodeset="/data/g_m48_to_60" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9"/>
       <bind nodeset="/data/g_m48_to_60/item_41" type="string" required="true()"/>
       <bind nodeset="/data/g_m48_to_60/item_42" type="string" required="true()"/>
@@ -560,7 +579,7 @@
       <bind nodeset="/data/band_9_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9), if( /data/g_m48_to_60/item_41  = 'pass', 1, 0) + if( /data/g_m48_to_60/item_42  = 'pass', 1, 0) + if( /data/g_m48_to_60/item_43  = 'pass', 1, 0) + if( /data/g_m48_to_60/item_44  = 'pass', 1, 0) + if( /data/g_m48_to_60/item_45  = 'pass', 1, 0) + if( /data/g_m48_to_60/item_46  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_9_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9), if( /data/g_m48_to_60/item_41  = 'not_assessed', 1, 0) + if( /data/g_m48_to_60/item_42  = 'not_assessed', 1, 0) + if( /data/g_m48_to_60/item_43  = 'not_assessed', 1, 0) + if( /data/g_m48_to_60/item_44  = 'not_assessed', 1, 0) + if( /data/g_m48_to_60/item_45  = 'not_assessed', 1, 0) + if( /data/g_m48_to_60/item_46  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_9_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9), if( /data/g_m48_to_60/item_41  = 'fail', 1, 0) + if( /data/g_m48_to_60/item_42  = 'fail', 1, 0) + if( /data/g_m48_to_60/item_43  = 'fail', 1, 0) + if( /data/g_m48_to_60/item_44  = 'fail', 1, 0) + if( /data/g_m48_to_60/item_45  = 'fail', 1, 0) + if( /data/g_m48_to_60/item_46  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_9_earned_months" type="string" calculate=" /data/band_9_passed_count  * (2)"/>
+      <bind nodeset="/data/band_9_earned_months" type="string" calculate="( /data/band_9_passed_count  + 0.5 *  /data/band_9_half_count ) * (2)"/>
       <bind nodeset="/data/g_m60_to_72" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10"/>
       <bind nodeset="/data/g_m60_to_72/item_47" type="string" required="true()"/>
       <bind nodeset="/data/g_m60_to_72/item_48" type="string" required="true()"/>
@@ -570,7 +589,7 @@
       <bind nodeset="/data/band_10_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10), if( /data/g_m60_to_72/item_47  = 'pass', 1, 0) + if( /data/g_m60_to_72/item_48  = 'pass', 1, 0) + if( /data/g_m60_to_72/item_49  = 'pass', 1, 0) + if( /data/g_m60_to_72/item_50  = 'pass', 1, 0) + if( /data/g_m60_to_72/item_51  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_10_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10), if( /data/g_m60_to_72/item_47  = 'not_assessed', 1, 0) + if( /data/g_m60_to_72/item_48  = 'not_assessed', 1, 0) + if( /data/g_m60_to_72/item_49  = 'not_assessed', 1, 0) + if( /data/g_m60_to_72/item_50  = 'not_assessed', 1, 0) + if( /data/g_m60_to_72/item_51  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_10_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10), if( /data/g_m60_to_72/item_47  = 'fail', 1, 0) + if( /data/g_m60_to_72/item_48  = 'fail', 1, 0) + if( /data/g_m60_to_72/item_49  = 'fail', 1, 0) + if( /data/g_m60_to_72/item_50  = 'fail', 1, 0) + if( /data/g_m60_to_72/item_51  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_10_earned_months" type="string" calculate=" /data/band_10_passed_count  * (2.4)"/>
+      <bind nodeset="/data/band_10_earned_months" type="string" calculate="( /data/band_10_passed_count  + 0.5 *  /data/band_10_half_count ) * (2.4)"/>
       <bind nodeset="/data/g_m72_to_84" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11"/>
       <bind nodeset="/data/g_m72_to_84/item_52" type="string" required="true()"/>
       <bind nodeset="/data/g_m72_to_84/item_53" type="string" required="true()"/>
@@ -580,7 +599,7 @@
       <bind nodeset="/data/band_11_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11), if( /data/g_m72_to_84/item_52  = 'pass', 1, 0) + if( /data/g_m72_to_84/item_53  = 'pass', 1, 0) + if( /data/g_m72_to_84/item_54  = 'pass', 1, 0) + if( /data/g_m72_to_84/item_55  = 'pass', 1, 0) + if( /data/g_m72_to_84/item_56  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_11_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11), if( /data/g_m72_to_84/item_52  = 'not_assessed', 1, 0) + if( /data/g_m72_to_84/item_53  = 'not_assessed', 1, 0) + if( /data/g_m72_to_84/item_54  = 'not_assessed', 1, 0) + if( /data/g_m72_to_84/item_55  = 'not_assessed', 1, 0) + if( /data/g_m72_to_84/item_56  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_11_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11), if( /data/g_m72_to_84/item_52  = 'fail', 1, 0) + if( /data/g_m72_to_84/item_53  = 'fail', 1, 0) + if( /data/g_m72_to_84/item_54  = 'fail', 1, 0) + if( /data/g_m72_to_84/item_55  = 'fail', 1, 0) + if( /data/g_m72_to_84/item_56  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_11_earned_months" type="string" calculate=" /data/band_11_passed_count  * (2.4)"/>
+      <bind nodeset="/data/band_11_earned_months" type="string" calculate="( /data/band_11_passed_count  + 0.5 *  /data/band_11_half_count ) * (2.4)"/>
       <bind nodeset="/data/g_m84_to_96" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12"/>
       <bind nodeset="/data/g_m84_to_96/item_57" type="string" required="true()"/>
       <bind nodeset="/data/g_m84_to_96/item_58" type="string" required="true()"/>
@@ -589,7 +608,7 @@
       <bind nodeset="/data/band_12_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12), if( /data/g_m84_to_96/item_57  = 'pass', 1, 0) + if( /data/g_m84_to_96/item_58  = 'pass', 1, 0) + if( /data/g_m84_to_96/item_59  = 'pass', 1, 0) + if( /data/g_m84_to_96/item_60  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_12_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12), if( /data/g_m84_to_96/item_57  = 'not_assessed', 1, 0) + if( /data/g_m84_to_96/item_58  = 'not_assessed', 1, 0) + if( /data/g_m84_to_96/item_59  = 'not_assessed', 1, 0) + if( /data/g_m84_to_96/item_60  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_12_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12), if( /data/g_m84_to_96/item_57  = 'fail', 1, 0) + if( /data/g_m84_to_96/item_58  = 'fail', 1, 0) + if( /data/g_m84_to_96/item_59  = 'fail', 1, 0) + if( /data/g_m84_to_96/item_60  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_12_earned_months" type="string" calculate=" /data/band_12_passed_count  * (3)"/>
+      <bind nodeset="/data/band_12_earned_months" type="string" calculate="( /data/band_12_passed_count  + 0.5 *  /data/band_12_half_count ) * (3)"/>
       <bind nodeset="/data/g_m96_to_108" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13"/>
       <bind nodeset="/data/g_m96_to_108/item_61" type="string" required="true()"/>
       <bind nodeset="/data/g_m96_to_108/item_62" type="string" required="true()"/>
@@ -600,7 +619,7 @@
       <bind nodeset="/data/band_13_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13), if( /data/g_m96_to_108/item_61  = 'pass', 1, 0) + if( /data/g_m96_to_108/item_62  = 'pass', 1, 0) + if( /data/g_m96_to_108/item_63  = 'pass', 1, 0) + if( /data/g_m96_to_108/item_64  = 'pass', 1, 0) + if( /data/g_m96_to_108/item_65  = 'pass', 1, 0) + if( /data/g_m96_to_108/item_66  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_13_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13), if( /data/g_m96_to_108/item_61  = 'not_assessed', 1, 0) + if( /data/g_m96_to_108/item_62  = 'not_assessed', 1, 0) + if( /data/g_m96_to_108/item_63  = 'not_assessed', 1, 0) + if( /data/g_m96_to_108/item_64  = 'not_assessed', 1, 0) + if( /data/g_m96_to_108/item_65  = 'not_assessed', 1, 0) + if( /data/g_m96_to_108/item_66  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_13_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13), if( /data/g_m96_to_108/item_61  = 'fail', 1, 0) + if( /data/g_m96_to_108/item_62  = 'fail', 1, 0) + if( /data/g_m96_to_108/item_63  = 'fail', 1, 0) + if( /data/g_m96_to_108/item_64  = 'fail', 1, 0) + if( /data/g_m96_to_108/item_65  = 'fail', 1, 0) + if( /data/g_m96_to_108/item_66  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_13_earned_months" type="string" calculate=" /data/band_13_passed_count  * (2)"/>
+      <bind nodeset="/data/band_13_earned_months" type="string" calculate="( /data/band_13_passed_count  + 0.5 *  /data/band_13_half_count ) * (2)"/>
       <bind nodeset="/data/g_m108_to_120" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 14"/>
       <bind nodeset="/data/g_m108_to_120/item_67" type="string" required="true()"/>
       <bind nodeset="/data/g_m108_to_120/item_68" type="string" required="true()"/>
@@ -610,7 +629,7 @@
       <bind nodeset="/data/band_14_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 14), if( /data/g_m108_to_120/item_67  = 'pass', 1, 0) + if( /data/g_m108_to_120/item_68  = 'pass', 1, 0) + if( /data/g_m108_to_120/item_69  = 'pass', 1, 0) + if( /data/g_m108_to_120/item_70  = 'pass', 1, 0) + if( /data/g_m108_to_120/item_71  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_14_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 14), if( /data/g_m108_to_120/item_67  = 'not_assessed', 1, 0) + if( /data/g_m108_to_120/item_68  = 'not_assessed', 1, 0) + if( /data/g_m108_to_120/item_69  = 'not_assessed', 1, 0) + if( /data/g_m108_to_120/item_70  = 'not_assessed', 1, 0) + if( /data/g_m108_to_120/item_71  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_14_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 14), if( /data/g_m108_to_120/item_67  = 'fail', 1, 0) + if( /data/g_m108_to_120/item_68  = 'fail', 1, 0) + if( /data/g_m108_to_120/item_69  = 'fail', 1, 0) + if( /data/g_m108_to_120/item_70  = 'fail', 1, 0) + if( /data/g_m108_to_120/item_71  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_14_earned_months" type="string" calculate=" /data/band_14_passed_count  * (2.4)"/>
+      <bind nodeset="/data/band_14_earned_months" type="string" calculate="( /data/band_14_passed_count  + 0.5 *  /data/band_14_half_count ) * (2.4)"/>
       <bind nodeset="/data/g_m120_to_132" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 15"/>
       <bind nodeset="/data/g_m120_to_132/item_72" type="string" required="true()"/>
       <bind nodeset="/data/g_m120_to_132/item_73" type="string" required="true()"/>
@@ -619,7 +638,7 @@
       <bind nodeset="/data/band_15_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 15), if( /data/g_m120_to_132/item_72  = 'pass', 1, 0) + if( /data/g_m120_to_132/item_73  = 'pass', 1, 0) + if( /data/g_m120_to_132/item_74  = 'pass', 1, 0) + if( /data/g_m120_to_132/item_75  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_15_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 15), if( /data/g_m120_to_132/item_72  = 'not_assessed', 1, 0) + if( /data/g_m120_to_132/item_73  = 'not_assessed', 1, 0) + if( /data/g_m120_to_132/item_74  = 'not_assessed', 1, 0) + if( /data/g_m120_to_132/item_75  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_15_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 15), if( /data/g_m120_to_132/item_72  = 'fail', 1, 0) + if( /data/g_m120_to_132/item_73  = 'fail', 1, 0) + if( /data/g_m120_to_132/item_74  = 'fail', 1, 0) + if( /data/g_m120_to_132/item_75  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_15_earned_months" type="string" calculate=" /data/band_15_passed_count  * (3)"/>
+      <bind nodeset="/data/band_15_earned_months" type="string" calculate="( /data/band_15_passed_count  + 0.5 *  /data/band_15_half_count ) * (3)"/>
       <bind nodeset="/data/g_m132_to_144" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 16"/>
       <bind nodeset="/data/g_m132_to_144/item_76" type="string" required="true()"/>
       <bind nodeset="/data/g_m132_to_144/item_77" type="string" required="true()"/>
@@ -627,7 +646,7 @@
       <bind nodeset="/data/band_16_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 16), if( /data/g_m132_to_144/item_76  = 'pass', 1, 0) + if( /data/g_m132_to_144/item_77  = 'pass', 1, 0) + if( /data/g_m132_to_144/item_78  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_16_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 16), if( /data/g_m132_to_144/item_76  = 'not_assessed', 1, 0) + if( /data/g_m132_to_144/item_77  = 'not_assessed', 1, 0) + if( /data/g_m132_to_144/item_78  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_16_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 16), if( /data/g_m132_to_144/item_76  = 'fail', 1, 0) + if( /data/g_m132_to_144/item_77  = 'fail', 1, 0) + if( /data/g_m132_to_144/item_78  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_16_earned_months" type="string" calculate=" /data/band_16_passed_count  * (4)"/>
+      <bind nodeset="/data/band_16_earned_months" type="string" calculate="( /data/band_16_passed_count  + 0.5 *  /data/band_16_half_count ) * (4)"/>
       <bind nodeset="/data/g_m144_to_156" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 17"/>
       <bind nodeset="/data/g_m144_to_156/item_79" type="string" required="true()"/>
       <bind nodeset="/data/g_m144_to_156/item_80" type="string" required="true()"/>
@@ -637,7 +656,7 @@
       <bind nodeset="/data/band_17_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 17), if( /data/g_m144_to_156/item_79  = 'pass', 1, 0) + if( /data/g_m144_to_156/item_80  = 'pass', 1, 0) + if( /data/g_m144_to_156/item_81  = 'pass', 1, 0) + if( /data/g_m144_to_156/item_82  = 'pass', 1, 0) + if( /data/g_m144_to_156/item_83  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_17_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 17), if( /data/g_m144_to_156/item_79  = 'not_assessed', 1, 0) + if( /data/g_m144_to_156/item_80  = 'not_assessed', 1, 0) + if( /data/g_m144_to_156/item_81  = 'not_assessed', 1, 0) + if( /data/g_m144_to_156/item_82  = 'not_assessed', 1, 0) + if( /data/g_m144_to_156/item_83  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_17_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 17), if( /data/g_m144_to_156/item_79  = 'fail', 1, 0) + if( /data/g_m144_to_156/item_80  = 'fail', 1, 0) + if( /data/g_m144_to_156/item_81  = 'fail', 1, 0) + if( /data/g_m144_to_156/item_82  = 'fail', 1, 0) + if( /data/g_m144_to_156/item_83  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_17_earned_months" type="string" calculate=" /data/band_17_passed_count  * (2.4)"/>
+      <bind nodeset="/data/band_17_earned_months" type="string" calculate="( /data/band_17_passed_count  + 0.5 *  /data/band_17_half_count ) * (2.4)"/>
       <bind nodeset="/data/g_m156_to_180" relevant=" /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 18"/>
       <bind nodeset="/data/g_m156_to_180/item_84" type="string" required="true()"/>
       <bind nodeset="/data/g_m156_to_180/item_85" type="string" required="true()"/>
@@ -647,7 +666,7 @@
       <bind nodeset="/data/band_18_passed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 18), if( /data/g_m156_to_180/item_84  = 'pass', 1, 0) + if( /data/g_m156_to_180/item_85  = 'pass', 1, 0) + if( /data/g_m156_to_180/item_86  = 'pass', 1, 0) + if( /data/g_m156_to_180/item_87  = 'pass', 1, 0) + if( /data/g_m156_to_180/item_88  = 'pass', 1, 0), 0)"/>
       <bind nodeset="/data/band_18_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 18), if( /data/g_m156_to_180/item_84  = 'not_assessed', 1, 0) + if( /data/g_m156_to_180/item_85  = 'not_assessed', 1, 0) + if( /data/g_m156_to_180/item_86  = 'not_assessed', 1, 0) + if( /data/g_m156_to_180/item_87  = 'not_assessed', 1, 0) + if( /data/g_m156_to_180/item_88  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_18_failed_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 18), if( /data/g_m156_to_180/item_84  = 'fail', 1, 0) + if( /data/g_m156_to_180/item_85  = 'fail', 1, 0) + if( /data/g_m156_to_180/item_86  = 'fail', 1, 0) + if( /data/g_m156_to_180/item_87  = 'fail', 1, 0) + if( /data/g_m156_to_180/item_88  = 'fail', 1, 0), 0)"/>
-      <bind nodeset="/data/band_18_earned_months" type="string" calculate=" /data/band_18_passed_count  * (4.8)"/>
+      <bind nodeset="/data/band_18_earned_months" type="string" calculate="( /data/band_18_passed_count  + 0.5 *  /data/band_18_half_count ) * (4.8)"/>
       <bind nodeset="/data/total_passed_items" type="string" calculate=" /data/band_1_passed_count  +  /data/band_2_passed_count  +  /data/band_3_passed_count  +  /data/band_4_passed_count  +  /data/band_5_passed_count  +  /data/band_6_passed_count  +  /data/band_7_passed_count  +  /data/band_8_passed_count  +  /data/band_9_passed_count  +  /data/band_10_passed_count  +  /data/band_11_passed_count  +  /data/band_12_passed_count  +  /data/band_13_passed_count  +  /data/band_14_passed_count  +  /data/band_15_passed_count  +  /data/band_16_passed_count  +  /data/band_17_passed_count  +  /data/band_18_passed_count "/>
       <bind nodeset="/data/total_failed_items" type="string" calculate=" /data/band_1_failed_count  +  /data/band_2_failed_count  +  /data/band_3_failed_count  +  /data/band_4_failed_count  +  /data/band_5_failed_count  +  /data/band_6_failed_count  +  /data/band_7_failed_count  +  /data/band_8_failed_count  +  /data/band_9_failed_count  +  /data/band_10_failed_count  +  /data/band_11_failed_count  +  /data/band_12_failed_count  +  /data/band_13_failed_count  +  /data/band_14_failed_count  +  /data/band_15_failed_count  +  /data/band_16_failed_count  +  /data/band_17_failed_count  +  /data/band_18_failed_count "/>
       <bind nodeset="/data/total_not_assessed_items" type="string" calculate=" /data/band_1_not_assessed  +  /data/band_2_not_assessed  +  /data/band_3_not_assessed  +  /data/band_4_not_assessed  +  /data/band_5_not_assessed  +  /data/band_6_not_assessed  +  /data/band_7_not_assessed  +  /data/band_8_not_assessed  +  /data/band_9_not_assessed  +  /data/band_10_not_assessed  +  /data/band_11_not_assessed  +  /data/band_12_not_assessed  +  /data/band_13_not_assessed  +  /data/band_14_not_assessed  +  /data/band_15_not_assessed  +  /data/band_16_not_assessed  +  /data/band_17_not_assessed  +  /data/band_18_not_assessed "/>
@@ -662,10 +681,29 @@
       <bind nodeset="/data/result_complete" readonly="true()" type="string" relevant=" /data/score_status  = 'complete'"/>
       <bind nodeset="/data/result_incomplete" readonly="true()" type="string" relevant=" /data/score_status  = 'incomplete'"/>
       <bind nodeset="/data/result_invalid" readonly="true()" type="string" relevant=" /data/score_status  = 'invalid_age'"/>
-      <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary" relevant="../upload_format = \'image\'" required="../upload_format = \'image\'"/>
-      <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary" relevant="../upload_format = \'pdf\'" required="../upload_format = \'pdf\'"/>
+      <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary" relevant="../upload_format = 'image'" required="../upload_format = 'image'"/>
+      <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary" relevant="../upload_format = 'pdf'" required="../upload_format = 'pdf'"/>
       <bind nodeset="/data/g_supporting_docs/upload_caption" type="string"/>
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
+      <bind nodeset="/data/band_1_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1), if( /data/g_birth_to_3_months/item_1  = 'half', 1, 0) + if( /data/g_birth_to_3_months/item_2  = 'half', 1, 0) + if( /data/g_birth_to_3_months/item_3  = 'half', 1, 0) + if( /data/g_birth_to_3_months/item_4  = 'half', 1, 0) + if( /data/g_birth_to_3_months/item_5  = 'half', 1, 0) + if( /data/g_birth_to_3_months/item_6  = 'half', 1, 0) + if( /data/g_birth_to_3_months/item_7  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_2_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2), if( /data/g_m3_to_6/item_8  = 'half', 1, 0) + if( /data/g_m3_to_6/item_9  = 'half', 1, 0) + if( /data/g_m3_to_6/item_10  = 'half', 1, 0) + if( /data/g_m3_to_6/item_11  = 'half', 1, 0) + if( /data/g_m3_to_6/item_12  = 'half', 1, 0) + if( /data/g_m3_to_6/item_13  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_3_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3), if( /data/g_m6_to_9/item_14  = 'half', 1, 0) + if( /data/g_m6_to_9/item_15  = 'half', 1, 0) + if( /data/g_m6_to_9/item_16  = 'half', 1, 0) + if( /data/g_m6_to_9/item_17  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_4_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4), if( /data/g_m9_to_12/item_18  = 'half', 1, 0) + if( /data/g_m9_to_12/item_19  = 'half', 1, 0) + if( /data/g_m9_to_12/item_20  = 'half', 1, 0) + if( /data/g_m9_to_12/item_21  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_5_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5), if( /data/g_m12_to_18/item_22  = 'half', 1, 0) + if( /data/g_m12_to_18/item_23  = 'half', 1, 0) + if( /data/g_m12_to_18/item_24  = 'half', 1, 0) + if( /data/g_m12_to_18/item_25  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_6_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6), if( /data/g_m18_to_24/item_26  = 'half', 1, 0) + if( /data/g_m18_to_24/item_27  = 'half', 1, 0) + if( /data/g_m18_to_24/item_28  = 'half', 1, 0) + if( /data/g_m18_to_24/item_29  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_7_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7), if( /data/g_m24_to_36/item_30  = 'half', 1, 0) + if( /data/g_m24_to_36/item_31  = 'half', 1, 0) + if( /data/g_m24_to_36/item_32  = 'half', 1, 0) + if( /data/g_m24_to_36/item_33  = 'half', 1, 0) + if( /data/g_m24_to_36/item_34  = 'half', 1, 0) + if( /data/g_m24_to_36/item_35  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_8_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8), if( /data/g_m36_to_48/item_36  = 'half', 1, 0) + if( /data/g_m36_to_48/item_37  = 'half', 1, 0) + if( /data/g_m36_to_48/item_38  = 'half', 1, 0) + if( /data/g_m36_to_48/item_39  = 'half', 1, 0) + if( /data/g_m36_to_48/item_40  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_9_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9), if( /data/g_m48_to_60/item_41  = 'half', 1, 0) + if( /data/g_m48_to_60/item_42  = 'half', 1, 0) + if( /data/g_m48_to_60/item_43  = 'half', 1, 0) + if( /data/g_m48_to_60/item_44  = 'half', 1, 0) + if( /data/g_m48_to_60/item_45  = 'half', 1, 0) + if( /data/g_m48_to_60/item_46  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_10_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10), if( /data/g_m60_to_72/item_47  = 'half', 1, 0) + if( /data/g_m60_to_72/item_48  = 'half', 1, 0) + if( /data/g_m60_to_72/item_49  = 'half', 1, 0) + if( /data/g_m60_to_72/item_50  = 'half', 1, 0) + if( /data/g_m60_to_72/item_51  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_11_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11), if( /data/g_m72_to_84/item_52  = 'half', 1, 0) + if( /data/g_m72_to_84/item_53  = 'half', 1, 0) + if( /data/g_m72_to_84/item_54  = 'half', 1, 0) + if( /data/g_m72_to_84/item_55  = 'half', 1, 0) + if( /data/g_m72_to_84/item_56  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_12_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12), if( /data/g_m84_to_96/item_57  = 'half', 1, 0) + if( /data/g_m84_to_96/item_58  = 'half', 1, 0) + if( /data/g_m84_to_96/item_59  = 'half', 1, 0) + if( /data/g_m84_to_96/item_60  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_13_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13), if( /data/g_m96_to_108/item_61  = 'half', 1, 0) + if( /data/g_m96_to_108/item_62  = 'half', 1, 0) + if( /data/g_m96_to_108/item_63  = 'half', 1, 0) + if( /data/g_m96_to_108/item_64  = 'half', 1, 0) + if( /data/g_m96_to_108/item_65  = 'half', 1, 0) + if( /data/g_m96_to_108/item_66  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_14_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 14), if( /data/g_m108_to_120/item_67  = 'half', 1, 0) + if( /data/g_m108_to_120/item_68  = 'half', 1, 0) + if( /data/g_m108_to_120/item_69  = 'half', 1, 0) + if( /data/g_m108_to_120/item_70  = 'half', 1, 0) + if( /data/g_m108_to_120/item_71  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_15_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 15), if( /data/g_m120_to_132/item_72  = 'half', 1, 0) + if( /data/g_m120_to_132/item_73  = 'half', 1, 0) + if( /data/g_m120_to_132/item_74  = 'half', 1, 0) + if( /data/g_m120_to_132/item_75  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_16_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 16), if( /data/g_m132_to_144/item_76  = 'half', 1, 0) + if( /data/g_m132_to_144/item_77  = 'half', 1, 0) + if( /data/g_m132_to_144/item_78  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_17_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 17), if( /data/g_m144_to_156/item_79  = 'half', 1, 0) + if( /data/g_m144_to_156/item_80  = 'half', 1, 0) + if( /data/g_m144_to_156/item_81  = 'half', 1, 0) + if( /data/g_m144_to_156/item_82  = 'half', 1, 0) + if( /data/g_m144_to_156/item_83  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_18_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 18), if( /data/g_m156_to_180/item_84  = 'half', 1, 0) + if( /data/g_m156_to_180/item_85  = 'half', 1, 0) + if( /data/g_m156_to_180/item_86  = 'half', 1, 0) + if( /data/g_m156_to_180/item_87  = 'half', 1, 0) + if( /data/g_m156_to_180/item_88  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/total_half_items" type="string" calculate=" /data/band_1_half_count   +  /data/band_2_half_count   +  /data/band_3_half_count   +  /data/band_4_half_count   +  /data/band_5_half_count   +  /data/band_6_half_count   +  /data/band_7_half_count   +  /data/band_8_half_count   +  /data/band_9_half_count   +  /data/band_10_half_count   +  /data/band_11_half_count   +  /data/band_12_half_count   +  /data/band_13_half_count   +  /data/band_14_half_count   +  /data/band_15_half_count   +  /data/band_16_half_count   +  /data/band_17_half_count   +  /data/band_18_half_count "/>
     </model>
   </h:head>
   <h:body>
@@ -680,6 +718,72 @@
           <label>Select patient</label>
         </input>
       </group>
+    </group>
+    <group appearance="field-list" ref="/data/g_patient">
+      <label>Patient details &amp; consent</label>
+      <select1 ref="/data/g_patient/conducted_for">
+        <label>Assessment is being conducted for*</label>
+        <itemset nodeset="instance('conducted_for_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_patient/patient_name_confirm">
+        <label>Patient Name*</label>
+        <hint>Automatically retrieved from Patient Registration. Edit if needed.</hint>
+      </input>
+      <input ref="/data/g_patient/patient_cr_confirm">
+        <label>CR (Case Record) No.*</label>
+        <hint>Mandatory when assessment is for Patient; optional for Attendant or Other.</hint>
+      </input>
+      <input ref="/data/g_patient/attendant_name">
+        <label>Attendant Name*</label>
+      </input>
+      <select1 ref="/data/g_patient/attendant_relation">
+        <label>Attendant Relation*</label>
+        <itemset nodeset="instance('relation_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_patient/attendant_phone">
+        <label>Attendant Phone Number (10 digits)*</label>
+      </input>
+      <input ref="/data/g_patient/other_person_name">
+        <label>Person Name*</label>
+      </input>
+      <select1 ref="/data/g_patient/consent_confirmed">
+        <label>Did the patient (or guardian) provide informed consent for this assessment?*</label>
+        <itemset nodeset="instance('consent_yes_no')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_patient/assessment_date">
+        <label>Date of assessment*</label>
+      </input>
+      <input ref="/data/g_patient/patient_age">
+        <label>Age (years)</label>
+        <hint>Optional. Age of the patient.</hint>
+      </input>
+      <input ref="/data/g_patient/administered_by">
+        <label>Clinical Staff Name*</label>
+        <hint>Authenticated staff administering this assessment.</hint>
+      </input>
+    </group>
+
+    <group appearance="field-list" ref="/data/g_timing_start">
+      <label>Assessment Timing - Start</label>
+      <select1 appearance="horizontal-compact" ref="/data/g_timing_start/action_start">
+        <label>Start Assessment*</label>
+        <itemset nodeset="instance('start_action_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_timing_start/start_time_display">
+        <label>⏱️ **Assessment Start Time Recorded:** <output value=" /data/g_timing_start/assessment_start_time "/></label>
+      </input>
     </group>
     <group ref="/data/g_intro">
       <label>Developmental Screening Test (DST)</label>
@@ -696,6 +800,10 @@
     </group>
     <group ref="/data/g_child">
       <label>Child details &amp; assessment date</label>
+      <input ref="/data/g_child/child_dob">
+        <label>Child date of birth</label>
+        <hint>Contacts do not store date of birth, so it is captured here.</hint>
+      </input>
       <input ref="/data/g_child/dob_warning">
         <label>**WARNING:** Child date of birth is missing or invalid. Please enter DOB before scoring. Do not guess age.</label>
       </input>
@@ -1412,14 +1520,38 @@ This is a screening estimate and must be reviewed by a qualified clinician.
     <input ref="/data/result_invalid">
       <label>Chronological age is outside the DST supported range (birth through 15 years). Result marked invalid_age.</label>
     </input>
-    <group ref="/data/g_supporting_docs">
-      <label>Upload scale sheets</label>
+    <group appearance="field-list" ref="/data/g_timing_end">
+      <label>Assessment Timing - End &amp; Duration</label>
+      <select1 appearance="horizontal-compact" ref="/data/g_timing_end/action_end">
+        <label>End Assessment*</label>
+        <itemset nodeset="instance('end_action_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_timing_end/end_time_display">
+        <label>⏱️ **Assessment End Time Recorded:** <output value=" /data/g_timing_end/assessment_end_time "/></label>
+      </input>
+      <input ref="/data/g_timing_end/assessment_duration_display">
+        <label>⌛ **Total Duration:** <output value="concat(int(/data/g_timing_end/assessment_duration_seconds div 60), ' min ', int(/data/g_timing_end/assessment_duration_seconds mod 60), ' sec')"/></label>
+      </input>
+    </group>
+    <group appearance="field-list" ref="/data/g_supporting_docs">
+      <label>Supporting Documents / Scale Upload</label>
+      <select1 appearance="horizontal-compact" ref="/data/g_supporting_docs/upload_format">
+        <label>Are you uploading an Image or PDF?</label>
+        <hint>Optional. Select the format of the completed assessment sheet if you wish to upload.</hint>
+        <itemset nodeset="instance('upload_format_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
       <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*">
-        <label>Upload completed scale / assessment sheet (image)</label>
-        <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG. For PDF use next field.</hint>
+        <label>Upload completed scale / assessment sheet (image)*</label>
+        <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG.</hint>
       </upload>
       <upload ref="/data/g_supporting_docs/upload_scale_pdf" mediatype="application/*">
-        <label>Upload completed scale / assessment sheet (PDF)</label>
+        <label>Upload completed scale / assessment sheet (PDF)*</label>
         <hint>Upload a PDF of the completed paper scale if not already uploaded as image. Accepts PDF.</hint>
       </upload>
       <input ref="/data/g_supporting_docs/upload_caption">

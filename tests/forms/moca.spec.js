@@ -3,7 +3,7 @@
  * (scales/moca/moca-instructions-english_2010.pdf).
  */
 const { expect } = require('chai');
-const { newHarness, repeat, fill } = require('./helpers');
+const { newHarness, repeat, fill, valueOnOpen } = require('./helpers');
 
 const harness = newHarness();
 
@@ -106,10 +106,10 @@ describe('MoCA scoring', () => {
   });
 
   it('assessment time defaults to now', async () => {
-    const f = await score();
-    
-    const saved = new Date(f.g_admin.assessment_datetime);
-    expect(Math.abs(Date.now() - saved.getTime())).to.be.below(10 * 60 * 1000);
+    // read when the form opens: the standardized form's End button follows this
+    // question, so a filled-in form always passes through it
+    const value = await valueOnOpen(harness, 'moca_assessment', '/data/g_admin/assessment_datetime');
+    expect(Math.abs(Date.now() - new Date(value).getTime())).to.be.below(10 * 60 * 1000);
   });
 
   it('assessment time can be set to when the paper test was given', async () => {

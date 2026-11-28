@@ -1,0 +1,48 @@
+{
+  "satoru": {
+    "open": {
+      "button": "Open from CHT",
+      "title": "Open a form from CHT",
+      "intro": "These are the forms live on this CHT server. Opening one copies it into the builder; nothing changes in CHT until you publish.",
+      "search": "Search forms",
+      "loading": "Loading forms from CHT…",
+      "empty": "No forms found.",
+      "reports": "no reports | 1 report | {count} reports",
+      "archived": "Archived",
+      "openDraft": "Open my draft",
+      "reloadLive": "Load live version",
+      "open": "Open",
+      "failed": "Could not open this form."
+    },
+    "publish": {
+      "button": "Publish to CHT",
+      "tooltip": "Check this form and send it to CHT",
+      "title": "Publish to CHT",
+      "step1": "The form is converted and checked on the server (CHT conversion, validation, scoring tests).",
+      "step2": "You see every check on a review page.",
+      "step3": "Nothing goes live until you press Publish there. The current version is kept in history and can be restored.",
+      "loading": "Checking what is on CHT…",
+      "badId": "\"{id}\" cannot be used as a CHT form id. In Form settings, use lowercase letters, numbers and _ (e.g. hearing_screening).",
+      "hasErrors": "Fix the problem in this form first. | Fix the {count} problems in this form first.",
+      "replaceTitle": "Replaces the live \"{title}\" form",
+      "replaceHint": "Form id {id}. No reports so far. | Form id {id}. 1 report so far — existing reports keep their data. | Form id {id}. {count} reports so far — existing reports keep their data.",
+      "newTitle": "New form",
+      "newHint": "Will be added to CHT as {id}.",
+      "formTitle": "Title shown in CHT",
+      "filledFor": "Filled in for",
+      "forPerson": "A person",
+      "forPlace": "A place",
+      "cancel": "Cancel",
+      "send": "Check and review",
+      "failed": "Could not send the form to CHT.",
+      "noLink": "This form is not linked to a participant, so CHT will not know who it was filled for.",
+      "linkButton": "Link to participant",
+      "undoLink": "Link to participant",
+      "undoVersion": "New version number"
+    },
+    "brand": {
+      "name": "Satoru Form Builder",
+      "tagline": "Build assessment forms with automatic scoring and publish them to CHT."
+    }
+  }
+}

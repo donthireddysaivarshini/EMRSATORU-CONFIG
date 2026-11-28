@@ -819,6 +819,10 @@
           "P": "Pass",
           "F": "Fail",
           "R": "Refusal"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -851,74 +855,92 @@
       "hide_fields": [
         "band_10_earned_months",
         "band_10_failed_count",
+        "band_10_half_count",
         "band_10_not_assessed",
         "band_10_passed_count",
         "band_11_earned_months",
         "band_11_failed_count",
+        "band_11_half_count",
         "band_11_not_assessed",
         "band_11_passed_count",
         "band_12_earned_months",
         "band_12_failed_count",
+        "band_12_half_count",
         "band_12_not_assessed",
         "band_12_passed_count",
         "band_13_earned_months",
         "band_13_failed_count",
+        "band_13_half_count",
         "band_13_not_assessed",
         "band_13_passed_count",
         "band_14_earned_months",
         "band_14_failed_count",
+        "band_14_half_count",
         "band_14_not_assessed",
         "band_14_passed_count",
         "band_15_earned_months",
         "band_15_failed_count",
+        "band_15_half_count",
         "band_15_not_assessed",
         "band_15_passed_count",
         "band_16_earned_months",
         "band_16_failed_count",
+        "band_16_half_count",
         "band_16_not_assessed",
         "band_16_passed_count",
         "band_17_earned_months",
         "band_17_failed_count",
+        "band_17_half_count",
         "band_17_not_assessed",
         "band_17_passed_count",
         "band_18_earned_months",
         "band_18_failed_count",
+        "band_18_half_count",
         "band_18_not_assessed",
         "band_18_passed_count",
         "band_1_earned_months",
         "band_1_failed_count",
+        "band_1_half_count",
         "band_1_not_assessed",
         "band_1_passed_count",
         "band_2_earned_months",
         "band_2_failed_count",
+        "band_2_half_count",
         "band_2_not_assessed",
         "band_2_passed_count",
         "band_3_earned_months",
         "band_3_failed_count",
+        "band_3_half_count",
         "band_3_not_assessed",
         "band_3_passed_count",
         "band_4_earned_months",
         "band_4_failed_count",
+        "band_4_half_count",
         "band_4_not_assessed",
         "band_4_passed_count",
         "band_5_earned_months",
         "band_5_failed_count",
+        "band_5_half_count",
         "band_5_not_assessed",
         "band_5_passed_count",
         "band_6_earned_months",
         "band_6_failed_count",
+        "band_6_half_count",
         "band_6_not_assessed",
         "band_6_passed_count",
         "band_7_earned_months",
         "band_7_failed_count",
+        "band_7_half_count",
         "band_7_not_assessed",
         "band_7_passed_count",
         "band_8_earned_months",
         "band_8_failed_count",
+        "band_8_half_count",
         "band_8_not_assessed",
         "band_8_passed_count",
         "band_9_earned_months",
         "band_9_failed_count",
+        "band_9_half_count",
         "band_9_not_assessed",
         "band_9_passed_count",
         "ca_band",
@@ -951,443 +973,535 @@
         },
         "g_birth_to_3_months.item_1": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_birth_to_3_months.item_2": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_birth_to_3_months.item_3": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_birth_to_3_months.item_4": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_birth_to_3_months.item_5": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_birth_to_3_months.item_6": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_birth_to_3_months.item_7": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m3_to_6.item_8": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m3_to_6.item_9": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m3_to_6.item_10": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m3_to_6.item_11": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m3_to_6.item_12": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m3_to_6.item_13": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m6_to_9.item_14": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m6_to_9.item_15": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m6_to_9.item_16": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m6_to_9.item_17": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m9_to_12.item_18": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m9_to_12.item_19": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m9_to_12.item_20": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m9_to_12.item_21": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m12_to_18.item_22": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m12_to_18.item_23": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m12_to_18.item_24": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m12_to_18.item_25": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m18_to_24.item_26": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m18_to_24.item_27": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m18_to_24.item_28": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m18_to_24.item_29": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m24_to_36.item_30": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m24_to_36.item_31": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m24_to_36.item_32": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m24_to_36.item_33": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m24_to_36.item_34": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m24_to_36.item_35": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m36_to_48.item_36": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m36_to_48.item_37": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m36_to_48.item_38": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m36_to_48.item_39": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m36_to_48.item_40": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m48_to_60.item_41": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m48_to_60.item_42": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m48_to_60.item_43": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m48_to_60.item_44": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m48_to_60.item_45": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m48_to_60.item_46": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m60_to_72.item_47": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m60_to_72.item_48": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m60_to_72.item_49": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m60_to_72.item_50": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m60_to_72.item_51": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m72_to_84.item_52": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m72_to_84.item_53": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m72_to_84.item_54": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m72_to_84.item_55": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m72_to_84.item_56": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m84_to_96.item_57": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m84_to_96.item_58": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m84_to_96.item_59": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m84_to_96.item_60": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m96_to_108.item_61": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m96_to_108.item_62": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m96_to_108.item_63": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m96_to_108.item_64": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m96_to_108.item_65": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m96_to_108.item_66": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m108_to_120.item_67": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m108_to_120.item_68": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m108_to_120.item_69": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m108_to_120.item_70": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m108_to_120.item_71": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m120_to_132.item_72": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m120_to_132.item_73": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m120_to_132.item_74": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m120_to_132.item_75": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m132_to_144.item_76": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m132_to_144.item_77": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m132_to_144.item_78": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m144_to_156.item_79": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m144_to_156.item_80": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m144_to_156.item_81": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m144_to_156.item_82": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m144_to_156.item_83": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m156_to_180.item_84": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m156_to_180.item_85": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m156_to_180.item_86": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m156_to_180.item_87": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m156_to_180.item_88": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -1414,6 +1528,7 @@
       ],
       "result_fields": [
         "total_passed_items",
+        "total_half_items",
         "total_failed_items",
         "total_not_assessed_items",
         "developmental_age_months",
@@ -2207,6 +2322,10 @@
         "education_confounded": {
           "yes": "Yes (Band A Telugu)",
           "no": "No"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -2506,6 +2625,10 @@
         "g_orientation.orientation_city": {
           "yes": "Yes",
           "no": "No"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -2791,6 +2914,10 @@
         "g_naming.naming_butterfly": {
           "yes": "Yes",
           "no": "No"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -3045,6 +3172,10 @@
         "g_orientation.orientation_city": {
           "yes": "Yes",
           "no": "No"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -3621,6 +3752,10 @@
           "yes": "Yes",
           "no": "No",
           "not_assessed": "Not Assessed"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {
@@ -3775,6 +3910,7 @@
         "grp_cog5_scale.pmis_flag",
         "grp_cog5_scale.results_summary",
         "grp_cog5_scale.score_pmis_total",
+        "nims_uid",
         "patient_age",
         "patient_education",
         "patient_id",
@@ -4080,6 +4216,10 @@
         "grp_cog5_scale.Survey_Status_cog5": {
           "completed": "Completed",
           "dropout___discontinued": "Dropout / Discontinued"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -4108,6 +4248,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4280,6 +4421,10 @@
         "grp_mse_scale.Survey_Status_mse": {
           "completed": "Completed",
           "dropout___discontinued": "Dropout / Discontinued"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -4294,6 +4439,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4404,6 +4550,10 @@
         "grp_phq9_scale.Survey_Status_phq9": {
           "completed": "Completed",
           "dropout___discontinued": "Dropout / Discontinued"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -4418,6 +4568,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4494,6 +4645,10 @@
         "grp_ad8_scale.Survey_Status_ad8": {
           "completed": "Completed",
           "dropout___discontinued": "Dropout / Discontinued"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -4508,6 +4663,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4612,6 +4768,10 @@
         "grp_easi_scale.Survey_Status_easi": {
           "completed": "Completed",
           "dropout___discontinued": "Dropout / Discontinued"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -4626,6 +4786,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4751,6 +4912,10 @@
         "grp_gds15_scale.Survey_Status_gds15": {
           "completed": "Completed",
           "dropout___discontinued": "Dropout / Discontinued"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -5367,448 +5532,541 @@
         },
         "g_y0_1.item_1": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_2": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_3": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_4": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_5": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_6": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_7": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_8": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_9": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_10": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_11": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_12": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_13": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_14": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_15": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_16": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_17": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_18": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_19": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_20": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_21": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_22": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_23": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_24": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_25": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_26": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_27": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_28": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_29": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_30": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_31": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_32": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_33": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_34": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_35": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_36": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_37": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_38": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_39": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_40": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_41": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_42": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_43": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_44": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_45": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_46": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_47": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_48": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_49": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_50": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_51": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_52": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_53": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_54": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_55": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_56": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_57": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_58": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_59": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_60": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_61": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_62": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_63": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_64": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_65": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_66": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_67": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_68": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_69": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_70": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_71": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_72": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_73": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_74": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y9_10.item_75": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y9_10.item_76": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y9_10.item_77": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_78": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_79": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_80": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_81": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y11_12.item_82": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y11_12.item_83": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y11_12.item_84": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_85": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_86": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_87": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_88": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_89": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {
@@ -6022,448 +6280,541 @@
         },
         "g_y0_1.item_1": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_2": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_3": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_4": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_5": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_6": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_7": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_8": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_9": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_10": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_11": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_12": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_13": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_14": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_15": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_16": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_17": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_18": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_19": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_20": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_21": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_22": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_23": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_24": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_25": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_26": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_27": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_28": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_29": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_30": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_31": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_32": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_33": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_34": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_35": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_36": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_37": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_38": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_39": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_40": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_41": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_42": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_43": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_44": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_45": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_46": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_47": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_48": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_49": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_50": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_51": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_52": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_53": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_54": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_55": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_56": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_57": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_58": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_59": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_60": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_61": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_62": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_63": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_64": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_65": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_66": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_67": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_68": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_69": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_70": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_71": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_72": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_73": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_74": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y9_10.item_75": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y9_10.item_76": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y9_10.item_77": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_78": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_79": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_80": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_81": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y11_12.item_82": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y11_12.item_83": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y11_12.item_84": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_85": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_86": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_87": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_88": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_89": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {

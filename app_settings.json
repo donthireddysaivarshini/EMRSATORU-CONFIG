@@ -822,6 +822,10 @@
           "P": "Pass",
           "F": "Fail",
           "R": "Refusal"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -854,74 +858,92 @@
       "hide_fields": [
         "band_10_earned_months",
         "band_10_failed_count",
+        "band_10_half_count",
         "band_10_not_assessed",
         "band_10_passed_count",
         "band_11_earned_months",
         "band_11_failed_count",
+        "band_11_half_count",
         "band_11_not_assessed",
         "band_11_passed_count",
         "band_12_earned_months",
         "band_12_failed_count",
+        "band_12_half_count",
         "band_12_not_assessed",
         "band_12_passed_count",
         "band_13_earned_months",
         "band_13_failed_count",
+        "band_13_half_count",
         "band_13_not_assessed",
         "band_13_passed_count",
         "band_14_earned_months",
         "band_14_failed_count",
+        "band_14_half_count",
         "band_14_not_assessed",
         "band_14_passed_count",
         "band_15_earned_months",
         "band_15_failed_count",
+        "band_15_half_count",
         "band_15_not_assessed",
         "band_15_passed_count",
         "band_16_earned_months",
         "band_16_failed_count",
+        "band_16_half_count",
         "band_16_not_assessed",
         "band_16_passed_count",
         "band_17_earned_months",
         "band_17_failed_count",
+        "band_17_half_count",
         "band_17_not_assessed",
         "band_17_passed_count",
         "band_18_earned_months",
         "band_18_failed_count",
+        "band_18_half_count",
         "band_18_not_assessed",
         "band_18_passed_count",
         "band_1_earned_months",
         "band_1_failed_count",
+        "band_1_half_count",
         "band_1_not_assessed",
         "band_1_passed_count",
         "band_2_earned_months",
         "band_2_failed_count",
+        "band_2_half_count",
         "band_2_not_assessed",
         "band_2_passed_count",
         "band_3_earned_months",
         "band_3_failed_count",
+        "band_3_half_count",
         "band_3_not_assessed",
         "band_3_passed_count",
         "band_4_earned_months",
         "band_4_failed_count",
+        "band_4_half_count",
         "band_4_not_assessed",
         "band_4_passed_count",
         "band_5_earned_months",
         "band_5_failed_count",
+        "band_5_half_count",
         "band_5_not_assessed",
         "band_5_passed_count",
         "band_6_earned_months",
         "band_6_failed_count",
+        "band_6_half_count",
         "band_6_not_assessed",
         "band_6_passed_count",
         "band_7_earned_months",
         "band_7_failed_count",
+        "band_7_half_count",
         "band_7_not_assessed",
         "band_7_passed_count",
         "band_8_earned_months",
         "band_8_failed_count",
+        "band_8_half_count",
         "band_8_not_assessed",
         "band_8_passed_count",
         "band_9_earned_months",
         "band_9_failed_count",
+        "band_9_half_count",
         "band_9_not_assessed",
         "band_9_passed_count",
         "ca_band",
@@ -954,443 +976,535 @@
         },
         "g_birth_to_3_months.item_1": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_birth_to_3_months.item_2": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_birth_to_3_months.item_3": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_birth_to_3_months.item_4": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_birth_to_3_months.item_5": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_birth_to_3_months.item_6": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_birth_to_3_months.item_7": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m3_to_6.item_8": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m3_to_6.item_9": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m3_to_6.item_10": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m3_to_6.item_11": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m3_to_6.item_12": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m3_to_6.item_13": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m6_to_9.item_14": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m6_to_9.item_15": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m6_to_9.item_16": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m6_to_9.item_17": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m9_to_12.item_18": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m9_to_12.item_19": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m9_to_12.item_20": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m9_to_12.item_21": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m12_to_18.item_22": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m12_to_18.item_23": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m12_to_18.item_24": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m12_to_18.item_25": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m18_to_24.item_26": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m18_to_24.item_27": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m18_to_24.item_28": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m18_to_24.item_29": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m24_to_36.item_30": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m24_to_36.item_31": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m24_to_36.item_32": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m24_to_36.item_33": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m24_to_36.item_34": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m24_to_36.item_35": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m36_to_48.item_36": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m36_to_48.item_37": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m36_to_48.item_38": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m36_to_48.item_39": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m36_to_48.item_40": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m48_to_60.item_41": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m48_to_60.item_42": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m48_to_60.item_43": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m48_to_60.item_44": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m48_to_60.item_45": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m48_to_60.item_46": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m60_to_72.item_47": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m60_to_72.item_48": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m60_to_72.item_49": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m60_to_72.item_50": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m60_to_72.item_51": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m72_to_84.item_52": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m72_to_84.item_53": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m72_to_84.item_54": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m72_to_84.item_55": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m72_to_84.item_56": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m84_to_96.item_57": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m84_to_96.item_58": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m84_to_96.item_59": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m84_to_96.item_60": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m96_to_108.item_61": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m96_to_108.item_62": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m96_to_108.item_63": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m96_to_108.item_64": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m96_to_108.item_65": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m96_to_108.item_66": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m108_to_120.item_67": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m108_to_120.item_68": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m108_to_120.item_69": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m108_to_120.item_70": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m108_to_120.item_71": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m120_to_132.item_72": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m120_to_132.item_73": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m120_to_132.item_74": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m120_to_132.item_75": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m132_to_144.item_76": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m132_to_144.item_77": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m132_to_144.item_78": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m144_to_156.item_79": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m144_to_156.item_80": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m144_to_156.item_81": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m144_to_156.item_82": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m144_to_156.item_83": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m156_to_180.item_84": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m156_to_180.item_85": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m156_to_180.item_86": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m156_to_180.item_87": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
         },
         "g_m156_to_180.item_88": {
           "pass": "Pass",
+          "half": "0.5 - Can do it if given the opportunity",
           "fail": "Fail",
           "not_assessed": "Not assessed"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -1417,6 +1531,7 @@
       ],
       "result_fields": [
         "total_passed_items",
+        "total_half_items",
         "total_failed_items",
         "total_not_assessed_items",
         "developmental_age_months",
@@ -2210,6 +2325,10 @@
         "education_confounded": {
           "yes": "Yes (Band A Telugu)",
           "no": "No"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -2509,6 +2628,10 @@
         "g_orientation.orientation_city": {
           "yes": "Yes",
           "no": "No"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -2794,6 +2917,10 @@
         "g_naming.naming_butterfly": {
           "yes": "Yes",
           "no": "No"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -3048,6 +3175,10 @@
         "g_orientation.orientation_city": {
           "yes": "Yes",
           "no": "No"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -3624,6 +3755,10 @@
           "yes": "Yes",
           "no": "No",
           "not_assessed": "Not Assessed"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {
@@ -3778,6 +3913,7 @@
         "grp_cog5_scale.pmis_flag",
         "grp_cog5_scale.results_summary",
         "grp_cog5_scale.score_pmis_total",
+        "nims_uid",
         "patient_age",
         "patient_education",
         "patient_id",
@@ -4083,6 +4219,10 @@
         "grp_cog5_scale.Survey_Status_cog5": {
           "completed": "Completed",
           "dropout___discontinued": "Dropout / Discontinued"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -4111,6 +4251,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4283,6 +4424,10 @@
         "grp_mse_scale.Survey_Status_mse": {
           "completed": "Completed",
           "dropout___discontinued": "Dropout / Discontinued"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -4297,6 +4442,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4407,6 +4553,10 @@
         "grp_phq9_scale.Survey_Status_phq9": {
           "completed": "Completed",
           "dropout___discontinued": "Dropout / Discontinued"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -4421,6 +4571,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4497,6 +4648,10 @@
         "grp_ad8_scale.Survey_Status_ad8": {
           "completed": "Completed",
           "dropout___discontinued": "Dropout / Discontinued"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -4511,6 +4666,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4615,6 +4771,10 @@
         "grp_easi_scale.Survey_Status_easi": {
           "completed": "Completed",
           "dropout___discontinued": "Dropout / Discontinued"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -4629,6 +4789,7 @@
       "hide_fields": [
         "g_child.dob_warning",
         "g_meta.dob_warning",
+        "nims_uid",
         "patient_uuid",
         "result_complete",
         "result_incomplete",
@@ -4754,6 +4915,10 @@
         "grp_gds15_scale.Survey_Status_gds15": {
           "completed": "Completed",
           "dropout___discontinued": "Dropout / Discontinued"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {},
@@ -5370,448 +5535,541 @@
         },
         "g_y0_1.item_1": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_2": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_3": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_4": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_5": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_6": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_7": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_8": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_9": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_10": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_11": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_12": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_13": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_14": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_15": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_16": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_17": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_18": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_19": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_20": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_21": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_22": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_23": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_24": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_25": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_26": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_27": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_28": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_29": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_30": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_31": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_32": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_33": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_34": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_35": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_36": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_37": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_38": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_39": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_40": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_41": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_42": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_43": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_44": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_45": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_46": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_47": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_48": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_49": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_50": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_51": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_52": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_53": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_54": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_55": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_56": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_57": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_58": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_59": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_60": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_61": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_62": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_63": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_64": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_65": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_66": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_67": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_68": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_69": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_70": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_71": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_72": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_73": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_74": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y9_10.item_75": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y9_10.item_76": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y9_10.item_77": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_78": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_79": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_80": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_81": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y11_12.item_82": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y11_12.item_83": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y11_12.item_84": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_85": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_86": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_87": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_88": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_89": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {
@@ -6025,448 +6283,541 @@
         },
         "g_y0_1.item_1": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_2": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_3": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_4": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_5": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_6": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_7": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_8": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_9": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_10": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_11": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_12": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_13": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_14": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_15": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_16": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y0_1.item_17": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_18": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_19": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_20": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_21": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_22": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_23": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_24": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_25": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_26": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_27": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_28": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_29": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_30": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_31": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_32": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_33": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y1_2.item_34": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_35": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_36": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_37": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_38": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_39": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_40": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_41": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_42": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_43": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y2_3.item_44": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_45": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_46": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_47": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_48": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_49": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y3_4.item_50": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_51": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_52": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_53": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_54": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_55": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y4_5.item_56": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_57": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_58": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_59": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_60": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y5_6.item_61": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_62": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_63": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_64": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y6_7.item_65": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_66": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_67": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_68": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_69": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y7_8.item_70": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_71": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_72": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_73": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y8_9.item_74": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y9_10.item_75": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y9_10.item_76": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y9_10.item_77": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_78": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_79": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_80": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y10_11.item_81": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y11_12.item_82": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y11_12.item_83": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y11_12.item_84": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_85": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_86": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_87": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_88": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
         },
         "g_y12_15.item_89": {
           "yes": "Yes",
+          "half": "0.5 - Can do it if given the opportunity",
           "no": "No",
           "not_assessed": "Not Assessed"
+        },
+        "g_supporting_docs.upload_format": {
+          "image": "Image",
+          "pdf": "PDF"
         }
       },
       "score_fields": {
@@ -6676,7 +7027,7 @@
   },
   "forms": {},
   "schedules": [],
-  "contact_summary": "var ContactSummary = {}; !function(e,t){if('object'==typeof exports&&'object'==typeof module)module.exports=t();else if('function'==typeof define&&define.amd)define([],t);else{var n=t();for(var a in n)('object'==typeof exports?exports:e)[a]=n[a]}}(ContactSummary,()=>(()=>{var e={97(e){function t(e){return e?Array.isArray(e)?e:[e]:[]}function n(e){return e&&!(e.errors&&e.errors.length)}function a(e,t){switch(typeof e){case'undefined':return!0;case'function':return e(t);default:return e}}function r(e,t,n){if(!a(e.appliesIf,n))return;function r(e,t,a){switch(typeof e[a]){case'undefined':return;case'function':t[a]=e[a](n);break;default:t[a]=e[a]}}var o='function'==typeof e.fields?e.fields(n):e.fields.filter(function(e){return a(e.appliesIf,n)}).map(function(e){var t={};return r(e,t,'label'),r(e,t,'value'),r(e,t,'translate'),r(e,t,'filter'),r(e,t,'width'),r(e,t,'icon'),e.context&&(t.context={},r(e.context,t.context,'count'),r(e.context,t.context,'total')),t});e.modifyContext&&e.modifyContext(t,n);const s={label:e.label,fields:o};return void 0!==e.collapsed&&(s.collapsed=e.collapsed),s}e.exports=function(e,a,o){var s=e.fields||[],i=e.context||{},c=e.cards||[],l=a&&('contact'===a.type?a.contact_type:a.type),u={cards:[],fields:s.filter(function(e){var n=t(e.appliesToType),a=n.filter(function(e){return e&&'!'===e.charAt(0)});if((0===n.length||n.includes(l)||a.length>0&&!a.includes('!'+l))&&(!e.appliesIf||e.appliesIf()))return delete e.appliesToType,delete e.appliesIf,!0})};return c.forEach(function(e){var a,s,c,d=t(e.appliesToType);if(d.includes('report')&&d.length>1)throw new Error('You cannot set appliesToType to an array which includes the type \\'report\\' and another type.');if(d.includes('report'))for(a=0;a<o.length;++a)n(s=o[a])&&(c=r(e,i,s))&&u.cards.push(c);else{if(!d.includes(l)&&d.length>0)return;(c=r(e,i))&&u.cards.push(c)}}),u.context=i,u}},92(e,t,n){var a=n(972),r=n(97);e.exports=r(a,contact,reports)},972(e,t,n){const{FORMS:a,CONTACT_TYPES:r,getField:o,num:s,currentAge:i,EXIT_OUTCOMES:c}=n(190),l=r.PARTICIPANT,u=e=>(reports||[]).filter(t=>t.form===e).sort((e,t)=>t.reported_date-e.reported_date),d=u(a.STAGE1),_=u(a.STAGE2),p=u(a.FOLLOW_UP),f=u(a.REFERRAL),m=u(a.REVIEW),g=u(a.ASSESSMENT),h=d[0],v=_[0],y=p[0],b=f[0],T=m[0],A=g[0],w=p.some(e=>-1!==c.indexOf(o(e,'g_fu.outcome')))||!!T&&'no'===o(T,'g_rev.alive'),E=!!h&&'refer'===o(h,'g_outcome.stage1_result')&&'yes'!==o(h,'g_outcome.stage2_same_day')&&(!v||v.reported_date<h.reported_date)&&!w,I=v?[['contact.flag_cognitive',1===s(v,'g_disposition.cognitive_flag')],['contact.flag_depression',1===s(v,'g_phq.phq_flag')],['contact.flag_self_harm',1===s(v,'g_phq.phq9_item9_positive')],['contact.flag_abuse',1===s(v,'g_easi.easi_positive')],['contact.flag_frailty',1===s(v,'g_disposition.physical_flag')],['contact.flag_glucose',s(v,'g_glucose.glucose_flag')>0]].filter(e=>e[1]).map(e=>e[0]):[],S=[{appliesToType:l,label:'contact.cr_no',value:contact.cr_no,width:3},{appliesToType:l,label:'contact.age',value:i(contact),width:3},{appliesToType:l,label:'contact.gender',value:contact.gender,width:3},{appliesToType:l,label:'contact.education',value:contact.education_level,width:6},{appliesToType:l,label:'contact.phone',value:contact.phone,filter:'phone',width:6},{appliesToType:l,label:'contact.informant',value:contact.informant_name,width:6},{appliesToType:l,label:'contact.informant_phone',value:contact.informant_phone,filter:'phone',width:6},{appliesToType:l,label:'contact.consent',value:contact.consent_given,width:6}],D=[{label:'contact.card.status',appliesToType:[l],appliesIf:()=>!!h||p.length>0,fields:()=>{const e=[];let t='status.screened_normal';return w?t='status.exited':v?t='status.stage2_complete':E?t='status.awaiting_stage2':h||(t='status.not_screened'),e.push({label:'contact.workflow_status',value:t,translate:!0,width:6}),e.push({label:'contact.followup_attempts',value:p.length,width:6}),y&&(e.push({label:'contact.last_contact_outcome',value:o(y,'g_fu.outcome'),width:6}),e.push({label:'contact.last_contact_date',value:y.reported_date,filter:'simpleDate',width:6})),e}},{label:'contact.card.stage1',appliesToType:[l],appliesIf:()=>!!h,fields:()=>[{label:'contact.stage1_date',value:h.reported_date,filter:'simpleDate',width:6},{label:'contact.stage1_result',value:o(h,'g_outcome.stage1_result'),width:6},{label:'contact.pmis',value:`${o(h,'g_pmis.pmis_score')} / 8`,width:4},{label:'contact.symbol_match',value:o(h,'g_symbol.symbol_correct'),width:4},{label:'contact.gait_speed',value:`${o(h,'g_mcr.gait_speed_mps')} m/s`,width:4},{label:'contact.mcr',value:1===s(h,'g_mcr.mcr_positive')?'label.positive':'label.negative',translate:!0,width:6},{label:'contact.flags_raised',value:o(h,'g_outcome.stage1_flag_count'),width:6}]},{label:'contact.card.stage2',appliesToType:[l],appliesIf:()=>!!v,fields:()=>[{label:'contact.stage2_date',value:v.reported_date,filter:'simpleDate',width:6},{label:'contact.disposition',value:o(v,'g_disposition.disposition'),width:6},{label:'contact.ad8',value:`${o(v,'g_ad8.ad8_total')} / 8`,width:4},{label:'contact.hmse',value:`${o(v,'g_hmse.hmse_total')} / 31`,width:4},{label:'contact.phq9',value:`${o(v,'g_phq.phq_total')} / 27`,width:4},{label:'contact.sppb',value:`${o(v,'g_sppb.sppb_total')} / 12`,width:4},{label:'contact.grip',value:`${o(v,'g_grip.grip_max')} kg`,width:4},{label:'contact.glucose',value:o(v,'g_glucose.glucose_mgdl'),width:4}]},{label:'contact.card.risk',appliesToType:[l],appliesIf:()=>I.length>0,fields:()=>I.map(e=>({label:e,value:'label.flagged',translate:!0,width:6,icon:'icon-risk'}))},{label:'contact.card.referral',appliesToType:[l],appliesIf:()=>!!b,fields:()=>[{label:'contact.referral_facility',value:o(b,'g_ref.facility'),width:6},{label:'contact.referral_attended',value:o(b,'g_ref.attended'),width:6},{label:'contact.diagnosis',value:o(b,'g_ref.diagnosis'),width:6},{label:'contact.referral_date',value:b.reported_date,filter:'simpleDate',width:6}]},{label:'contact.card.review',appliesToType:[l],appliesIf:()=>!!T,fields:()=>[{label:'contact.review_date',value:T.reported_date,filter:'simpleDate',width:6},{label:'contact.review_result',value:o(T,'g_rev.review_result'),width:6},{label:'contact.review_trend',value:o(T,'g_rev.caregiver_reported_trend'),width:6},{label:'contact.caregiver_strain',value:o(T,'g_rev.caregiver_strain'),width:6}]},{label:'contact.card.assessment',appliesToType:[l],appliesIf:()=>!!A,fields:()=>[{label:'contact.assessment_visit_number',value:g.length,width:4},{label:'contact.assessment_date',value:A.reported_date,filter:'simpleDate',width:4},{label:'contact.assessment_administered_by',value:o(A,'g_assessment.administered_by'),width:4},{label:'contact.assessment_next_visit',value:o(A,'g_followup.next_visit_date'),filter:'simpleDate',width:6},{label:'contact.assessment_impression',value:o(A,'g_clinical.clinical_impression'),width:6}]},{label:'contact.card.history',appliesToType:[l],appliesIf:()=>(reports||[]).length>0,fields:()=>(reports||[]).slice().sort((e,t)=>t.reported_date-e.reported_date).slice(0,12).map(e=>({label:`history.${e.form}`,value:e.reported_date,filter:'simpleDate',width:6}))}],N={is_participant:contact&&('contact'===contact.type?contact.contact_type===l:contact.type===l),has_stage1:!!h,has_stage2:!!v,pending_stage2:E,is_exited:w,follow_up_attempts:p.length,cognitive_flag:v?s(v,'g_disposition.cognitive_flag'):0,cr_no:contact.cr_no,has_assessment:g.length>0,assessment_count:g.length},O='undefined'!=typeof cht&&cht.v1&&(cht.v1.hasPermissions('can_browse_all_participants')||cht.v1.hasPermissions('can_view_participants')),R=contact&&('contact'===contact.type?contact.contact_type===l:contact.type===l),C=Boolean(R&&'undefined'!=typeof cht&&cht.v1&&cht.v1.userContactId&&contact&&contact.created_by_person_uuid===cht.v1.userContactId),x='undefined'!=typeof cht&&cht.v1&&'boolean'==typeof cht.v1.participantAccessAllowed?cht.v1.participantAccessAllowed:void 0,M=void 0!==x?x:O||C;e.exports=R&&!M?{fields:[{appliesToType:l,label:'contact.access_restricted',value:'contact.access_restricted_message',width:12}],cards:[],context:{is_participant:!0,access_restricted:!0}}:{fields:S,cards:D,context:N}},190(e){const t=864e5,n={CAMP:'screening_camp',PARTICIPANT:'participant'},a={STAGE1:'stage1_screening',STAGE2:'stage2_assessment',FOLLOW_UP:'follow_up_contact',REFERRAL:'referral_outcome',REVIEW:'longitudinal_review',ASSESSMENT:'assessment_visit',MOCA:'moca_assessment',MOCA_INTEGRATED:'moca',MOCA_B:'moca_b',MOCA_TELUGU:'moca_telugu',VINELAND:'vineland',VSMS:'vsms',COG5:'cog5',DDST:'ddst',DST:'dst'},r={STAGE2_WINDOW_DAYS:30,FOLLOW_UP_DAYS:[3,10,21],MAX_FOLLOW_UP_ATTEMPTS:3,REFERRAL_CONFIRM_DAYS:21,REVIEW_DAYS_COGNITIVE:180,REVIEW_DAYS_ROUTINE:365,REVIEW_DAYS_RE_REFER:90,URGENT_ESCALATION_DAYS:1,SAFEGUARDING_ESCALATION_DAYS:3,STAGE1_MISSING_DAYS:14,ASSESSMENT_VISIT_DUE_DAYS:30,MOCA_DUE_DAYS:30,VINELAND_DUE_DAYS:30};function o(e,t){return e&&t?String(t).split('.').reduce((e,t)=>e&&void 0!==e[t]?e[t]:null,e.fields):null}function s(e,t){const n=o(e,t);if(null===n||''===n)return null;const a=Number(n);return Number.isFinite(a)?a:null}function i(e,t){return!!e&&e.form===t}function c(e,t){return e&&e.reports?e.reports.filter(e=>e.form===t):[]}function l(e,t){const n=c(e,t);return n.length?n.reduce((e,t)=>e.reported_date>t.reported_date?e:t):null}function u(e,t,n){if(!e||!e.reports)return[];const a=[].concat(t);return e.reports.filter(e=>-1!==a.indexOf(e.form)&&e.reported_date>n)}function d(e,n){return Math.floor((n-e)/t)}function _(e,t){const n=new Date(e);return n.setDate(n.getDate()+t),n}function p(e){const t=e&&(e.contact||e);return t?'contact'===t.type?t.contact_type:t.contact_type||t.type:null}function f(e){const t=e&&(e.contact||e);return!t||'no'!==t.consent_given}const m=['deceased','moved','refused','done_elsewhere'];function g(e){if(c(e,a.FOLLOW_UP).some(e=>-1!==m.indexOf(o(e,'g_fu.outcome'))))return!0;const t=l(e,a.REVIEW);return!!t&&'no'===o(t,'g_rev.alive')}function h(e){return o(e,'g_outcome.stage1_result')}function v(e){return i(e,a.STAGE1)&&'refer'===h(e)}function y(e){return o(e,'g_disposition.disposition')}function b(e){return 1===s(e,'g_disposition.cognitive_flag')}function T(e){return s(e,'moca_total_score')}function A(e){return o(e,'moca_interpretation')}function w(e){return l(e,a.MOCA)}function E(e){return l(e,a.VINELAND)}function I(){const e='undefined'!=typeof user?user:null,t='undefined'!=typeof cht?cht:null;let n=e&&(e.contact_id||e.contact&&e.contact._id||e._id)||t&&t.v1&&t.v1.userContactId||null;n&&'string'==typeof n&&n.startsWith('org.couchdb.user:')&&(n=e&&e.contact_id||n.replace('org.couchdb.user:',''));let a=e&&(e.name||e.username)||null;!a&&e&&'string'==typeof e._id&&e._id.startsWith('org.couchdb.user:')&&(a=e._id.replace('org.couchdb.user:',''));const r=['_admin','admin','national_admin','supervisor','chw_supervisor','district_admin'];return{userId:n,userName:a,isSupervisor:Boolean(t&&t.v1&&'function'==typeof t.v1.hasPermissions&&(t.v1.hasPermissions('can_browse_all_participants')||t.v1.hasPermissions('can_view_participants')||t.v1.hasPermissions('admin'))||e&&e.roles&&e.roles.some(e=>-1!==r.indexOf(e))||e&&('medic'===e.name||'string'==typeof e._id&&e._id.includes('medic')))}}function S(e,t){if(!e)return!1;const n=I();if(n.isSupervisor)return!0;if(!n.userId&&!n.userName)return!1;if(n.userId){if(e.contact&&e.contact._id===n.userId)return!0;if(o(e,'screened_by')===n.userId)return!0;if(e.fields&&e.fields.screened_by===n.userId)return!0;if(e.created_by_person_uuid===n.userId)return!0;if(o(e,'inputs.user.contact_id')===n.userId)return!0}if(n.userName){if(e.reported_by===n.userName)return!0;if(e.created_by===n.userName)return!0;if(e.created_by_user===n.userName)return!0;if(o(e,'screened_by_name')===n.userName)return!0;if(o(e,'inputs.user.name')===n.userName)return!0;if(o(e,'g_assessment.administered_by')===n.userName)return!0}const a=t&&(t.contact||t)||null;if(a){if(n.userId&&a.created_by_person_uuid===n.userId)return!0;if(n.userName&&(a.created_by_user===n.userName||a.created_by_name===n.userName))return!0}return!1}e.exports={MS_IN_DAY:t,CONTACT_TYPES:n,FORMS:a,CONFIG:r,EXIT_OUTCOMES:m,getField:o,num:s,isForm:i,reportsOf:c,latestReport:l,reportsSince:u,daysBetween:d,addDays:_,contactType:p,isParticipant:function(e){return p(e)===n.PARTICIPANT},isCamp:function(e){return p(e)===n.CAMP},isUserContact:function(e){if(!e)return!1;try{const t=e.contact||e;if(!t||'object'!=typeof t)return!1;if('user'===t.contact_type)return!0;if(t.role){const e=String(t.role).toLowerCase();if(['staff','chw','chw_supervisor','supervisor','admin','mm-online','intern_supervisor'].includes(e))return!0;if(e.includes('staff')||e.includes('admin')||e.includes('supervisor')||e.includes('chw'))return!0}if(t.username||t.user_id)return!0;if(!0===t.isUserContact)return!0}catch(e){return!1}return!1},currentAge:function(e,t){if(!e||void 0===e.age||null===e.age)return null;const n=Number(e.age);if(!Number.isFinite(n))return null;if(!e.reported_date)return n;const a=t||Date.now(),r=Math.floor((a-e.reported_date)/315576e5);return n+Math.max(0,r)},hasConsent:f,isExited:g,isActive:function(e){return f(e)&&!g(e)},stage1Result:h,stage1Referred:v,stage1NeedsFollowUp:function(e){return v(e)&&'yes'!==o(e,'g_outcome.stage2_same_day')},stage1FlagCount:function(e){return s(e,'g_outcome.stage1_flag_count')||0},stage2DoneAfter:function(e,t){return u(e,a.STAGE2,t.reported_date).length>0},stage2Disposition:y,stage2NeedsReferral:function(e){return'yes'===o(e,'g_disposition.referral_needed')},isUrgent:function(e){return'urgent_same_day'===y(e)},isSafeguarding:function(e){return 1===s(e,'g_easi.easi_positive')},cognitiveFlag:b,followUpAttemptsSince:function(e,t){return u(e,a.FOLLOW_UP,t).length},appointmentBooked:function(e,t){return u(e,a.FOLLOW_UP,t).some(e=>'scheduled'===o(e,'g_fu.outcome'))},nextReviewDue:function(e){const t=l(e,a.REVIEW),n=l(e,a.STAGE2),s=l(e,a.STAGE1),i=t||n||s;if(!i)return null;let c=r.REVIEW_DAYS_ROUTINE;return i.form===a.STAGE2&&b(i)&&(c=r.REVIEW_DAYS_COGNITIVE),i.form===a.REVIEW&&'re_refer'===o(i,'g_rev.review_result')&&(c=r.REVIEW_DAYS_RE_REFER),_(i.reported_date,c)},convertedInWindow:function(e,t){const n=_(t.reported_date,r.STAGE2_WINDOW_DAYS).getTime();return u(e,a.STAGE2,t.reported_date).some(e=>e.reported_date<=n)},screenedBy:function(e){return o(e,'screened_by')},mocaTotalScore:T,mocaInterpretation:A,mocaImpaired:function(e){return'impaired'===A(e)},mocaSectionScores:function(e){return{visuospatial:s(e,'moca_visuospatial_total')||0,naming:s(e,'moca_naming_total')||0,memory:s(e,'moca_memory_total')||0,attention:s(e,'moca_attention_total')||0,language:s(e,'moca_language_total')||0,abstraction:s(e,'moca_abstraction_total')||0,delayedRecall:s(e,'moca_delayed_total')||0,orientation:s(e,'moca_orientation_total')||0,rawTotal:s(e,'moca_raw_total')||0,educationAdj:s(e,'moca_education_adj')||0,totalScore:T(e),interpretation:A(e)}},hasMocaAssessment:function(e){return c(e,a.MOCA).length>0},latestMocaAssessment:w,mocaDue:function(e){const t=w(e);return!t||d(t.reported_date,Date.now())>=r.MOCA_DUE_DAYS},hasVinelandAssessment:function(e){return c(e,a.VINELAND).length>0},latestVinelandAssessment:E,vinelandDue:function(e){const t=E(e);return!t||d(t.reported_date,Date.now())>=r.VINELAND_DUE_DAYS},getCurrentUserContext:I,isReportDoneByCurrentUser:S,isParticipantDoneByCurrentUser:function(e){if(!e)return!1;const t=I();if(t.isSupervisor)return!0;if(!t.userId&&!t.userName)return!1;const n=e.contact||e,a=e.reports||[];return!(!t.userId||!n||n.created_by_person_uuid!==t.userId)||(!(!t.userName||!n||n.created_by_user!==t.userName)||!!(a&&a.length>0&&a.some(e=>S(e))))}}}};const t={};let n=function n(a){const r=t[a];if(void 0!==r)return r.exports;const o=t[a]={exports:{}};return e[a](o,o.exports,n),o.exports}(92);return n})()); return ContactSummary;",
+  "contact_summary": "var ContactSummary = {}; !function(e,t){if('object'==typeof exports&&'object'==typeof module)module.exports=t();else if('function'==typeof define&&define.amd)define([],t);else{var a=t();for(var l in a)('object'==typeof exports?exports:e)[l]=a[l]}}(ContactSummary,()=>(()=>{var e={899(e){function t(e){return e?Array.isArray(e)?e:[e]:[]}function a(e){return e&&!(e.errors&&e.errors.length)}function l(e,t){switch(typeof e){case'undefined':return!0;case'function':return e(t);default:return e}}function c(e,t,a){if(!l(e.appliesIf,a))return;function c(e,t,l){switch(typeof e[l]){case'undefined':return;case'function':t[l]=e[l](a);break;default:t[l]=e[l]}}var o='function'==typeof e.fields?e.fields(a):e.fields.filter(function(e){return l(e.appliesIf,a)}).map(function(e){var t={};return c(e,t,'label'),c(e,t,'value'),c(e,t,'translate'),c(e,t,'filter'),c(e,t,'width'),c(e,t,'icon'),e.context&&(t.context={},c(e.context,t.context,'count'),c(e.context,t.context,'total')),t});e.modifyContext&&e.modifyContext(t,a);const n={label:e.label,fields:o};return void 0!==e.collapsed&&(n.collapsed=e.collapsed),n}e.exports=function(e,l,o){var n=e.fields||[],i=e.context||{},s=e.cards||[],r=l&&('contact'===l.type?l.contact_type:l.type),p={cards:[],fields:n.filter(function(e){var a=t(e.appliesToType),l=a.filter(function(e){return e&&'!'===e.charAt(0)});if((0===a.length||a.includes(r)||l.length>0&&!l.includes('!'+r))&&(!e.appliesIf||e.appliesIf()))return delete e.appliesToType,delete e.appliesIf,!0})};return s.forEach(function(e){var l,n,s,d=t(e.appliesToType);if(d.includes('report')&&d.length>1)throw new Error('You cannot set appliesToType to an array which includes the type \\'report\\' and another type.');if(d.includes('report'))for(l=0;l<o.length;++l)a(n=o[l])&&(s=c(e,i,n))&&p.cards.push(s);else{if(!d.includes(r)&&d.length>0)return;(s=c(e,i))&&p.cards.push(s)}}),p.context=i,p}},30(e,t,a){var l=a(972),c=a(899);e.exports=c(l,contact,reports)},972(e,t,a){const{FORMS:l,CONTACT_TYPES:c,getField:o,num:n,currentAge:i,EXIT_OUTCOMES:s}=a(190),r=c.PARTICIPANT,p=e=>(reports||[]).filter(t=>t.form===e).sort((e,t)=>t.reported_date-e.reported_date),d=p(l.STAGE1),u=p(l.STAGE2),_=p(l.FOLLOW_UP),f=p(l.REFERRAL),g=p(l.REVIEW),h=p(l.ASSESSMENT),v=d[0],m=u[0],b=_[0],w=f[0],T=g[0],y=h[0],x=_.some(e=>-1!==s.indexOf(o(e,'g_fu.outcome')))||!!T&&'no'===o(T,'g_rev.alive'),A=!!v&&'refer'===o(v,'g_outcome.stage1_result')&&'yes'!==o(v,'g_outcome.stage2_same_day')&&(!m||m.reported_date<v.reported_date)&&!x,E=m?[['contact.flag_cognitive',1===n(m,'g_disposition.cognitive_flag')],['contact.flag_depression',1===n(m,'g_phq.phq_flag')],['contact.flag_self_harm',1===n(m,'g_phq.phq9_item9_positive')],['contact.flag_abuse',1===n(m,'g_easi.easi_positive')],['contact.flag_frailty',1===n(m,'g_disposition.physical_flag')],['contact.flag_glucose',n(m,'g_glucose.glucose_flag')>0]].filter(e=>e[1]).map(e=>e[0]):[],I=[{appliesToType:r,label:'contact.cr_no',value:contact.cr_no,width:3},{appliesToType:r,label:'contact.patient_unique_id',value:contact.patient_unique_id,width:3},{appliesToType:r,label:'contact.age',value:i(contact),width:3},{appliesToType:r,label:'contact.gender',value:contact.gender,width:3},{appliesToType:r,label:'contact.education',value:contact.education_level,width:6},{appliesToType:r,label:'contact.phone',value:contact.phone,filter:'phone',width:6},{appliesToType:r,label:'contact.informant',value:contact.informant_name,width:6},{appliesToType:r,label:'contact.informant_phone',value:contact.informant_phone,filter:'phone',width:6},{appliesToType:r,label:'contact.consent',value:contact.consent_given,width:6}],S=[{label:'contact.card.status',appliesToType:[r],appliesIf:()=>!!v||_.length>0,fields:()=>{const e=[];let t='status.screened_normal';return x?t='status.exited':m?t='status.stage2_complete':A?t='status.awaiting_stage2':v||(t='status.not_screened'),e.push({label:'contact.workflow_status',value:t,translate:!0,width:6}),e.push({label:'contact.followup_attempts',value:_.length,width:6}),b&&(e.push({label:'contact.last_contact_outcome',value:o(b,'g_fu.outcome'),width:6}),e.push({label:'contact.last_contact_date',value:b.reported_date,filter:'simpleDate',width:6})),e}},{label:'contact.card.stage1',appliesToType:[r],appliesIf:()=>!!v,fields:()=>[{label:'contact.stage1_date',value:v.reported_date,filter:'simpleDate',width:6},{label:'contact.stage1_result',value:o(v,'g_outcome.stage1_result'),width:6},{label:'contact.pmis',value:`${o(v,'g_pmis.pmis_score')} / 8`,width:4},{label:'contact.symbol_match',value:o(v,'g_symbol.symbol_correct'),width:4},{label:'contact.gait_speed',value:`${o(v,'g_mcr.gait_speed_mps')} m/s`,width:4},{label:'contact.mcr',value:1===n(v,'g_mcr.mcr_positive')?'label.positive':'label.negative',translate:!0,width:6},{label:'contact.flags_raised',value:o(v,'g_outcome.stage1_flag_count'),width:6}]},{label:'contact.card.stage2',appliesToType:[r],appliesIf:()=>!!m,fields:()=>[{label:'contact.stage2_date',value:m.reported_date,filter:'simpleDate',width:6},{label:'contact.disposition',value:o(m,'g_disposition.disposition'),width:6},{label:'contact.ad8',value:`${o(m,'g_ad8.ad8_total')} / 8`,width:4},{label:'contact.hmse',value:`${o(m,'g_hmse.hmse_total')} / 31`,width:4},{label:'contact.phq9',value:`${o(m,'g_phq.phq_total')} / 27`,width:4},{label:'contact.sppb',value:`${o(m,'g_sppb.sppb_total')} / 12`,width:4},{label:'contact.grip',value:`${o(m,'g_grip.grip_max')} kg`,width:4},{label:'contact.glucose',value:o(m,'g_glucose.glucose_mgdl'),width:4}]},{label:'contact.card.risk',appliesToType:[r],appliesIf:()=>E.length>0,fields:()=>E.map(e=>({label:e,value:'label.flagged',translate:!0,width:6,icon:'icon-risk'}))},{label:'contact.card.referral',appliesToType:[r],appliesIf:()=>!!w,fields:()=>[{label:'contact.referral_facility',value:o(w,'g_ref.facility'),width:6},{label:'contact.referral_attended',value:o(w,'g_ref.attended'),width:6},{label:'contact.diagnosis',value:o(w,'g_ref.diagnosis'),width:6},{label:'contact.referral_date',value:w.reported_date,filter:'simpleDate',width:6}]},{label:'contact.card.review',appliesToType:[r],appliesIf:()=>!!T,fields:()=>[{label:'contact.review_date',value:T.reported_date,filter:'simpleDate',width:6},{label:'contact.review_result',value:o(T,'g_rev.review_result'),width:6},{label:'contact.review_trend',value:o(T,'g_rev.caregiver_reported_trend'),width:6},{label:'contact.caregiver_strain',value:o(T,'g_rev.caregiver_strain'),width:6}]},{label:'contact.card.assessment',appliesToType:[r],appliesIf:()=>!!y,fields:()=>[{label:'contact.assessment_visit_number',value:h.length,width:4},{label:'contact.assessment_date',value:y.reported_date,filter:'simpleDate',width:4},{label:'contact.assessment_administered_by',value:o(y,'g_assessment.administered_by'),width:4},{label:'contact.assessment_next_visit',value:o(y,'g_followup.next_visit_date'),filter:'simpleDate',width:6},{label:'contact.assessment_impression',value:o(y,'g_clinical.clinical_impression'),width:6}]},{label:'contact.card.history',appliesToType:[r],appliesIf:()=>(reports||[]).length>0,fields:()=>(reports||[]).slice().sort((e,t)=>t.reported_date-e.reported_date).slice(0,12).map(e=>({label:`history.${e.form}`,value:e.reported_date,filter:'simpleDate',width:6}))}],C={is_participant:contact&&('contact'===contact.type?contact.contact_type===r:contact.type===r),has_stage1:!!v,has_stage2:!!m,pending_stage2:A,is_exited:x,follow_up_attempts:_.length,cognitive_flag:m?n(m,'g_disposition.cognitive_flag'):0,cr_no:contact.cr_no,has_assessment:h.length>0,assessment_count:h.length},O='undefined'!=typeof cht&&cht.v1&&(cht.v1.hasPermissions('can_browse_all_participants')||cht.v1.hasPermissions('can_view_participants')),D=contact&&('contact'===contact.type?contact.contact_type===r:contact.type===r),M=Boolean(D&&'undefined'!=typeof cht&&cht.v1&&cht.v1.userContactId&&contact&&contact.created_by_person_uuid===cht.v1.userContactId),N='undefined'!=typeof cht&&cht.v1&&'boolean'==typeof cht.v1.participantAccessAllowed?cht.v1.participantAccessAllowed:void 0,R=void 0!==N?N:O||M;e.exports=D&&!R?{fields:[{appliesToType:r,label:'contact.access_restricted',value:'contact.access_restricted_message',width:12}],cards:[],context:{is_participant:!0,access_restricted:!0}}:{fields:I,cards:S,context:C}},190(e){const t={CAMP:'screening_camp',PARTICIPANT:'participant'},a={STAGE1:'stage1_screening',STAGE2:'stage2_assessment',FOLLOW_UP:'follow_up_contact',REFERRAL:'referral_outcome',REVIEW:'longitudinal_review',ASSESSMENT:'assessment_visit',MOCA:'moca_assessment',MOCA_INTEGRATED:'moca',MOCA_B:'moca_b',MOCA_TELUGU:'moca_telugu',VINELAND:'vineland',VSMS:'vsms',COG5:'cog5',DDST:'ddst',DST:'dst'};function l(e,t){return e&&t?String(t).split('.').reduce((e,t)=>e&&void 0!==e[t]?e[t]:null,e.fields):null}function c(e,t){const a=l(e,t);if(null===a||''===a)return null;const c=Number(a);return Number.isFinite(c)?c:null}const o=['deceased','moved','refused','done_elsewhere'];e.exports={CONTACT_TYPES:t,FORMS:a,EXIT_OUTCOMES:o,getField:l,num:c,currentAge:function(e,t){if(!e||void 0===e.age||null===e.age)return null;const a=Number(e.age);if(!Number.isFinite(a))return null;if(!e.reported_date)return a;const l=t||Date.now(),c=Math.floor((l-e.reported_date)/315576e5);return a+Math.max(0,c)}}}};const t={};let a=function a(l){const c=t[l];if(void 0!==c)return c.exports;const o=t[l]={exports:{}};return e[l](o,o.exports,a),o.exports}(30);return a})()); return ContactSummary;",
   "tasks": {
     "rules": "(()=>{var e={358(e){function t(e,r){var n=Object.keys(e);for(var o in n){var a=n[o];switch(typeof e[a]){case'object':t(e[a],r);break;case'function':e[a]=e[a].bind(r)}}}function r(e){var t=Object.assign({},e),n=Object.keys(t);for(var o in n){var a=n[o];if(Array.isArray(t[a])){t[a]=t[a].slice(0);for(var i=0;i<t[a].length;++i)'object'==typeof t[a][i]&&(t[a][i]=r(t[a][i]))}else'object'==typeof t[a]&&(t[a]=r(t[a]))}return t}e.exports=function(e){var n={};t(e,n),n.definition=r(e)}},837(e,t,r){var n=r(358);function o(e,t,r,n,o,a){var i=!!a;if(o.contact){var s='contact'===o.contact.type?o.contact.contact_type:o.contact.type,c=i?a.form:s;if(!(e.appliesToType&&e.appliesToType.indexOf(c)<0)&&(!e.appliesIf||e.appliesIf(o,a)))for(var u=i?a:o.contact,d=function(e,t,r){var n;return n='function'==typeof e.idType?e.idType(t,r):'report'===e.idType?r&&r._id:t.contact&&t.contact._id,Array.isArray(n)||(n=[n]),n}(e,o,a),l=!e.passesIf||!!e.passesIf(o,a),p=function(e,t,r,n){if('function'==typeof e.date)return e.date(r,n)||t.now().getTime();if(void 0===e.date||null===e.date||'now'===e.date)return t.now().getTime();if('reported'===e.date)return n?n.reported_date:r.contact.reported_date;throw new Error('Unrecognised value for target.date: '+e.date)}(e,r,o,a),_=e.groupBy&&e.groupBy(o,a),f=0;f<d.length;++f){var m=new t({_id:d[f]+'~'+e.id,contact:o.contact,deleted:!!u.deleted,type:e.id,pass:l,groupBy:_,date:p});e.emitCustom?e.emitCustom(g,m,o,a):g(m)}}function g(e){n('target',e)}}e.exports=function(e,t,r,a,i){for(var s=0;s<e.length;++s){var c=e[s];switch(n(c),c.appliesTo){case'contacts':o(c,a,r,i,t);break;case'reports':for(var u=0;u<t.reports.length;++u){o(c,a,r,i,t,t.reports[u])}break;default:throw new Error('Unrecognised target.appliesTo: '+c.appliesTo)}}}},421(e){e.exports={defaultResolvedIf:function(e,t,r,n,o){var a,i;o||(o=Utils);var s=function(e){var t;if(!e||!e.actions)return;return(t=e.actions.find(function(e){return!e.type||'report'===e.type}))&&t.form}(this.definition);if(!s)throw new Error('Could not find the default resolving form!');return a=0,a=t?Math.max(o.addDate(n,-r.start).getTime(),t.reported_date+1):o.addDate(n,-r.start).getTime(),i=o.addDate(n,r.end+1).getTime(),o.isFormSubmittedInWindow(e.reports,s,a,i)}}},633(e,t,r){var n=r(358),o=r(421);function a(e,t,r,n,o,a){var i;if(e.appliesToType){var s;if('contacts'===e.appliesTo){if(!o.contact)return;s='contact'===o.contact.type?o.contact.contact_type:o.contact.type}else{if(!a)return;s=a.form}if(-1===e.appliesToType.indexOf(s))return}if('scheduled_tasks'===e.appliesTo||!e.appliesIf||e.appliesIf(o,a))if('scheduled_tasks'===e.appliesTo){if(a&&e.appliesIf){if(!a.scheduled_tasks)return;for(i=0;i<a.scheduled_tasks.length;i++)e.appliesIf(o,a,i)&&u(i)}}else u();function c(e,t,r){var n;return(n='function'==typeof e.contactLabel?e.contactLabel(t,r):e.contactLabel)?{name:n}:t.contact}function u(i){var s,u,l,p,_=null;for(s=0;s<e.events.length;s++){if((u=e.events[s]).dueDate)_=u.dueDate(u,o,a,i);else if(a)_=void 0!==i?new Date(t.addDate(new Date(a.scheduled_tasks[i].due),u.days)):new Date(t.addDate(new Date(a.reported_date),u.days));else if(u.dueDate)_=u.dueDate(u,o);else{var f=o.contact&&o.contact.reported_date?new Date(o.contact.reported_date):new Date;_=new Date(t.addDate(f,u.days))}t.isTimely(_,u)&&(p={_id:(a?a._id:o.contact&&o.contact._id)+'~'+(u.id||s)+'~'+e.name,deleted:!(!(o.contact&&o.contact.deleted||a)||!a.deleted),doc:o,contact:c(e,o,a),icon:e.icon,date:_,readyStart:u.start||0,readyEnd:u.end||0,title:e.title,resolved:e.resolvedIf(o,a,u,_,i),actions:d(e.actions,u)},void 0!==i&&(p._id+='-'+i),'function'==typeof(l=e.priority)&&(l=l(o,a,u,_,i)),l&&(p.priority=l.level,p.priorityLabel=l.label),n('task',new r(p)))}}function d(t,r){return e.actions.map(function(e){return function(e,t){var r={source:'task',source_id:a?a._id:o.contact&&o.contact._id,contact:o.contact};e.modifyContent&&e.modifyContent(r,o,a,t);return{type:e.type||'report',form:e.form,label:e.label||'Follow up',content:r}}(e,r)})}}e.exports=function(e,t,r,i,s){if(e)for(var c,u,d=0;d<e.length;++d)switch('function'!=typeof(c=Object.assign({},e[d],o)).resolvedIf&&(c.resolvedIf=function(e,t,n,o){return c.defaultResolvedIf(e,t,n,o,r)}),n(c),c.appliesTo){case'reports':case'scheduled_tasks':for(var l=0;l<t.reports.length;++l)u=t.reports[l],a(c,r,i,s,t,u);break;case'contacts':t.contact&&a(c,r,i,s,t);break;default:throw new Error('Unrecognised task.appliesTo: '+c.appliesTo)}}},190(e){const t=864e5,r={CAMP:'screening_camp',PARTICIPANT:'participant'},n={STAGE1:'stage1_screening',STAGE2:'stage2_assessment',FOLLOW_UP:'follow_up_contact',REFERRAL:'referral_outcome',REVIEW:'longitudinal_review',ASSESSMENT:'assessment_visit',MOCA:'moca_assessment',MOCA_INTEGRATED:'moca',MOCA_B:'moca_b',MOCA_TELUGU:'moca_telugu',VINELAND:'vineland',VSMS:'vsms',COG5:'cog5',DDST:'ddst',DST:'dst'},o={STAGE2_WINDOW_DAYS:30,FOLLOW_UP_DAYS:[3,10,21],MAX_FOLLOW_UP_ATTEMPTS:3,REFERRAL_CONFIRM_DAYS:21,REVIEW_DAYS_COGNITIVE:180,REVIEW_DAYS_ROUTINE:365,REVIEW_DAYS_RE_REFER:90,URGENT_ESCALATION_DAYS:1,SAFEGUARDING_ESCALATION_DAYS:3,STAGE1_MISSING_DAYS:14,ASSESSMENT_VISIT_DUE_DAYS:30,MOCA_DUE_DAYS:30,VINELAND_DUE_DAYS:30};function a(e,t){return e&&t?String(t).split('.').reduce((e,t)=>e&&void 0!==e[t]?e[t]:null,e.fields):null}function i(e,t){const r=a(e,t);if(null===r||''===r)return null;const n=Number(r);return Number.isFinite(n)?n:null}function s(e,t){return!!e&&e.form===t}function c(e,t){return e&&e.reports?e.reports.filter(e=>e.form===t):[]}function u(e,t){const r=c(e,t);return r.length?r.reduce((e,t)=>e.reported_date>t.reported_date?e:t):null}function d(e,t,r){if(!e||!e.reports)return[];const n=[].concat(t);return e.reports.filter(e=>-1!==n.indexOf(e.form)&&e.reported_date>r)}function l(e,r){return Math.floor((r-e)/t)}function p(e,t){const r=new Date(e);return r.setDate(r.getDate()+t),r}function _(e){const t=e&&(e.contact||e);return t?'contact'===t.type?t.contact_type:t.contact_type||t.type:null}function f(e){const t=e&&(e.contact||e);return!t||'no'!==t.consent_given}const m=['deceased','moved','refused','done_elsewhere'];function g(e){if(c(e,n.FOLLOW_UP).some(e=>-1!==m.indexOf(a(e,'g_fu.outcome'))))return!0;const t=u(e,n.REVIEW);return!!t&&'no'===a(t,'g_rev.alive')}function T(e){return a(e,'g_outcome.stage1_result')}function y(e){return s(e,n.STAGE1)&&'refer'===T(e)}function A(e){return a(e,'g_disposition.disposition')}function E(e){return 1===i(e,'g_disposition.cognitive_flag')}function S(e){return i(e,'moca_total_score')}function v(e){return a(e,'moca_interpretation')}function I(e){return u(e,n.MOCA)}function D(e){return u(e,n.VINELAND)}function h(){const e='undefined'!=typeof user?user:null,t='undefined'!=typeof cht?cht:null;let r=e&&(e.contact_id||e.contact&&e.contact._id||e._id)||t&&t.v1&&t.v1.userContactId||null;r&&'string'==typeof r&&r.startsWith('org.couchdb.user:')&&(r=e&&e.contact_id||r.replace('org.couchdb.user:',''));let n=e&&(e.name||e.username)||null;!n&&e&&'string'==typeof e._id&&e._id.startsWith('org.couchdb.user:')&&(n=e._id.replace('org.couchdb.user:',''));const o=['_admin','admin','national_admin','supervisor','chw_supervisor','district_admin'];return{userId:r,userName:n,isSupervisor:Boolean(t&&t.v1&&'function'==typeof t.v1.hasPermissions&&(t.v1.hasPermissions('can_browse_all_participants')||t.v1.hasPermissions('can_view_participants')||t.v1.hasPermissions('admin'))||e&&e.roles&&e.roles.some(e=>-1!==o.indexOf(e))||e&&('medic'===e.name||'string'==typeof e._id&&e._id.includes('medic')))}}function O(e,t){if(!e)return!1;const r=h();if(r.isSupervisor)return!0;if(!r.userId&&!r.userName)return!1;if(r.userId){if(e.contact&&e.contact._id===r.userId)return!0;if(a(e,'screened_by')===r.userId)return!0;if(e.fields&&e.fields.screened_by===r.userId)return!0;if(e.created_by_person_uuid===r.userId)return!0;if(a(e,'inputs.user.contact_id')===r.userId)return!0}if(r.userName){if(e.reported_by===r.userName)return!0;if(e.created_by===r.userName)return!0;if(e.created_by_user===r.userName)return!0;if(a(e,'screened_by_name')===r.userName)return!0;if(a(e,'inputs.user.name')===r.userName)return!0;if(a(e,'g_assessment.administered_by')===r.userName)return!0}const n=t&&(t.contact||t)||null;if(n){if(r.userId&&n.created_by_person_uuid===r.userId)return!0;if(r.userName&&(n.created_by_user===r.userName||n.created_by_name===r.userName))return!0}return!1}e.exports={MS_IN_DAY:t,CONTACT_TYPES:r,FORMS:n,CONFIG:o,EXIT_OUTCOMES:m,getField:a,num:i,isForm:s,reportsOf:c,latestReport:u,reportsSince:d,daysBetween:l,addDays:p,contactType:_,isParticipant:function(e){return _(e)===r.PARTICIPANT},isCamp:function(e){return _(e)===r.CAMP},isUserContact:function(e){if(!e)return!1;try{const t=e.contact||e;if(!t||'object'!=typeof t)return!1;if('user'===t.contact_type)return!0;if(t.role){const e=String(t.role).toLowerCase();if(['staff','chw','chw_supervisor','supervisor','admin','mm-online','intern_supervisor'].includes(e))return!0;if(e.includes('staff')||e.includes('admin')||e.includes('supervisor')||e.includes('chw'))return!0}if(t.username||t.user_id)return!0;if(!0===t.isUserContact)return!0}catch(e){return!1}return!1},currentAge:function(e,t){if(!e||void 0===e.age||null===e.age)return null;const r=Number(e.age);if(!Number.isFinite(r))return null;if(!e.reported_date)return r;const n=t||Date.now(),o=Math.floor((n-e.reported_date)/315576e5);return r+Math.max(0,o)},hasConsent:f,isExited:g,isActive:function(e){return f(e)&&!g(e)},stage1Result:T,stage1Referred:y,stage1NeedsFollowUp:function(e){return y(e)&&'yes'!==a(e,'g_outcome.stage2_same_day')},stage1FlagCount:function(e){return i(e,'g_outcome.stage1_flag_count')||0},stage2DoneAfter:function(e,t){return d(e,n.STAGE2,t.reported_date).length>0},stage2Disposition:A,stage2NeedsReferral:function(e){return'yes'===a(e,'g_disposition.referral_needed')},isUrgent:function(e){return'urgent_same_day'===A(e)},isSafeguarding:function(e){return 1===i(e,'g_easi.easi_positive')},cognitiveFlag:E,followUpAttemptsSince:function(e,t){return d(e,n.FOLLOW_UP,t).length},appointmentBooked:function(e,t){return d(e,n.FOLLOW_UP,t).some(e=>'scheduled'===a(e,'g_fu.outcome'))},nextReviewDue:function(e){const t=u(e,n.REVIEW),r=u(e,n.STAGE2),i=u(e,n.STAGE1),s=t||r||i;if(!s)return null;let c=o.REVIEW_DAYS_ROUTINE;return s.form===n.STAGE2&&E(s)&&(c=o.REVIEW_DAYS_COGNITIVE),s.form===n.REVIEW&&'re_refer'===a(s,'g_rev.review_result')&&(c=o.REVIEW_DAYS_RE_REFER),p(s.reported_date,c)},convertedInWindow:function(e,t){const r=p(t.reported_date,o.STAGE2_WINDOW_DAYS).getTime();return d(e,n.STAGE2,t.reported_date).some(e=>e.reported_date<=r)},screenedBy:function(e){return a(e,'screened_by')},mocaTotalScore:S,mocaInterpretation:v,mocaImpaired:function(e){return'impaired'===v(e)},mocaSectionScores:function(e){return{visuospatial:i(e,'moca_visuospatial_total')||0,naming:i(e,'moca_naming_total')||0,memory:i(e,'moca_memory_total')||0,attention:i(e,'moca_attention_total')||0,language:i(e,'moca_language_total')||0,abstraction:i(e,'moca_abstraction_total')||0,delayedRecall:i(e,'moca_delayed_total')||0,orientation:i(e,'moca_orientation_total')||0,rawTotal:i(e,'moca_raw_total')||0,educationAdj:i(e,'moca_education_adj')||0,totalScore:S(e),interpretation:v(e)}},hasMocaAssessment:function(e){return c(e,n.MOCA).length>0},latestMocaAssessment:I,mocaDue:function(e){const t=I(e);return!t||l(t.reported_date,Date.now())>=o.MOCA_DUE_DAYS},hasVinelandAssessment:function(e){return c(e,n.VINELAND).length>0},latestVinelandAssessment:D,vinelandDue:function(e){const t=D(e);return!t||l(t.reported_date,Date.now())>=o.VINELAND_DUE_DAYS},getCurrentUserContext:h,isReportDoneByCurrentUser:O,isParticipantDoneByCurrentUser:function(e){if(!e)return!1;const t=h();if(t.isSupervisor)return!0;if(!t.userId&&!t.userName)return!1;const r=e.contact||e,n=e.reports||[];return!(!t.userId||!r||r.created_by_person_uuid!==t.userId)||(!(!t.userName||!r||r.created_by_user!==t.userName)||!!(n&&n.length>0&&n.some(e=>O(e))))}}},931(e,t,r){const{FORMS:n,CONTACT_TYPES:o,getField:a,num:i,isReportDoneByCurrentUser:s,isParticipantDoneByCurrentUser:c}=r(190);e.exports=[{id:'participants-registered',type:'count',icon:'icon-person',goal:-1,translation_key:'targets.registered.title',subtitle_translation_key:'targets.this_month.subtitle',appliesTo:'contacts',appliesToType:[o.PARTICIPANT],appliesIf:e=>c(e),idType:'contact',date:'reported'},{id:'stage2-completed',type:'count',icon:'icon-healthcare-assessment',goal:-1,translation_key:'targets.stage2.title',subtitle_translation_key:'targets.this_month.subtitle',appliesTo:'reports',appliesToType:[n.ASSESSMENT,n.STAGE2],appliesIf:(e,t)=>s(t,e),date:'reported'},{id:'stage1-completed',type:'count',icon:'icon-healthcare-assessment',goal:-1,translation_key:'targets.stage1.title',subtitle_translation_key:'targets.this_month.subtitle',appliesTo:'reports',appliesToType:[n.COG5,n.STAGE1],appliesIf:(e,t)=>s(t,e)&&(t.form===n.COG5||((e,t)=>'yes'===a(t,'g_consent.consent_confirmed'))(0,t)),date:'reported'},{id:'clinical-scales-completed',type:'count',icon:'icon-healthcare-assessment',goal:-1,translation_key:'targets.scales.title',subtitle_translation_key:'targets.this_month.subtitle',appliesTo:'reports',appliesToType:[n.MOCA,n.MOCA_INTEGRATED,n.MOCA_B,n.MOCA_TELUGU,n.DDST,n.DST,n.VINELAND,n.VSMS],appliesIf:(e,t)=>s(t,e),date:'reported'},{id:'cognitive-flag-count',type:'count',icon:'icon-healthcare-diagnosis',goal:-1,translation_key:'targets.cognitive_flag.title',subtitle_translation_key:'targets.this_month.subtitle',appliesTo:'reports',appliesToType:[n.COG5,n.MOCA,n.MOCA_INTEGRATED,n.STAGE2],appliesIf:(e,t)=>{if(!s(t,e))return!1;if(t.form===n.COG5){const e=a(t,'grp_cog5_scale.FINAL_TRIAGE');return Boolean(e&&String(e).includes('FLAG'))}if(t.form===n.MOCA||t.form===n.MOCA_INTEGRATED){const e=a(t,'interpretation')||a(t,'g_results.interpretation');return Boolean(e&&String(e).toLowerCase().includes('below'))}return 1===i(t,'g_disposition.cognitive_flag')},date:'reported'}]},991(e,t,r){const{CONFIG:n,FORMS:o,CONTACT_TYPES:a,getField:i,reportsSince:s,reportsOf:c,latestReport:u,addDays:d,isActive:l,isExited:p,isUserContact:_,stage1NeedsFollowUp:f,stage1FlagCount:m,stage2DoneAfter:g,stage2NeedsReferral:T,isUrgent:y,isSafeguarding:A,followUpAttemptsSince:E,appointmentBooked:S,nextReviewDue:v,mocaDue:I,vinelandDue:D,isParticipantDoneByCurrentUser:h}=r(190),O={level:'high',label:'task.priority.high'};e.exports=[{name:'satoru.urgent-escalation',icon:'icon-risk',title:'task.urgent_escalation.title',appliesTo:'reports',appliesToType:[o.STAGE2],appliesIf:(e,t)=>y(t),resolvedIf:(e,t,r,n)=>s(e,[o.FOLLOW_UP,o.REFERRAL],t.reported_date).some(e=>e.reported_date<=d(n,r.end+1).getTime()),events:[{id:'urgent-24h',start:0,end:n.URGENT_ESCALATION_DAYS,dueDate:(e,t,r)=>new Date(r.reported_date)}],priority:O,actions:[{type:'report',form:o.FOLLOW_UP,label:'task.urgent_escalation.action',modifyContent:(e,t,r)=>{e.trigger='urgent_escalation',e.source_report_uuid=r._id}}]},{name:'satoru.safeguarding-escalation',icon:'icon-risk',title:'task.safeguarding.title',appliesTo:'reports',appliesToType:[o.STAGE2],appliesIf:(e,t)=>A(t),resolvedIf:(e,t,r,n)=>s(e,o.FOLLOW_UP,t.reported_date).some(e=>e.reported_date<=d(n,r.end+1).getTime()),events:[{id:'safeguarding-72h',start:0,end:n.SAFEGUARDING_ESCALATION_DAYS,dueDate:(e,t,r)=>new Date(r.reported_date)}],priority:O,actions:[{type:'report',form:o.FOLLOW_UP,label:'task.safeguarding.action',modifyContent:(e,t,r)=>{e.trigger='safeguarding',e.source_report_uuid=r._id}}]},{name:'satoru.stage2-due',icon:'icon-healthcare-assessment',title:'task.stage2_due.title',appliesTo:'reports',appliesToType:[o.STAGE1],appliesIf:(e,t)=>f(t)&&!p(e),resolvedIf:(e,t)=>g(e,t),events:[{id:'stage2-window',start:0,end:n.STAGE2_WINDOW_DAYS,dueDate:(e,t,r)=>new Date(r.reported_date)}],priority:(e,t)=>m(t)>=2?O:null,actions:[{type:'report',form:o.STAGE2,label:'task.stage2_due.action',modifyContent:(e,t,r)=>{e.stage1_report_uuid=r._id,e.stage1_flag_count=m(r),e.camp_code=i(r,'g_context.camp_code')}}]},{name:'satoru.lead-pursuit',icon:'icon-followup-general',title:'task.lead_pursuit.title',appliesTo:'reports',appliesToType:[o.STAGE1],appliesIf:(e,t)=>f(t)&&!p(e),resolvedIf:(e,t,r)=>{if(g(e,t))return!0;if(S(e,t.reported_date))return!0;const o=n.FOLLOW_UP_DAYS.indexOf(r.days)+1;return E(e,t.reported_date)>=o},events:n.FOLLOW_UP_DAYS.map((e,t)=>({id:`lead-pursuit-${t+1}`,days:e,start:2,end:6})),actions:[{type:'report',form:o.FOLLOW_UP,label:'task.lead_pursuit.action',modifyContent:(e,t,r)=>{e.trigger='stage1_referral',e.source_report_uuid=r._id,e.suggested_attempt_number=E(t,r.reported_date)+1}}]},{name:'satoru.appointment-reminder',icon:'icon-healthcare-assessment',title:'task.appointment.title',appliesTo:'reports',appliesToType:[o.FOLLOW_UP],appliesIf:(e,t)=>'scheduled'===i(t,'g_fu.outcome')&&!!i(t,'g_fu.appointment_date')&&!p(e),resolvedIf:(e,t)=>s(e,o.STAGE2,t.reported_date).length>0,events:[{id:'appointment-day',start:2,end:7,dueDate:(e,t,r)=>new Date(i(r,'g_fu.appointment_date'))}],actions:[{type:'report',form:o.STAGE2,label:'task.appointment.action'}]},{name:'satoru.referral-outcome',icon:'icon-healthcare-referral',title:'task.referral_outcome.title',appliesTo:'reports',appliesToType:[o.STAGE2],appliesIf:(e,t)=>T(t)&&!p(e),resolvedIf:(e,t)=>s(e,o.REFERRAL,t.reported_date).some(e=>'yes'===i(e,'g_ref.referral_closed')),events:[{id:'referral-confirm',days:14,start:7,end:n.REFERRAL_CONFIRM_DAYS}],actions:[{type:'report',form:o.REFERRAL,label:'task.referral_outcome.action',modifyContent:(e,t,r)=>{e.source_report_uuid=r._id,e.facility=i(r,'g_disposition.referral_facility'),e.disposition=i(r,'g_disposition.disposition')}}]},{name:'satoru.longitudinal-review',icon:'icon-followup-general',title:'task.review.title',appliesTo:'contacts',appliesToType:[a.PARTICIPANT],appliesIf:e=>l(e)&&h(e)&&!!v(e),resolvedIf:(e,t,r,n)=>{const a=d(n,-r.start).getTime();return s(e,[o.STAGE2,o.REVIEW],a).length>0},events:[{id:'review-due',start:30,end:60,dueDate:(e,t)=>v(t)}],actions:[{type:'report',form:o.REVIEW,label:'task.review.action'}]},{name:'satoru.assessment-visit-due',icon:'icon-healthcare-assessment',title:'task.assessment_visit_due.title',appliesTo:'contacts',appliesToType:[a.PARTICIPANT],appliesIf:e=>l(e)&&!_(e)&&h(e)&&0===c(e,o.ASSESSMENT).length&&'staff'!==e.role,resolvedIf:e=>c(e,o.ASSESSMENT).length>0,events:[{id:'assessment-visit-due',start:0,end:n.ASSESSMENT_VISIT_DUE_DAYS,dueDate:(e,t)=>new Date(t.contact&&t.contact.reported_date||Utils.now())}],actions:[{type:'report',form:o.ASSESSMENT,label:'task.assessment_visit_due.action',modifyContent:(e,t)=>{const r=t&&(t.contact||t)||{};e.source='task',e.source_id=r._id,e.contact=r,e.patient_id||!r.patient_id&&!r._id||(e.patient_id=r.patient_id||r._id)}}]},{name:'satoru.moca-due',icon:'icon-healthcare-assessment',title:'task.moca_due.title',appliesTo:'contacts',appliesToType:[a.PARTICIPANT],appliesIf:()=>!1,resolvedIf:e=>!I(e),events:[{id:'moca-due',start:0,end:n.MOCA_DUE_DAYS,dueDate:(e,t)=>new Date(t.contact&&t.contact.reported_date||Utils.now())}],actions:[{type:'report',form:o.MOCA,label:'task.moca_due.action'}]},{name:'satoru.vineland-due',icon:'icon-healthcare-assessment',title:'task.vineland_due.title',appliesTo:'contacts',appliesToType:[a.PARTICIPANT],appliesIf:()=>!1,resolvedIf:e=>!D(e),events:[{id:'vineland-due',start:0,end:n.VINELAND_DUE_DAYS,dueDate:(e,t)=>new Date(t.contact&&t.contact.reported_date||Utils.now())}],actions:[{type:'report',form:o.VINELAND,label:'task.vineland_due.action'}]}]}};const t={};function r(n){const o=t[n];if(void 0!==o)return o.exports;const a=t[n]={exports:{}};return e[n](a,a.exports,r),a.exports}var n=r(991),o=r(931),a=r(633);r(837)(o,c,Utils,Target,emit),a(n,c,Utils,Task,emit),emit('_complete',{_id:!0})})();",
     "isDeclarative": true,

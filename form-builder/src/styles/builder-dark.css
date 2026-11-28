@@ -1,0 +1,123 @@
+/*
+ * Dark companion to odk-tokens.css + builder.css.
+ *
+ * The generated theme-dark.css re-tints every PrimeVue `--p-*` token for dark.
+ * But the `--odk-*` aliases and `--builder-*` tokens point at FIXED scale steps
+ * (e.g. --odk-text-color: var(--p-surface-900)) or carry raw literals, so they
+ * do not invert on their own. This file remaps exactly those, under the same
+ * `:root[data-ff-theme="dark"]` selector (specificity 0,2,0) that keeps the
+ * generated overrides immune to the preview runtime's clobbering.
+ *
+ * Hand-authored (not generated): these are ODK/builder aliases, not PrimeVue
+ * tokens. Keep in step with the light values in odk-tokens.css / builder.css.
+ */
+
+:root[data-ff-theme='dark'] {
+  /* Text — flip the surface ramp so text reads light on dark. */
+  --odk-text-color: var(--p-surface-0);
+  --odk-inverted-text-color: var(--p-surface-900);
+  --odk-muted-text-color: var(--p-surface-400);
+  /* Was surface-500: 3.75:1 on this block's base background and 3.07:1 on
+   * the raised #1e293b panel bg — under the 4.5:1 AA floor on both, and the
+   * only step between it and surface-400 (this block's --odk-muted-text-
+   * color, which already clears both at ~6.96:1 / ~5.71:1) is surface-500
+   * itself. No room for a second, dimmer-but-still-passing tier, so both
+   * collapse onto surface-400 (mirrors the light-mode collapse onto
+   * surface-600 in builder.css — see the a11y remediation spec). */
+  --odk-light-muted-text-color: var(--p-surface-400);
+
+  /* Surfaces — dark elevation: canvas (backdrop) deepest, content mid, panels
+   * lightest so the palette/properties rails and the form paper read elevated. */
+  --odk-base-background-color: var(--p-surface-900);
+  --odk-light-background-color: var(--p-surface-800);
+  --odk-muted-background-color: var(--p-surface-950);
+  --odk-inactive-background-color: var(--p-surface-700);
+  --odk-border-color: var(--p-surface-700);
+
+  /* Primary — the accent reads better one step lighter on dark. */
+  --odk-primary-text-color: var(--p-primary-400);
+  --odk-primary-border-color: var(--p-primary-400);
+  --odk-primary-light-background-color: color-mix(in srgb, var(--p-primary-500), transparent 82%);
+  --odk-primary-lighter-background-color: color-mix(in srgb, var(--p-primary-500), transparent 88%);
+
+  /* Status — lighter text, translucent-dark backgrounds (the *-50 tints would
+   * otherwise glare on dark). */
+  --odk-error-text-color: var(--p-red-400);
+  --odk-error-background-color: color-mix(in srgb, var(--p-red-500), transparent 85%);
+  --odk-warning-text-color: var(--p-yellow-400);
+  --odk-warning-background-color: color-mix(in srgb, var(--p-yellow-500), transparent 85%);
+  --odk-success-text-color: var(--p-green-400);
+  --odk-success-background-color: color-mix(in srgb, var(--p-green-500), transparent 85%);
+
+  /* Overlay chrome — the brand-tinted scrim/shadow literals go neutral-dark. */
+  --builder-scrim-bg: rgba(0, 0, 0, 0.6);
+  --builder-drawer-shadow: 4px 0 16px rgba(0, 0, 0, 0.5);
+  --builder-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+
+  /* Question-category accents — brighten the solids one step, replace the light
+   * *-50 tint backgrounds with translucent-dark equivalents. */
+  --builder-cat-input: var(--p-sky-400);
+  --builder-cat-input-tint: color-mix(in srgb, var(--p-sky-500), transparent 85%);
+  --builder-cat-select: var(--p-violet-400);
+  --builder-cat-select-tint: color-mix(in srgb, var(--p-violet-500), transparent 85%);
+  --builder-cat-datetime: var(--p-teal-400);
+  --builder-cat-datetime-tint: color-mix(in srgb, var(--p-teal-500), transparent 85%);
+  --builder-cat-media: var(--p-rose-400);
+  --builder-cat-media-tint: color-mix(in srgb, var(--p-rose-500), transparent 85%);
+  --builder-cat-location: var(--p-green-400);
+  --builder-cat-location-tint: color-mix(in srgb, var(--p-green-500), transparent 85%);
+  --builder-cat-display: var(--p-slate-400);
+  --builder-cat-display-tint: color-mix(in srgb, var(--p-slate-500), transparent 85%);
+  --builder-cat-structure: var(--p-primary-400);
+  --builder-cat-structure-tint: color-mix(in srgb, var(--p-primary-500), transparent 85%);
+  --builder-cat-meta: var(--p-gray-400);
+  --builder-cat-meta-tint: color-mix(in srgb, var(--p-gray-500), transparent 85%);
+
+  /*
+   * Live-preview (web-forms) readability. web-forms renders each question inside
+   * PrimeVue Card/Panel/Select/… whose text-colour tokens reference the content/
+   * text colour scheme-agnostically (no Aura dark block, so the generator emits
+   * none). With darkModeSelector:false they don't track the dark --p-content-color
+   * override, so card/panel/option text renders dark-on-dark. Remap the ones the
+   * preview uses to the ODK text tokens (light in dark). Harmless for the chrome —
+   * its PrimeVue widgets want light text in dark too. Verified in-browser.
+   */
+  --p-card-color: var(--odk-text-color);
+  --p-card-subtitle-color: var(--odk-muted-text-color);
+  --p-panel-color: var(--odk-text-color);
+  --p-panel-title-color: var(--odk-text-color);
+  --p-fieldset-color: var(--odk-text-color);
+  --p-fieldset-legend-color: var(--odk-text-color);
+  --p-select-color: var(--odk-text-color);
+  --p-select-option-color: var(--odk-text-color);
+  --p-select-option-group-color: var(--odk-muted-text-color);
+  --p-multiselect-color: var(--odk-text-color);
+  --p-multiselect-option-color: var(--odk-text-color);
+  --p-listbox-color: var(--odk-text-color);
+  --p-listbox-option-color: var(--odk-text-color);
+  --p-inputtext-color: var(--odk-text-color);
+  --p-textarea-color: var(--odk-text-color);
+  --p-datepicker-date-color: var(--odk-text-color);
+  --p-datepicker-header-color: var(--odk-text-color);
+
+  /*
+   * Dialog/drawer text runs through --p-overlay-modal-color → --p-text-color,
+   * a chain the preview runtime can leave pointing at light-scheme values
+   * (observed once, 2026-07-16: a dialog title rendered slate-950 on slate-900
+   * after live theme/contrast switching — unreproducible since). Pinning the
+   * two overlay component tokens to the ODK text token takes the whole chain
+   * out of the runtime-injected layer, same defence as the block above.
+   */
+  --p-dialog-color: var(--odk-text-color);
+  --p-drawer-color: var(--odk-text-color);
+}
+
+/*
+ * web-forms' own header elements (the repeat/group panel title and its "n" badge)
+ * inherit colour from the PrimeVue panel header rather than a --p-* token, and the
+ * header path stays dark. Force the ODK text token on the web-forms label chrome.
+ */
+:root[data-ff-theme='dark'] .odk-form .panel-title,
+:root[data-ff-theme='dark'] .odk-form .label-number {
+  color: var(--odk-text-color);
+}

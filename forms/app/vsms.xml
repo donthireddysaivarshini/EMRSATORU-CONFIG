@@ -276,83 +276,97 @@
           <item_89_score/>
           <band_1_item_count/>
           <band_1_yes_count/>
+          <band_1_half_count/>
           <band_1_no_count/>
           <band_1_not_assessed/>
           <band_1_multiplier/>
           <band_1_score/>
           <band_2_item_count/>
           <band_2_yes_count/>
+          <band_2_half_count/>
           <band_2_no_count/>
           <band_2_not_assessed/>
           <band_2_multiplier/>
           <band_2_score/>
           <band_3_item_count/>
           <band_3_yes_count/>
+          <band_3_half_count/>
           <band_3_no_count/>
           <band_3_not_assessed/>
           <band_3_multiplier/>
           <band_3_score/>
           <band_4_item_count/>
           <band_4_yes_count/>
+          <band_4_half_count/>
           <band_4_no_count/>
           <band_4_not_assessed/>
           <band_4_multiplier/>
           <band_4_score/>
           <band_5_item_count/>
           <band_5_yes_count/>
+          <band_5_half_count/>
           <band_5_no_count/>
           <band_5_not_assessed/>
           <band_5_multiplier/>
           <band_5_score/>
           <band_6_item_count/>
           <band_6_yes_count/>
+          <band_6_half_count/>
           <band_6_no_count/>
           <band_6_not_assessed/>
           <band_6_multiplier/>
           <band_6_score/>
           <band_7_item_count/>
           <band_7_yes_count/>
+          <band_7_half_count/>
           <band_7_no_count/>
           <band_7_not_assessed/>
           <band_7_multiplier/>
           <band_7_score/>
           <band_8_item_count/>
           <band_8_yes_count/>
+          <band_8_half_count/>
           <band_8_no_count/>
           <band_8_not_assessed/>
           <band_8_multiplier/>
           <band_8_score/>
           <band_9_item_count/>
           <band_9_yes_count/>
+          <band_9_half_count/>
           <band_9_no_count/>
           <band_9_not_assessed/>
           <band_9_multiplier/>
           <band_9_score/>
           <band_10_item_count/>
           <band_10_yes_count/>
+          <band_10_half_count/>
           <band_10_no_count/>
           <band_10_not_assessed/>
           <band_10_multiplier/>
           <band_10_score/>
           <band_11_item_count/>
           <band_11_yes_count/>
+          <band_11_half_count/>
           <band_11_no_count/>
           <band_11_not_assessed/>
           <band_11_multiplier/>
           <band_11_score/>
           <band_12_item_count/>
           <band_12_yes_count/>
+          <band_12_half_count/>
           <band_12_no_count/>
           <band_12_not_assessed/>
           <band_12_multiplier/>
           <band_12_score/>
           <band_13_item_count/>
           <band_13_yes_count/>
+          <band_13_half_count/>
           <band_13_no_count/>
           <band_13_not_assessed/>
           <band_13_multiplier/>
           <band_13_score/>
           <total_yes_items/>
+          <total_half_items/>
           <total_no_items/>
           <total_not_assessed_items/>
           <raw_score/>
@@ -477,6 +491,10 @@
             <label>Yes</label>
           </item>
           <item>
+            <name>half</name>
+            <label>0.5 - Can do it if given the opportunity</label>
+          </item>
+          <item>
             <name>no</name>
             <label>No</label>
           </item>
@@ -502,11 +520,9 @@
       <!-- Standardized Patient Details & Identification -->
       <bind nodeset="/data/inputs/contact/cr_no" type="string"/>
       <bind nodeset="/data/g_patient/conducted_for" type="string" required="true()"/>
-      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="../conducted_for = 'patient' or ../conducted_for = 'attendant'" required="../conducted_for = 'patient' or ../conducted_for = 'attendant'"/>
-      <setvalue ref="/data/g_patient/patient_name_confirm" value=" /data/inputs/contact/name " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="../conducted_for = 'patient' or ../conducted_for = 'attendant'" required="../conducted_for = 'patient' or ../conducted_for = 'attendant'" calculate="if(. = '', /data/inputs/contact/name, .)"/>
       
-      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="../conducted_for = 'patient'" required="../conducted_for = 'patient'"/>
-      <setvalue ref="/data/g_patient/patient_cr_confirm" value=" /data/inputs/contact/cr_no " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="../conducted_for = 'patient'" required="../conducted_for = 'patient'" calculate="if(. = '', /data/inputs/contact/cr_no, .)"/>
 
       <bind nodeset="/data/g_patient/attendant_name" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'"/>
       <bind nodeset="/data/g_patient/attendant_relation" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'"/>
@@ -518,18 +534,16 @@
       <bind nodeset="/data/g_patient/assessment_date" type="date" required="true()" calculate="if(. = '', today(), .)" constraint=". &lt;= today()" jr:constraintMsg="Date of assessment cannot be in the future."/>
       
       <!-- Optional Age: retrieved from contact, editable, optional -->
-      <bind nodeset="/data/g_patient/patient_age" type="int" required="false()"/>
-      <setvalue ref="/data/g_patient/patient_age" value=" /data/inputs/contact/age " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_age" type="int" required="false()" calculate="if(. = '', /data/inputs/contact/age, .)"/>
 
       <!-- Administered By / Clinical Staff Name -->
-      <bind nodeset="/data/g_patient/administered_by" type="string" required="true()"/>
-      <setvalue ref="/data/g_patient/administered_by" value=" /data/inputs/user/name " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/administered_by" type="string" required="true()" calculate="if(. = '', /data/inputs/user/name, .)"/>
 
       <!-- Backward Compatibility & Sync for date_target -->
       <bind nodeset="/data/g_child/assessment_date" type="date" calculate="/data/g_patient/assessment_date"/>
 
       <!-- Safe DOB calculation to protect CA and DQ/SQ scoring -->
-      <bind nodeset="/data/g_child/child_dob" type="date" calculate="if(/data/inputs/contact/date_of_birth != '', /data/inputs/contact/date_of_birth, if(/data/g_patient/patient_age != '', date(decimal-date-time(today()) - (/data/g_patient/patient_age * 365.25)), ''))"/>
+      <bind nodeset="/data/g_child/child_dob" type="date" required="true()" constraint=". &lt;=  /data/g_child/assessment_date  and  /data/g_child/assessment_date  - . &lt;= 5479" jr:constraintMsg="Date of birth must be on or before the assessment date, and the child must be 15 years or younger on that date."/>
 
       <!-- Start Timestamp Trigger -->
       <bind nodeset="/data/g_timing_start/action_start" type="string" required="true()"/>
@@ -662,177 +676,177 @@
       <bind nodeset="/data/g_y12_15/item_87" type="string" required="true()"/>
       <bind nodeset="/data/g_y12_15/item_88" type="string" required="true()"/>
       <bind nodeset="/data/g_y12_15/item_89" type="string" required="true()"/>
-      <bind nodeset="/data/item_1_score" type="string" calculate="if( /data/g_y0_1/item_1  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_2_score" type="string" calculate="if( /data/g_y0_1/item_2  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_3_score" type="string" calculate="if( /data/g_y0_1/item_3  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_4_score" type="string" calculate="if( /data/g_y0_1/item_4  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_5_score" type="string" calculate="if( /data/g_y0_1/item_5  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_6_score" type="string" calculate="if( /data/g_y0_1/item_6  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_7_score" type="string" calculate="if( /data/g_y0_1/item_7  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_8_score" type="string" calculate="if( /data/g_y0_1/item_8  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_9_score" type="string" calculate="if( /data/g_y0_1/item_9  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_10_score" type="string" calculate="if( /data/g_y0_1/item_10  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_11_score" type="string" calculate="if( /data/g_y0_1/item_11  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_12_score" type="string" calculate="if( /data/g_y0_1/item_12  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_13_score" type="string" calculate="if( /data/g_y0_1/item_13  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_14_score" type="string" calculate="if( /data/g_y0_1/item_14  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_15_score" type="string" calculate="if( /data/g_y0_1/item_15  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_16_score" type="string" calculate="if( /data/g_y0_1/item_16  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_17_score" type="string" calculate="if( /data/g_y0_1/item_17  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_18_score" type="string" calculate="if( /data/g_y1_2/item_18  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_19_score" type="string" calculate="if( /data/g_y1_2/item_19  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_20_score" type="string" calculate="if( /data/g_y1_2/item_20  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_21_score" type="string" calculate="if( /data/g_y1_2/item_21  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_22_score" type="string" calculate="if( /data/g_y1_2/item_22  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_23_score" type="string" calculate="if( /data/g_y1_2/item_23  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_24_score" type="string" calculate="if( /data/g_y1_2/item_24  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_25_score" type="string" calculate="if( /data/g_y1_2/item_25  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_26_score" type="string" calculate="if( /data/g_y1_2/item_26  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_27_score" type="string" calculate="if( /data/g_y1_2/item_27  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_28_score" type="string" calculate="if( /data/g_y1_2/item_28  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_29_score" type="string" calculate="if( /data/g_y1_2/item_29  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_30_score" type="string" calculate="if( /data/g_y1_2/item_30  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_31_score" type="string" calculate="if( /data/g_y1_2/item_31  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_32_score" type="string" calculate="if( /data/g_y1_2/item_32  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_33_score" type="string" calculate="if( /data/g_y1_2/item_33  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_34_score" type="string" calculate="if( /data/g_y1_2/item_34  = 'yes', 0.7, 0)"/>
-      <bind nodeset="/data/item_35_score" type="string" calculate="if( /data/g_y2_3/item_35  = 'yes', 1.2, 0)"/>
-      <bind nodeset="/data/item_36_score" type="string" calculate="if( /data/g_y2_3/item_36  = 'yes', 1.2, 0)"/>
-      <bind nodeset="/data/item_37_score" type="string" calculate="if( /data/g_y2_3/item_37  = 'yes', 1.2, 0)"/>
-      <bind nodeset="/data/item_38_score" type="string" calculate="if( /data/g_y2_3/item_38  = 'yes', 1.2, 0)"/>
-      <bind nodeset="/data/item_39_score" type="string" calculate="if( /data/g_y2_3/item_39  = 'yes', 1.2, 0)"/>
-      <bind nodeset="/data/item_40_score" type="string" calculate="if( /data/g_y2_3/item_40  = 'yes', 1.2, 0)"/>
-      <bind nodeset="/data/item_41_score" type="string" calculate="if( /data/g_y2_3/item_41  = 'yes', 1.2, 0)"/>
-      <bind nodeset="/data/item_42_score" type="string" calculate="if( /data/g_y2_3/item_42  = 'yes', 1.2, 0)"/>
-      <bind nodeset="/data/item_43_score" type="string" calculate="if( /data/g_y2_3/item_43  = 'yes', 1.2, 0)"/>
-      <bind nodeset="/data/item_44_score" type="string" calculate="if( /data/g_y2_3/item_44  = 'yes', 1.2, 0)"/>
-      <bind nodeset="/data/item_45_score" type="string" calculate="if( /data/g_y3_4/item_45  = 'yes', 2.0, 0)"/>
-      <bind nodeset="/data/item_46_score" type="string" calculate="if( /data/g_y3_4/item_46  = 'yes', 2.0, 0)"/>
-      <bind nodeset="/data/item_47_score" type="string" calculate="if( /data/g_y3_4/item_47  = 'yes', 2.0, 0)"/>
-      <bind nodeset="/data/item_48_score" type="string" calculate="if( /data/g_y3_4/item_48  = 'yes', 2.0, 0)"/>
-      <bind nodeset="/data/item_49_score" type="string" calculate="if( /data/g_y3_4/item_49  = 'yes', 2.0, 0)"/>
-      <bind nodeset="/data/item_50_score" type="string" calculate="if( /data/g_y3_4/item_50  = 'yes', 2.0, 0)"/>
-      <bind nodeset="/data/item_51_score" type="string" calculate="if( /data/g_y4_5/item_51  = 'yes', 2.0, 0)"/>
-      <bind nodeset="/data/item_52_score" type="string" calculate="if( /data/g_y4_5/item_52  = 'yes', 2.0, 0)"/>
-      <bind nodeset="/data/item_53_score" type="string" calculate="if( /data/g_y4_5/item_53  = 'yes', 2.0, 0)"/>
-      <bind nodeset="/data/item_54_score" type="string" calculate="if( /data/g_y4_5/item_54  = 'yes', 2.0, 0)"/>
-      <bind nodeset="/data/item_55_score" type="string" calculate="if( /data/g_y4_5/item_55  = 'yes', 2.0, 0)"/>
-      <bind nodeset="/data/item_56_score" type="string" calculate="if( /data/g_y4_5/item_56  = 'yes', 2.0, 0)"/>
-      <bind nodeset="/data/item_57_score" type="string" calculate="if( /data/g_y5_6/item_57  = 'yes', 2.4, 0)"/>
-      <bind nodeset="/data/item_58_score" type="string" calculate="if( /data/g_y5_6/item_58  = 'yes', 2.4, 0)"/>
-      <bind nodeset="/data/item_59_score" type="string" calculate="if( /data/g_y5_6/item_59  = 'yes', 2.4, 0)"/>
-      <bind nodeset="/data/item_60_score" type="string" calculate="if( /data/g_y5_6/item_60  = 'yes', 2.4, 0)"/>
-      <bind nodeset="/data/item_61_score" type="string" calculate="if( /data/g_y5_6/item_61  = 'yes', 2.4, 0)"/>
-      <bind nodeset="/data/item_62_score" type="string" calculate="if( /data/g_y6_7/item_62  = 'yes', 3.0, 0)"/>
-      <bind nodeset="/data/item_63_score" type="string" calculate="if( /data/g_y6_7/item_63  = 'yes', 3.0, 0)"/>
-      <bind nodeset="/data/item_64_score" type="string" calculate="if( /data/g_y6_7/item_64  = 'yes', 3.0, 0)"/>
-      <bind nodeset="/data/item_65_score" type="string" calculate="if( /data/g_y6_7/item_65  = 'yes', 3.0, 0)"/>
-      <bind nodeset="/data/item_66_score" type="string" calculate="if( /data/g_y7_8/item_66  = 'yes', 2.4, 0)"/>
-      <bind nodeset="/data/item_67_score" type="string" calculate="if( /data/g_y7_8/item_67  = 'yes', 2.4, 0)"/>
-      <bind nodeset="/data/item_68_score" type="string" calculate="if( /data/g_y7_8/item_68  = 'yes', 2.4, 0)"/>
-      <bind nodeset="/data/item_69_score" type="string" calculate="if( /data/g_y7_8/item_69  = 'yes', 2.4, 0)"/>
-      <bind nodeset="/data/item_70_score" type="string" calculate="if( /data/g_y7_8/item_70  = 'yes', 2.4, 0)"/>
-      <bind nodeset="/data/item_71_score" type="string" calculate="if( /data/g_y8_9/item_71  = 'yes', 3.0, 0)"/>
-      <bind nodeset="/data/item_72_score" type="string" calculate="if( /data/g_y8_9/item_72  = 'yes', 3.0, 0)"/>
-      <bind nodeset="/data/item_73_score" type="string" calculate="if( /data/g_y8_9/item_73  = 'yes', 3.0, 0)"/>
-      <bind nodeset="/data/item_74_score" type="string" calculate="if( /data/g_y8_9/item_74  = 'yes', 3.0, 0)"/>
-      <bind nodeset="/data/item_75_score" type="string" calculate="if( /data/g_y9_10/item_75  = 'yes', 4.0, 0)"/>
-      <bind nodeset="/data/item_76_score" type="string" calculate="if( /data/g_y9_10/item_76  = 'yes', 4.0, 0)"/>
-      <bind nodeset="/data/item_77_score" type="string" calculate="if( /data/g_y9_10/item_77  = 'yes', 4.0, 0)"/>
-      <bind nodeset="/data/item_78_score" type="string" calculate="if( /data/g_y10_11/item_78  = 'yes', 3.0, 0)"/>
-      <bind nodeset="/data/item_79_score" type="string" calculate="if( /data/g_y10_11/item_79  = 'yes', 3.0, 0)"/>
-      <bind nodeset="/data/item_80_score" type="string" calculate="if( /data/g_y10_11/item_80  = 'yes', 3.0, 0)"/>
-      <bind nodeset="/data/item_81_score" type="string" calculate="if( /data/g_y10_11/item_81  = 'yes', 3.0, 0)"/>
-      <bind nodeset="/data/item_82_score" type="string" calculate="if( /data/g_y11_12/item_82  = 'yes', 4.0, 0)"/>
-      <bind nodeset="/data/item_83_score" type="string" calculate="if( /data/g_y11_12/item_83  = 'yes', 4.0, 0)"/>
-      <bind nodeset="/data/item_84_score" type="string" calculate="if( /data/g_y11_12/item_84  = 'yes', 4.0, 0)"/>
-      <bind nodeset="/data/item_85_score" type="string" calculate="if( /data/g_y12_15/item_85  = 'yes', 2.5, 0)"/>
-      <bind nodeset="/data/item_86_score" type="string" calculate="if( /data/g_y12_15/item_86  = 'yes', 2.5, 0)"/>
-      <bind nodeset="/data/item_87_score" type="string" calculate="if( /data/g_y12_15/item_87  = 'yes', 2.5, 0)"/>
-      <bind nodeset="/data/item_88_score" type="string" calculate="if( /data/g_y12_15/item_88  = 'yes', 2.5, 0)"/>
-      <bind nodeset="/data/item_89_score" type="string" calculate="if( /data/g_y12_15/item_89  = 'yes', 2.5, 0)"/>
+      <bind nodeset="/data/item_1_score" type="string" calculate="if( /data/g_y0_1/item_1  = 'yes', 0.7, if( /data/g_y0_1/item_1  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_2_score" type="string" calculate="if( /data/g_y0_1/item_2  = 'yes', 0.7, if( /data/g_y0_1/item_2  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_3_score" type="string" calculate="if( /data/g_y0_1/item_3  = 'yes', 0.7, if( /data/g_y0_1/item_3  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_4_score" type="string" calculate="if( /data/g_y0_1/item_4  = 'yes', 0.7, if( /data/g_y0_1/item_4  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_5_score" type="string" calculate="if( /data/g_y0_1/item_5  = 'yes', 0.7, if( /data/g_y0_1/item_5  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_6_score" type="string" calculate="if( /data/g_y0_1/item_6  = 'yes', 0.7, if( /data/g_y0_1/item_6  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_7_score" type="string" calculate="if( /data/g_y0_1/item_7  = 'yes', 0.7, if( /data/g_y0_1/item_7  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_8_score" type="string" calculate="if( /data/g_y0_1/item_8  = 'yes', 0.7, if( /data/g_y0_1/item_8  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_9_score" type="string" calculate="if( /data/g_y0_1/item_9  = 'yes', 0.7, if( /data/g_y0_1/item_9  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_10_score" type="string" calculate="if( /data/g_y0_1/item_10  = 'yes', 0.7, if( /data/g_y0_1/item_10  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_11_score" type="string" calculate="if( /data/g_y0_1/item_11  = 'yes', 0.7, if( /data/g_y0_1/item_11  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_12_score" type="string" calculate="if( /data/g_y0_1/item_12  = 'yes', 0.7, if( /data/g_y0_1/item_12  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_13_score" type="string" calculate="if( /data/g_y0_1/item_13  = 'yes', 0.7, if( /data/g_y0_1/item_13  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_14_score" type="string" calculate="if( /data/g_y0_1/item_14  = 'yes', 0.7, if( /data/g_y0_1/item_14  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_15_score" type="string" calculate="if( /data/g_y0_1/item_15  = 'yes', 0.7, if( /data/g_y0_1/item_15  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_16_score" type="string" calculate="if( /data/g_y0_1/item_16  = 'yes', 0.7, if( /data/g_y0_1/item_16  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_17_score" type="string" calculate="if( /data/g_y0_1/item_17  = 'yes', 0.7, if( /data/g_y0_1/item_17  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_18_score" type="string" calculate="if( /data/g_y1_2/item_18  = 'yes', 0.7, if( /data/g_y1_2/item_18  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_19_score" type="string" calculate="if( /data/g_y1_2/item_19  = 'yes', 0.7, if( /data/g_y1_2/item_19  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_20_score" type="string" calculate="if( /data/g_y1_2/item_20  = 'yes', 0.7, if( /data/g_y1_2/item_20  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_21_score" type="string" calculate="if( /data/g_y1_2/item_21  = 'yes', 0.7, if( /data/g_y1_2/item_21  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_22_score" type="string" calculate="if( /data/g_y1_2/item_22  = 'yes', 0.7, if( /data/g_y1_2/item_22  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_23_score" type="string" calculate="if( /data/g_y1_2/item_23  = 'yes', 0.7, if( /data/g_y1_2/item_23  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_24_score" type="string" calculate="if( /data/g_y1_2/item_24  = 'yes', 0.7, if( /data/g_y1_2/item_24  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_25_score" type="string" calculate="if( /data/g_y1_2/item_25  = 'yes', 0.7, if( /data/g_y1_2/item_25  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_26_score" type="string" calculate="if( /data/g_y1_2/item_26  = 'yes', 0.7, if( /data/g_y1_2/item_26  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_27_score" type="string" calculate="if( /data/g_y1_2/item_27  = 'yes', 0.7, if( /data/g_y1_2/item_27  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_28_score" type="string" calculate="if( /data/g_y1_2/item_28  = 'yes', 0.7, if( /data/g_y1_2/item_28  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_29_score" type="string" calculate="if( /data/g_y1_2/item_29  = 'yes', 0.7, if( /data/g_y1_2/item_29  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_30_score" type="string" calculate="if( /data/g_y1_2/item_30  = 'yes', 0.7, if( /data/g_y1_2/item_30  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_31_score" type="string" calculate="if( /data/g_y1_2/item_31  = 'yes', 0.7, if( /data/g_y1_2/item_31  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_32_score" type="string" calculate="if( /data/g_y1_2/item_32  = 'yes', 0.7, if( /data/g_y1_2/item_32  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_33_score" type="string" calculate="if( /data/g_y1_2/item_33  = 'yes', 0.7, if( /data/g_y1_2/item_33  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_34_score" type="string" calculate="if( /data/g_y1_2/item_34  = 'yes', 0.7, if( /data/g_y1_2/item_34  = 'half', 0.7 div 2, 0))"/>
+      <bind nodeset="/data/item_35_score" type="string" calculate="if( /data/g_y2_3/item_35  = 'yes', 1.2, if( /data/g_y2_3/item_35  = 'half', 1.2 div 2, 0))"/>
+      <bind nodeset="/data/item_36_score" type="string" calculate="if( /data/g_y2_3/item_36  = 'yes', 1.2, if( /data/g_y2_3/item_36  = 'half', 1.2 div 2, 0))"/>
+      <bind nodeset="/data/item_37_score" type="string" calculate="if( /data/g_y2_3/item_37  = 'yes', 1.2, if( /data/g_y2_3/item_37  = 'half', 1.2 div 2, 0))"/>
+      <bind nodeset="/data/item_38_score" type="string" calculate="if( /data/g_y2_3/item_38  = 'yes', 1.2, if( /data/g_y2_3/item_38  = 'half', 1.2 div 2, 0))"/>
+      <bind nodeset="/data/item_39_score" type="string" calculate="if( /data/g_y2_3/item_39  = 'yes', 1.2, if( /data/g_y2_3/item_39  = 'half', 1.2 div 2, 0))"/>
+      <bind nodeset="/data/item_40_score" type="string" calculate="if( /data/g_y2_3/item_40  = 'yes', 1.2, if( /data/g_y2_3/item_40  = 'half', 1.2 div 2, 0))"/>
+      <bind nodeset="/data/item_41_score" type="string" calculate="if( /data/g_y2_3/item_41  = 'yes', 1.2, if( /data/g_y2_3/item_41  = 'half', 1.2 div 2, 0))"/>
+      <bind nodeset="/data/item_42_score" type="string" calculate="if( /data/g_y2_3/item_42  = 'yes', 1.2, if( /data/g_y2_3/item_42  = 'half', 1.2 div 2, 0))"/>
+      <bind nodeset="/data/item_43_score" type="string" calculate="if( /data/g_y2_3/item_43  = 'yes', 1.2, if( /data/g_y2_3/item_43  = 'half', 1.2 div 2, 0))"/>
+      <bind nodeset="/data/item_44_score" type="string" calculate="if( /data/g_y2_3/item_44  = 'yes', 1.2, if( /data/g_y2_3/item_44  = 'half', 1.2 div 2, 0))"/>
+      <bind nodeset="/data/item_45_score" type="string" calculate="if( /data/g_y3_4/item_45  = 'yes', 2.0, if( /data/g_y3_4/item_45  = 'half', 2.0 div 2, 0))"/>
+      <bind nodeset="/data/item_46_score" type="string" calculate="if( /data/g_y3_4/item_46  = 'yes', 2.0, if( /data/g_y3_4/item_46  = 'half', 2.0 div 2, 0))"/>
+      <bind nodeset="/data/item_47_score" type="string" calculate="if( /data/g_y3_4/item_47  = 'yes', 2.0, if( /data/g_y3_4/item_47  = 'half', 2.0 div 2, 0))"/>
+      <bind nodeset="/data/item_48_score" type="string" calculate="if( /data/g_y3_4/item_48  = 'yes', 2.0, if( /data/g_y3_4/item_48  = 'half', 2.0 div 2, 0))"/>
+      <bind nodeset="/data/item_49_score" type="string" calculate="if( /data/g_y3_4/item_49  = 'yes', 2.0, if( /data/g_y3_4/item_49  = 'half', 2.0 div 2, 0))"/>
+      <bind nodeset="/data/item_50_score" type="string" calculate="if( /data/g_y3_4/item_50  = 'yes', 2.0, if( /data/g_y3_4/item_50  = 'half', 2.0 div 2, 0))"/>
+      <bind nodeset="/data/item_51_score" type="string" calculate="if( /data/g_y4_5/item_51  = 'yes', 2.0, if( /data/g_y4_5/item_51  = 'half', 2.0 div 2, 0))"/>
+      <bind nodeset="/data/item_52_score" type="string" calculate="if( /data/g_y4_5/item_52  = 'yes', 2.0, if( /data/g_y4_5/item_52  = 'half', 2.0 div 2, 0))"/>
+      <bind nodeset="/data/item_53_score" type="string" calculate="if( /data/g_y4_5/item_53  = 'yes', 2.0, if( /data/g_y4_5/item_53  = 'half', 2.0 div 2, 0))"/>
+      <bind nodeset="/data/item_54_score" type="string" calculate="if( /data/g_y4_5/item_54  = 'yes', 2.0, if( /data/g_y4_5/item_54  = 'half', 2.0 div 2, 0))"/>
+      <bind nodeset="/data/item_55_score" type="string" calculate="if( /data/g_y4_5/item_55  = 'yes', 2.0, if( /data/g_y4_5/item_55  = 'half', 2.0 div 2, 0))"/>
+      <bind nodeset="/data/item_56_score" type="string" calculate="if( /data/g_y4_5/item_56  = 'yes', 2.0, if( /data/g_y4_5/item_56  = 'half', 2.0 div 2, 0))"/>
+      <bind nodeset="/data/item_57_score" type="string" calculate="if( /data/g_y5_6/item_57  = 'yes', 2.4, if( /data/g_y5_6/item_57  = 'half', 2.4 div 2, 0))"/>
+      <bind nodeset="/data/item_58_score" type="string" calculate="if( /data/g_y5_6/item_58  = 'yes', 2.4, if( /data/g_y5_6/item_58  = 'half', 2.4 div 2, 0))"/>
+      <bind nodeset="/data/item_59_score" type="string" calculate="if( /data/g_y5_6/item_59  = 'yes', 2.4, if( /data/g_y5_6/item_59  = 'half', 2.4 div 2, 0))"/>
+      <bind nodeset="/data/item_60_score" type="string" calculate="if( /data/g_y5_6/item_60  = 'yes', 2.4, if( /data/g_y5_6/item_60  = 'half', 2.4 div 2, 0))"/>
+      <bind nodeset="/data/item_61_score" type="string" calculate="if( /data/g_y5_6/item_61  = 'yes', 2.4, if( /data/g_y5_6/item_61  = 'half', 2.4 div 2, 0))"/>
+      <bind nodeset="/data/item_62_score" type="string" calculate="if( /data/g_y6_7/item_62  = 'yes', 3.0, if( /data/g_y6_7/item_62  = 'half', 3.0 div 2, 0))"/>
+      <bind nodeset="/data/item_63_score" type="string" calculate="if( /data/g_y6_7/item_63  = 'yes', 3.0, if( /data/g_y6_7/item_63  = 'half', 3.0 div 2, 0))"/>
+      <bind nodeset="/data/item_64_score" type="string" calculate="if( /data/g_y6_7/item_64  = 'yes', 3.0, if( /data/g_y6_7/item_64  = 'half', 3.0 div 2, 0))"/>
+      <bind nodeset="/data/item_65_score" type="string" calculate="if( /data/g_y6_7/item_65  = 'yes', 3.0, if( /data/g_y6_7/item_65  = 'half', 3.0 div 2, 0))"/>
+      <bind nodeset="/data/item_66_score" type="string" calculate="if( /data/g_y7_8/item_66  = 'yes', 2.4, if( /data/g_y7_8/item_66  = 'half', 2.4 div 2, 0))"/>
+      <bind nodeset="/data/item_67_score" type="string" calculate="if( /data/g_y7_8/item_67  = 'yes', 2.4, if( /data/g_y7_8/item_67  = 'half', 2.4 div 2, 0))"/>
+      <bind nodeset="/data/item_68_score" type="string" calculate="if( /data/g_y7_8/item_68  = 'yes', 2.4, if( /data/g_y7_8/item_68  = 'half', 2.4 div 2, 0))"/>
+      <bind nodeset="/data/item_69_score" type="string" calculate="if( /data/g_y7_8/item_69  = 'yes', 2.4, if( /data/g_y7_8/item_69  = 'half', 2.4 div 2, 0))"/>
+      <bind nodeset="/data/item_70_score" type="string" calculate="if( /data/g_y7_8/item_70  = 'yes', 2.4, if( /data/g_y7_8/item_70  = 'half', 2.4 div 2, 0))"/>
+      <bind nodeset="/data/item_71_score" type="string" calculate="if( /data/g_y8_9/item_71  = 'yes', 3.0, if( /data/g_y8_9/item_71  = 'half', 3.0 div 2, 0))"/>
+      <bind nodeset="/data/item_72_score" type="string" calculate="if( /data/g_y8_9/item_72  = 'yes', 3.0, if( /data/g_y8_9/item_72  = 'half', 3.0 div 2, 0))"/>
+      <bind nodeset="/data/item_73_score" type="string" calculate="if( /data/g_y8_9/item_73  = 'yes', 3.0, if( /data/g_y8_9/item_73  = 'half', 3.0 div 2, 0))"/>
+      <bind nodeset="/data/item_74_score" type="string" calculate="if( /data/g_y8_9/item_74  = 'yes', 3.0, if( /data/g_y8_9/item_74  = 'half', 3.0 div 2, 0))"/>
+      <bind nodeset="/data/item_75_score" type="string" calculate="if( /data/g_y9_10/item_75  = 'yes', 4.0, if( /data/g_y9_10/item_75  = 'half', 4.0 div 2, 0))"/>
+      <bind nodeset="/data/item_76_score" type="string" calculate="if( /data/g_y9_10/item_76  = 'yes', 4.0, if( /data/g_y9_10/item_76  = 'half', 4.0 div 2, 0))"/>
+      <bind nodeset="/data/item_77_score" type="string" calculate="if( /data/g_y9_10/item_77  = 'yes', 4.0, if( /data/g_y9_10/item_77  = 'half', 4.0 div 2, 0))"/>
+      <bind nodeset="/data/item_78_score" type="string" calculate="if( /data/g_y10_11/item_78  = 'yes', 3.0, if( /data/g_y10_11/item_78  = 'half', 3.0 div 2, 0))"/>
+      <bind nodeset="/data/item_79_score" type="string" calculate="if( /data/g_y10_11/item_79  = 'yes', 3.0, if( /data/g_y10_11/item_79  = 'half', 3.0 div 2, 0))"/>
+      <bind nodeset="/data/item_80_score" type="string" calculate="if( /data/g_y10_11/item_80  = 'yes', 3.0, if( /data/g_y10_11/item_80  = 'half', 3.0 div 2, 0))"/>
+      <bind nodeset="/data/item_81_score" type="string" calculate="if( /data/g_y10_11/item_81  = 'yes', 3.0, if( /data/g_y10_11/item_81  = 'half', 3.0 div 2, 0))"/>
+      <bind nodeset="/data/item_82_score" type="string" calculate="if( /data/g_y11_12/item_82  = 'yes', 4.0, if( /data/g_y11_12/item_82  = 'half', 4.0 div 2, 0))"/>
+      <bind nodeset="/data/item_83_score" type="string" calculate="if( /data/g_y11_12/item_83  = 'yes', 4.0, if( /data/g_y11_12/item_83  = 'half', 4.0 div 2, 0))"/>
+      <bind nodeset="/data/item_84_score" type="string" calculate="if( /data/g_y11_12/item_84  = 'yes', 4.0, if( /data/g_y11_12/item_84  = 'half', 4.0 div 2, 0))"/>
+      <bind nodeset="/data/item_85_score" type="string" calculate="if( /data/g_y12_15/item_85  = 'yes', 2.5, if( /data/g_y12_15/item_85  = 'half', 2.5 div 2, 0))"/>
+      <bind nodeset="/data/item_86_score" type="string" calculate="if( /data/g_y12_15/item_86  = 'yes', 2.5, if( /data/g_y12_15/item_86  = 'half', 2.5 div 2, 0))"/>
+      <bind nodeset="/data/item_87_score" type="string" calculate="if( /data/g_y12_15/item_87  = 'yes', 2.5, if( /data/g_y12_15/item_87  = 'half', 2.5 div 2, 0))"/>
+      <bind nodeset="/data/item_88_score" type="string" calculate="if( /data/g_y12_15/item_88  = 'yes', 2.5, if( /data/g_y12_15/item_88  = 'half', 2.5 div 2, 0))"/>
+      <bind nodeset="/data/item_89_score" type="string" calculate="if( /data/g_y12_15/item_89  = 'yes', 2.5, if( /data/g_y12_15/item_89  = 'half', 2.5 div 2, 0))"/>
       <bind nodeset="/data/band_1_item_count" type="string" calculate="17"/>
       <bind nodeset="/data/band_1_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1), if( /data/g_y0_1/item_1  = 'yes', 1, 0) + if( /data/g_y0_1/item_2  = 'yes', 1, 0) + if( /data/g_y0_1/item_3  = 'yes', 1, 0) + if( /data/g_y0_1/item_4  = 'yes', 1, 0) + if( /data/g_y0_1/item_5  = 'yes', 1, 0) + if( /data/g_y0_1/item_6  = 'yes', 1, 0) + if( /data/g_y0_1/item_7  = 'yes', 1, 0) + if( /data/g_y0_1/item_8  = 'yes', 1, 0) + if( /data/g_y0_1/item_9  = 'yes', 1, 0) + if( /data/g_y0_1/item_10  = 'yes', 1, 0) + if( /data/g_y0_1/item_11  = 'yes', 1, 0) + if( /data/g_y0_1/item_12  = 'yes', 1, 0) + if( /data/g_y0_1/item_13  = 'yes', 1, 0) + if( /data/g_y0_1/item_14  = 'yes', 1, 0) + if( /data/g_y0_1/item_15  = 'yes', 1, 0) + if( /data/g_y0_1/item_16  = 'yes', 1, 0) + if( /data/g_y0_1/item_17  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_1_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1), if( /data/g_y0_1/item_1  = 'no', 1, 0) + if( /data/g_y0_1/item_2  = 'no', 1, 0) + if( /data/g_y0_1/item_3  = 'no', 1, 0) + if( /data/g_y0_1/item_4  = 'no', 1, 0) + if( /data/g_y0_1/item_5  = 'no', 1, 0) + if( /data/g_y0_1/item_6  = 'no', 1, 0) + if( /data/g_y0_1/item_7  = 'no', 1, 0) + if( /data/g_y0_1/item_8  = 'no', 1, 0) + if( /data/g_y0_1/item_9  = 'no', 1, 0) + if( /data/g_y0_1/item_10  = 'no', 1, 0) + if( /data/g_y0_1/item_11  = 'no', 1, 0) + if( /data/g_y0_1/item_12  = 'no', 1, 0) + if( /data/g_y0_1/item_13  = 'no', 1, 0) + if( /data/g_y0_1/item_14  = 'no', 1, 0) + if( /data/g_y0_1/item_15  = 'no', 1, 0) + if( /data/g_y0_1/item_16  = 'no', 1, 0) + if( /data/g_y0_1/item_17  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_1_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1), if( /data/g_y0_1/item_1  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_2  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_3  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_4  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_5  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_6  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_7  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_8  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_9  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_10  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_11  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_12  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_13  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_14  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_15  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_16  = 'not_assessed', 1, 0) + if( /data/g_y0_1/item_17  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_1_multiplier" type="string" calculate="0.7"/>
-      <bind nodeset="/data/band_1_score" type="string" calculate="round( /data/band_1_yes_count  * 0.7 * 100) div 100"/>
+      <bind nodeset="/data/band_1_score" type="string" calculate="round(( /data/band_1_yes_count  + 0.5 *  /data/band_1_half_count ) * 0.7 * 100) div 100"/>
       <bind nodeset="/data/band_2_item_count" type="string" calculate="17"/>
       <bind nodeset="/data/band_2_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2), if( /data/g_y1_2/item_18  = 'yes', 1, 0) + if( /data/g_y1_2/item_19  = 'yes', 1, 0) + if( /data/g_y1_2/item_20  = 'yes', 1, 0) + if( /data/g_y1_2/item_21  = 'yes', 1, 0) + if( /data/g_y1_2/item_22  = 'yes', 1, 0) + if( /data/g_y1_2/item_23  = 'yes', 1, 0) + if( /data/g_y1_2/item_24  = 'yes', 1, 0) + if( /data/g_y1_2/item_25  = 'yes', 1, 0) + if( /data/g_y1_2/item_26  = 'yes', 1, 0) + if( /data/g_y1_2/item_27  = 'yes', 1, 0) + if( /data/g_y1_2/item_28  = 'yes', 1, 0) + if( /data/g_y1_2/item_29  = 'yes', 1, 0) + if( /data/g_y1_2/item_30  = 'yes', 1, 0) + if( /data/g_y1_2/item_31  = 'yes', 1, 0) + if( /data/g_y1_2/item_32  = 'yes', 1, 0) + if( /data/g_y1_2/item_33  = 'yes', 1, 0) + if( /data/g_y1_2/item_34  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_2_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2), if( /data/g_y1_2/item_18  = 'no', 1, 0) + if( /data/g_y1_2/item_19  = 'no', 1, 0) + if( /data/g_y1_2/item_20  = 'no', 1, 0) + if( /data/g_y1_2/item_21  = 'no', 1, 0) + if( /data/g_y1_2/item_22  = 'no', 1, 0) + if( /data/g_y1_2/item_23  = 'no', 1, 0) + if( /data/g_y1_2/item_24  = 'no', 1, 0) + if( /data/g_y1_2/item_25  = 'no', 1, 0) + if( /data/g_y1_2/item_26  = 'no', 1, 0) + if( /data/g_y1_2/item_27  = 'no', 1, 0) + if( /data/g_y1_2/item_28  = 'no', 1, 0) + if( /data/g_y1_2/item_29  = 'no', 1, 0) + if( /data/g_y1_2/item_30  = 'no', 1, 0) + if( /data/g_y1_2/item_31  = 'no', 1, 0) + if( /data/g_y1_2/item_32  = 'no', 1, 0) + if( /data/g_y1_2/item_33  = 'no', 1, 0) + if( /data/g_y1_2/item_34  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_2_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2), if( /data/g_y1_2/item_18  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_19  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_20  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_21  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_22  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_23  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_24  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_25  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_26  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_27  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_28  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_29  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_30  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_31  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_32  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_33  = 'not_assessed', 1, 0) + if( /data/g_y1_2/item_34  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_2_multiplier" type="string" calculate="0.7"/>
-      <bind nodeset="/data/band_2_score" type="string" calculate="round( /data/band_2_yes_count  * 0.7 * 100) div 100"/>
+      <bind nodeset="/data/band_2_score" type="string" calculate="round(( /data/band_2_yes_count  + 0.5 *  /data/band_2_half_count ) * 0.7 * 100) div 100"/>
       <bind nodeset="/data/band_3_item_count" type="string" calculate="10"/>
       <bind nodeset="/data/band_3_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3), if( /data/g_y2_3/item_35  = 'yes', 1, 0) + if( /data/g_y2_3/item_36  = 'yes', 1, 0) + if( /data/g_y2_3/item_37  = 'yes', 1, 0) + if( /data/g_y2_3/item_38  = 'yes', 1, 0) + if( /data/g_y2_3/item_39  = 'yes', 1, 0) + if( /data/g_y2_3/item_40  = 'yes', 1, 0) + if( /data/g_y2_3/item_41  = 'yes', 1, 0) + if( /data/g_y2_3/item_42  = 'yes', 1, 0) + if( /data/g_y2_3/item_43  = 'yes', 1, 0) + if( /data/g_y2_3/item_44  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_3_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3), if( /data/g_y2_3/item_35  = 'no', 1, 0) + if( /data/g_y2_3/item_36  = 'no', 1, 0) + if( /data/g_y2_3/item_37  = 'no', 1, 0) + if( /data/g_y2_3/item_38  = 'no', 1, 0) + if( /data/g_y2_3/item_39  = 'no', 1, 0) + if( /data/g_y2_3/item_40  = 'no', 1, 0) + if( /data/g_y2_3/item_41  = 'no', 1, 0) + if( /data/g_y2_3/item_42  = 'no', 1, 0) + if( /data/g_y2_3/item_43  = 'no', 1, 0) + if( /data/g_y2_3/item_44  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_3_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3), if( /data/g_y2_3/item_35  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_36  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_37  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_38  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_39  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_40  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_41  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_42  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_43  = 'not_assessed', 1, 0) + if( /data/g_y2_3/item_44  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_3_multiplier" type="string" calculate="1.2"/>
-      <bind nodeset="/data/band_3_score" type="string" calculate="round( /data/band_3_yes_count  * 1.2 * 100) div 100"/>
+      <bind nodeset="/data/band_3_score" type="string" calculate="round(( /data/band_3_yes_count  + 0.5 *  /data/band_3_half_count ) * 1.2 * 100) div 100"/>
       <bind nodeset="/data/band_4_item_count" type="string" calculate="6"/>
       <bind nodeset="/data/band_4_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4), if( /data/g_y3_4/item_45  = 'yes', 1, 0) + if( /data/g_y3_4/item_46  = 'yes', 1, 0) + if( /data/g_y3_4/item_47  = 'yes', 1, 0) + if( /data/g_y3_4/item_48  = 'yes', 1, 0) + if( /data/g_y3_4/item_49  = 'yes', 1, 0) + if( /data/g_y3_4/item_50  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_4_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4), if( /data/g_y3_4/item_45  = 'no', 1, 0) + if( /data/g_y3_4/item_46  = 'no', 1, 0) + if( /data/g_y3_4/item_47  = 'no', 1, 0) + if( /data/g_y3_4/item_48  = 'no', 1, 0) + if( /data/g_y3_4/item_49  = 'no', 1, 0) + if( /data/g_y3_4/item_50  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_4_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4), if( /data/g_y3_4/item_45  = 'not_assessed', 1, 0) + if( /data/g_y3_4/item_46  = 'not_assessed', 1, 0) + if( /data/g_y3_4/item_47  = 'not_assessed', 1, 0) + if( /data/g_y3_4/item_48  = 'not_assessed', 1, 0) + if( /data/g_y3_4/item_49  = 'not_assessed', 1, 0) + if( /data/g_y3_4/item_50  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_4_multiplier" type="string" calculate="2.0"/>
-      <bind nodeset="/data/band_4_score" type="string" calculate="round( /data/band_4_yes_count  * 2.0 * 100) div 100"/>
+      <bind nodeset="/data/band_4_score" type="string" calculate="round(( /data/band_4_yes_count  + 0.5 *  /data/band_4_half_count ) * 2.0 * 100) div 100"/>
       <bind nodeset="/data/band_5_item_count" type="string" calculate="6"/>
       <bind nodeset="/data/band_5_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5), if( /data/g_y4_5/item_51  = 'yes', 1, 0) + if( /data/g_y4_5/item_52  = 'yes', 1, 0) + if( /data/g_y4_5/item_53  = 'yes', 1, 0) + if( /data/g_y4_5/item_54  = 'yes', 1, 0) + if( /data/g_y4_5/item_55  = 'yes', 1, 0) + if( /data/g_y4_5/item_56  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_5_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5), if( /data/g_y4_5/item_51  = 'no', 1, 0) + if( /data/g_y4_5/item_52  = 'no', 1, 0) + if( /data/g_y4_5/item_53  = 'no', 1, 0) + if( /data/g_y4_5/item_54  = 'no', 1, 0) + if( /data/g_y4_5/item_55  = 'no', 1, 0) + if( /data/g_y4_5/item_56  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_5_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5), if( /data/g_y4_5/item_51  = 'not_assessed', 1, 0) + if( /data/g_y4_5/item_52  = 'not_assessed', 1, 0) + if( /data/g_y4_5/item_53  = 'not_assessed', 1, 0) + if( /data/g_y4_5/item_54  = 'not_assessed', 1, 0) + if( /data/g_y4_5/item_55  = 'not_assessed', 1, 0) + if( /data/g_y4_5/item_56  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_5_multiplier" type="string" calculate="2.0"/>
-      <bind nodeset="/data/band_5_score" type="string" calculate="round( /data/band_5_yes_count  * 2.0 * 100) div 100"/>
+      <bind nodeset="/data/band_5_score" type="string" calculate="round(( /data/band_5_yes_count  + 0.5 *  /data/band_5_half_count ) * 2.0 * 100) div 100"/>
       <bind nodeset="/data/band_6_item_count" type="string" calculate="5"/>
       <bind nodeset="/data/band_6_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6), if( /data/g_y5_6/item_57  = 'yes', 1, 0) + if( /data/g_y5_6/item_58  = 'yes', 1, 0) + if( /data/g_y5_6/item_59  = 'yes', 1, 0) + if( /data/g_y5_6/item_60  = 'yes', 1, 0) + if( /data/g_y5_6/item_61  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_6_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6), if( /data/g_y5_6/item_57  = 'no', 1, 0) + if( /data/g_y5_6/item_58  = 'no', 1, 0) + if( /data/g_y5_6/item_59  = 'no', 1, 0) + if( /data/g_y5_6/item_60  = 'no', 1, 0) + if( /data/g_y5_6/item_61  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_6_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6), if( /data/g_y5_6/item_57  = 'not_assessed', 1, 0) + if( /data/g_y5_6/item_58  = 'not_assessed', 1, 0) + if( /data/g_y5_6/item_59  = 'not_assessed', 1, 0) + if( /data/g_y5_6/item_60  = 'not_assessed', 1, 0) + if( /data/g_y5_6/item_61  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_6_multiplier" type="string" calculate="2.4"/>
-      <bind nodeset="/data/band_6_score" type="string" calculate="round( /data/band_6_yes_count  * 2.4 * 100) div 100"/>
+      <bind nodeset="/data/band_6_score" type="string" calculate="round(( /data/band_6_yes_count  + 0.5 *  /data/band_6_half_count ) * 2.4 * 100) div 100"/>
       <bind nodeset="/data/band_7_item_count" type="string" calculate="4"/>
       <bind nodeset="/data/band_7_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7), if( /data/g_y6_7/item_62  = 'yes', 1, 0) + if( /data/g_y6_7/item_63  = 'yes', 1, 0) + if( /data/g_y6_7/item_64  = 'yes', 1, 0) + if( /data/g_y6_7/item_65  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_7_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7), if( /data/g_y6_7/item_62  = 'no', 1, 0) + if( /data/g_y6_7/item_63  = 'no', 1, 0) + if( /data/g_y6_7/item_64  = 'no', 1, 0) + if( /data/g_y6_7/item_65  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_7_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7), if( /data/g_y6_7/item_62  = 'not_assessed', 1, 0) + if( /data/g_y6_7/item_63  = 'not_assessed', 1, 0) + if( /data/g_y6_7/item_64  = 'not_assessed', 1, 0) + if( /data/g_y6_7/item_65  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_7_multiplier" type="string" calculate="3.0"/>
-      <bind nodeset="/data/band_7_score" type="string" calculate="round( /data/band_7_yes_count  * 3.0 * 100) div 100"/>
+      <bind nodeset="/data/band_7_score" type="string" calculate="round(( /data/band_7_yes_count  + 0.5 *  /data/band_7_half_count ) * 3.0 * 100) div 100"/>
       <bind nodeset="/data/band_8_item_count" type="string" calculate="5"/>
       <bind nodeset="/data/band_8_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8), if( /data/g_y7_8/item_66  = 'yes', 1, 0) + if( /data/g_y7_8/item_67  = 'yes', 1, 0) + if( /data/g_y7_8/item_68  = 'yes', 1, 0) + if( /data/g_y7_8/item_69  = 'yes', 1, 0) + if( /data/g_y7_8/item_70  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_8_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8), if( /data/g_y7_8/item_66  = 'no', 1, 0) + if( /data/g_y7_8/item_67  = 'no', 1, 0) + if( /data/g_y7_8/item_68  = 'no', 1, 0) + if( /data/g_y7_8/item_69  = 'no', 1, 0) + if( /data/g_y7_8/item_70  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_8_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8), if( /data/g_y7_8/item_66  = 'not_assessed', 1, 0) + if( /data/g_y7_8/item_67  = 'not_assessed', 1, 0) + if( /data/g_y7_8/item_68  = 'not_assessed', 1, 0) + if( /data/g_y7_8/item_69  = 'not_assessed', 1, 0) + if( /data/g_y7_8/item_70  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_8_multiplier" type="string" calculate="2.4"/>
-      <bind nodeset="/data/band_8_score" type="string" calculate="round( /data/band_8_yes_count  * 2.4 * 100) div 100"/>
+      <bind nodeset="/data/band_8_score" type="string" calculate="round(( /data/band_8_yes_count  + 0.5 *  /data/band_8_half_count ) * 2.4 * 100) div 100"/>
       <bind nodeset="/data/band_9_item_count" type="string" calculate="4"/>
       <bind nodeset="/data/band_9_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9), if( /data/g_y8_9/item_71  = 'yes', 1, 0) + if( /data/g_y8_9/item_72  = 'yes', 1, 0) + if( /data/g_y8_9/item_73  = 'yes', 1, 0) + if( /data/g_y8_9/item_74  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_9_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9), if( /data/g_y8_9/item_71  = 'no', 1, 0) + if( /data/g_y8_9/item_72  = 'no', 1, 0) + if( /data/g_y8_9/item_73  = 'no', 1, 0) + if( /data/g_y8_9/item_74  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_9_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9), if( /data/g_y8_9/item_71  = 'not_assessed', 1, 0) + if( /data/g_y8_9/item_72  = 'not_assessed', 1, 0) + if( /data/g_y8_9/item_73  = 'not_assessed', 1, 0) + if( /data/g_y8_9/item_74  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_9_multiplier" type="string" calculate="3.0"/>
-      <bind nodeset="/data/band_9_score" type="string" calculate="round( /data/band_9_yes_count  * 3.0 * 100) div 100"/>
+      <bind nodeset="/data/band_9_score" type="string" calculate="round(( /data/band_9_yes_count  + 0.5 *  /data/band_9_half_count ) * 3.0 * 100) div 100"/>
       <bind nodeset="/data/band_10_item_count" type="string" calculate="3"/>
       <bind nodeset="/data/band_10_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10), if( /data/g_y9_10/item_75  = 'yes', 1, 0) + if( /data/g_y9_10/item_76  = 'yes', 1, 0) + if( /data/g_y9_10/item_77  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_10_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10), if( /data/g_y9_10/item_75  = 'no', 1, 0) + if( /data/g_y9_10/item_76  = 'no', 1, 0) + if( /data/g_y9_10/item_77  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_10_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10), if( /data/g_y9_10/item_75  = 'not_assessed', 1, 0) + if( /data/g_y9_10/item_76  = 'not_assessed', 1, 0) + if( /data/g_y9_10/item_77  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_10_multiplier" type="string" calculate="4.0"/>
-      <bind nodeset="/data/band_10_score" type="string" calculate="round( /data/band_10_yes_count  * 4.0 * 100) div 100"/>
+      <bind nodeset="/data/band_10_score" type="string" calculate="round(( /data/band_10_yes_count  + 0.5 *  /data/band_10_half_count ) * 4.0 * 100) div 100"/>
       <bind nodeset="/data/band_11_item_count" type="string" calculate="4"/>
       <bind nodeset="/data/band_11_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11), if( /data/g_y10_11/item_78  = 'yes', 1, 0) + if( /data/g_y10_11/item_79  = 'yes', 1, 0) + if( /data/g_y10_11/item_80  = 'yes', 1, 0) + if( /data/g_y10_11/item_81  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_11_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11), if( /data/g_y10_11/item_78  = 'no', 1, 0) + if( /data/g_y10_11/item_79  = 'no', 1, 0) + if( /data/g_y10_11/item_80  = 'no', 1, 0) + if( /data/g_y10_11/item_81  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_11_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11), if( /data/g_y10_11/item_78  = 'not_assessed', 1, 0) + if( /data/g_y10_11/item_79  = 'not_assessed', 1, 0) + if( /data/g_y10_11/item_80  = 'not_assessed', 1, 0) + if( /data/g_y10_11/item_81  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_11_multiplier" type="string" calculate="3.0"/>
-      <bind nodeset="/data/band_11_score" type="string" calculate="round( /data/band_11_yes_count  * 3.0 * 100) div 100"/>
+      <bind nodeset="/data/band_11_score" type="string" calculate="round(( /data/band_11_yes_count  + 0.5 *  /data/band_11_half_count ) * 3.0 * 100) div 100"/>
       <bind nodeset="/data/band_12_item_count" type="string" calculate="3"/>
       <bind nodeset="/data/band_12_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12), if( /data/g_y11_12/item_82  = 'yes', 1, 0) + if( /data/g_y11_12/item_83  = 'yes', 1, 0) + if( /data/g_y11_12/item_84  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_12_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12), if( /data/g_y11_12/item_82  = 'no', 1, 0) + if( /data/g_y11_12/item_83  = 'no', 1, 0) + if( /data/g_y11_12/item_84  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_12_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12), if( /data/g_y11_12/item_82  = 'not_assessed', 1, 0) + if( /data/g_y11_12/item_83  = 'not_assessed', 1, 0) + if( /data/g_y11_12/item_84  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_12_multiplier" type="string" calculate="4.0"/>
-      <bind nodeset="/data/band_12_score" type="string" calculate="round( /data/band_12_yes_count  * 4.0 * 100) div 100"/>
+      <bind nodeset="/data/band_12_score" type="string" calculate="round(( /data/band_12_yes_count  + 0.5 *  /data/band_12_half_count ) * 4.0 * 100) div 100"/>
       <bind nodeset="/data/band_13_item_count" type="string" calculate="5"/>
       <bind nodeset="/data/band_13_yes_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13), if( /data/g_y12_15/item_85  = 'yes', 1, 0) + if( /data/g_y12_15/item_86  = 'yes', 1, 0) + if( /data/g_y12_15/item_87  = 'yes', 1, 0) + if( /data/g_y12_15/item_88  = 'yes', 1, 0) + if( /data/g_y12_15/item_89  = 'yes', 1, 0), 0)"/>
       <bind nodeset="/data/band_13_no_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13), if( /data/g_y12_15/item_85  = 'no', 1, 0) + if( /data/g_y12_15/item_86  = 'no', 1, 0) + if( /data/g_y12_15/item_87  = 'no', 1, 0) + if( /data/g_y12_15/item_88  = 'no', 1, 0) + if( /data/g_y12_15/item_89  = 'no', 1, 0), 0)"/>
       <bind nodeset="/data/band_13_not_assessed" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13), if( /data/g_y12_15/item_85  = 'not_assessed', 1, 0) + if( /data/g_y12_15/item_86  = 'not_assessed', 1, 0) + if( /data/g_y12_15/item_87  = 'not_assessed', 1, 0) + if( /data/g_y12_15/item_88  = 'not_assessed', 1, 0) + if( /data/g_y12_15/item_89  = 'not_assessed', 1, 0), 0)"/>
       <bind nodeset="/data/band_13_multiplier" type="string" calculate="2.5"/>
-      <bind nodeset="/data/band_13_score" type="string" calculate="round( /data/band_13_yes_count  * 2.5 * 100) div 100"/>
+      <bind nodeset="/data/band_13_score" type="string" calculate="round(( /data/band_13_yes_count  + 0.5 *  /data/band_13_half_count ) * 2.5 * 100) div 100"/>
       <bind nodeset="/data/total_yes_items" type="string" calculate=" /data/band_1_yes_count  +  /data/band_2_yes_count  +  /data/band_3_yes_count  +  /data/band_4_yes_count  +  /data/band_5_yes_count  +  /data/band_6_yes_count  +  /data/band_7_yes_count  +  /data/band_8_yes_count  +  /data/band_9_yes_count  +  /data/band_10_yes_count  +  /data/band_11_yes_count  +  /data/band_12_yes_count  +  /data/band_13_yes_count "/>
       <bind nodeset="/data/total_no_items" type="string" calculate=" /data/band_1_no_count  +  /data/band_2_no_count  +  /data/band_3_no_count  +  /data/band_4_no_count  +  /data/band_5_no_count  +  /data/band_6_no_count  +  /data/band_7_no_count  +  /data/band_8_no_count  +  /data/band_9_no_count  +  /data/band_10_no_count  +  /data/band_11_no_count  +  /data/band_12_no_count  +  /data/band_13_no_count "/>
       <bind nodeset="/data/total_not_assessed_items" type="string" calculate=" /data/band_1_not_assessed  +  /data/band_2_not_assessed  +  /data/band_3_not_assessed  +  /data/band_4_not_assessed  +  /data/band_5_not_assessed  +  /data/band_6_not_assessed  +  /data/band_7_not_assessed  +  /data/band_8_not_assessed  +  /data/band_9_not_assessed  +  /data/band_10_not_assessed  +  /data/band_11_not_assessed  +  /data/band_12_not_assessed  +  /data/band_13_not_assessed "/>
-      <bind nodeset="/data/raw_score" type="string" calculate=" /data/total_yes_items "/>
+      <bind nodeset="/data/raw_score" type="string" calculate=" /data/total_yes_items  + 0.5 *  /data/total_half_items "/>
       <bind nodeset="/data/social_age_months" type="string" calculate="round(( /data/band_1_score  +  /data/band_2_score  +  /data/band_3_score  +  /data/band_4_score  +  /data/band_5_score  +  /data/band_6_score  +  /data/band_7_score  +  /data/band_8_score  +  /data/band_9_score  +  /data/band_10_score  +  /data/band_11_score  +  /data/band_12_score  +  /data/band_13_score ) * 100) div 100"/>
       <bind nodeset="/data/social_age_years" type="string" calculate="floor( /data/social_age_months  div 12)"/>
       <bind nodeset="/data/social_age_remaining_months" type="string" calculate="round(( /data/social_age_months  - ( /data/social_age_years  * 12)) * 10) div 10"/>
@@ -845,12 +859,26 @@
       <bind nodeset="/data/result_complete" readonly="true()" type="string" relevant=" /data/score_status  = 'complete'"/>
       <bind nodeset="/data/result_incomplete" readonly="true()" type="string" relevant=" /data/score_status  = 'incomplete'"/>
       <bind nodeset="/data/result_invalid" readonly="true()" type="string" relevant=" /data/score_status  = 'invalid_age'"/>
-      <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary" relevant="../upload_format = \'image\'" required="../upload_format = \'image\'"/>
-      <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary" relevant="../upload_format = \'pdf\'" required="../upload_format = \'pdf\'"/>
+      <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary" relevant="../upload_format = 'image'" required="../upload_format = 'image'"/>
+      <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary" relevant="../upload_format = 'pdf'" required="../upload_format = 'pdf'"/>
       <bind nodeset="/data/g_supporting_docs/upload_caption" type="string"/>
       <bind nodeset="/data/scoring_version" type="string" calculate="'vsms-v2-indian-adaptation'"/>
       <bind nodeset="/data/scoring_notes" type="string" calculate="'VSMS Indian adaptation (Malin 1965): SA = sum of (Yes count * age-band multiplier). Multipliers: 0-1y:0.7, 1-2y:0.7, 2-3y:1.2, 3-4y:2.0, 4-5y:2.0, 5-6y:2.4, 6-7y:3.0, 7-8y:2.4, 8-9y:3.0, 9-10y:4.0, 10-11y:3.0, 11-12y:4.0, 12-15y:2.5.'"/>
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
+      <bind nodeset="/data/band_1_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 1), if( /data/g_y0_1/item_1  = 'half', 1, 0) + if( /data/g_y0_1/item_2  = 'half', 1, 0) + if( /data/g_y0_1/item_3  = 'half', 1, 0) + if( /data/g_y0_1/item_4  = 'half', 1, 0) + if( /data/g_y0_1/item_5  = 'half', 1, 0) + if( /data/g_y0_1/item_6  = 'half', 1, 0) + if( /data/g_y0_1/item_7  = 'half', 1, 0) + if( /data/g_y0_1/item_8  = 'half', 1, 0) + if( /data/g_y0_1/item_9  = 'half', 1, 0) + if( /data/g_y0_1/item_10  = 'half', 1, 0) + if( /data/g_y0_1/item_11  = 'half', 1, 0) + if( /data/g_y0_1/item_12  = 'half', 1, 0) + if( /data/g_y0_1/item_13  = 'half', 1, 0) + if( /data/g_y0_1/item_14  = 'half', 1, 0) + if( /data/g_y0_1/item_15  = 'half', 1, 0) + if( /data/g_y0_1/item_16  = 'half', 1, 0) + if( /data/g_y0_1/item_17  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_2_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 2), if( /data/g_y1_2/item_18  = 'half', 1, 0) + if( /data/g_y1_2/item_19  = 'half', 1, 0) + if( /data/g_y1_2/item_20  = 'half', 1, 0) + if( /data/g_y1_2/item_21  = 'half', 1, 0) + if( /data/g_y1_2/item_22  = 'half', 1, 0) + if( /data/g_y1_2/item_23  = 'half', 1, 0) + if( /data/g_y1_2/item_24  = 'half', 1, 0) + if( /data/g_y1_2/item_25  = 'half', 1, 0) + if( /data/g_y1_2/item_26  = 'half', 1, 0) + if( /data/g_y1_2/item_27  = 'half', 1, 0) + if( /data/g_y1_2/item_28  = 'half', 1, 0) + if( /data/g_y1_2/item_29  = 'half', 1, 0) + if( /data/g_y1_2/item_30  = 'half', 1, 0) + if( /data/g_y1_2/item_31  = 'half', 1, 0) + if( /data/g_y1_2/item_32  = 'half', 1, 0) + if( /data/g_y1_2/item_33  = 'half', 1, 0) + if( /data/g_y1_2/item_34  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_3_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 3), if( /data/g_y2_3/item_35  = 'half', 1, 0) + if( /data/g_y2_3/item_36  = 'half', 1, 0) + if( /data/g_y2_3/item_37  = 'half', 1, 0) + if( /data/g_y2_3/item_38  = 'half', 1, 0) + if( /data/g_y2_3/item_39  = 'half', 1, 0) + if( /data/g_y2_3/item_40  = 'half', 1, 0) + if( /data/g_y2_3/item_41  = 'half', 1, 0) + if( /data/g_y2_3/item_42  = 'half', 1, 0) + if( /data/g_y2_3/item_43  = 'half', 1, 0) + if( /data/g_y2_3/item_44  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_4_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 4), if( /data/g_y3_4/item_45  = 'half', 1, 0) + if( /data/g_y3_4/item_46  = 'half', 1, 0) + if( /data/g_y3_4/item_47  = 'half', 1, 0) + if( /data/g_y3_4/item_48  = 'half', 1, 0) + if( /data/g_y3_4/item_49  = 'half', 1, 0) + if( /data/g_y3_4/item_50  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_5_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 5), if( /data/g_y4_5/item_51  = 'half', 1, 0) + if( /data/g_y4_5/item_52  = 'half', 1, 0) + if( /data/g_y4_5/item_53  = 'half', 1, 0) + if( /data/g_y4_5/item_54  = 'half', 1, 0) + if( /data/g_y4_5/item_55  = 'half', 1, 0) + if( /data/g_y4_5/item_56  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_6_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 6), if( /data/g_y5_6/item_57  = 'half', 1, 0) + if( /data/g_y5_6/item_58  = 'half', 1, 0) + if( /data/g_y5_6/item_59  = 'half', 1, 0) + if( /data/g_y5_6/item_60  = 'half', 1, 0) + if( /data/g_y5_6/item_61  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_7_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 7), if( /data/g_y6_7/item_62  = 'half', 1, 0) + if( /data/g_y6_7/item_63  = 'half', 1, 0) + if( /data/g_y6_7/item_64  = 'half', 1, 0) + if( /data/g_y6_7/item_65  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_8_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 8), if( /data/g_y7_8/item_66  = 'half', 1, 0) + if( /data/g_y7_8/item_67  = 'half', 1, 0) + if( /data/g_y7_8/item_68  = 'half', 1, 0) + if( /data/g_y7_8/item_69  = 'half', 1, 0) + if( /data/g_y7_8/item_70  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_9_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 9), if( /data/g_y8_9/item_71  = 'half', 1, 0) + if( /data/g_y8_9/item_72  = 'half', 1, 0) + if( /data/g_y8_9/item_73  = 'half', 1, 0) + if( /data/g_y8_9/item_74  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_10_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 10), if( /data/g_y9_10/item_75  = 'half', 1, 0) + if( /data/g_y9_10/item_76  = 'half', 1, 0) + if( /data/g_y9_10/item_77  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_11_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 11), if( /data/g_y10_11/item_78  = 'half', 1, 0) + if( /data/g_y10_11/item_79  = 'half', 1, 0) + if( /data/g_y10_11/item_80  = 'half', 1, 0) + if( /data/g_y10_11/item_81  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_12_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12), if( /data/g_y11_12/item_82  = 'half', 1, 0) + if( /data/g_y11_12/item_83  = 'half', 1, 0) + if( /data/g_y11_12/item_84  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/band_13_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13), if( /data/g_y12_15/item_85  = 'half', 1, 0) + if( /data/g_y12_15/item_86  = 'half', 1, 0) + if( /data/g_y12_15/item_87  = 'half', 1, 0) + if( /data/g_y12_15/item_88  = 'half', 1, 0) + if( /data/g_y12_15/item_89  = 'half', 1, 0), 0)"/>
+      <bind nodeset="/data/total_half_items" type="string" calculate=" /data/band_1_half_count   +  /data/band_2_half_count   +  /data/band_3_half_count   +  /data/band_4_half_count   +  /data/band_5_half_count   +  /data/band_6_half_count   +  /data/band_7_half_count   +  /data/band_8_half_count   +  /data/band_9_half_count   +  /data/band_10_half_count   +  /data/band_11_half_count   +  /data/band_12_half_count   +  /data/band_13_half_count "/>
     </model>
   </h:head>
   <h:body>
@@ -865,6 +893,72 @@
           <label>Select patient</label>
         </input>
       </group>
+    </group>
+    <group appearance="field-list" ref="/data/g_patient">
+      <label>Patient details &amp; consent</label>
+      <select1 ref="/data/g_patient/conducted_for">
+        <label>Assessment is being conducted for*</label>
+        <itemset nodeset="instance('conducted_for_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_patient/patient_name_confirm">
+        <label>Patient Name*</label>
+        <hint>Automatically retrieved from Patient Registration. Edit if needed.</hint>
+      </input>
+      <input ref="/data/g_patient/patient_cr_confirm">
+        <label>CR (Case Record) No.*</label>
+        <hint>Mandatory when assessment is for Patient; optional for Attendant or Other.</hint>
+      </input>
+      <input ref="/data/g_patient/attendant_name">
+        <label>Attendant Name*</label>
+      </input>
+      <select1 ref="/data/g_patient/attendant_relation">
+        <label>Attendant Relation*</label>
+        <itemset nodeset="instance('relation_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_patient/attendant_phone">
+        <label>Attendant Phone Number (10 digits)*</label>
+      </input>
+      <input ref="/data/g_patient/other_person_name">
+        <label>Person Name*</label>
+      </input>
+      <select1 ref="/data/g_patient/consent_confirmed">
+        <label>Did the patient (or guardian) provide informed consent for this assessment?*</label>
+        <itemset nodeset="instance('consent_yes_no')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_patient/assessment_date">
+        <label>Date of assessment*</label>
+      </input>
+      <input ref="/data/g_patient/patient_age">
+        <label>Age (years)</label>
+        <hint>Optional. Age of the patient.</hint>
+      </input>
+      <input ref="/data/g_patient/administered_by">
+        <label>Clinical Staff Name*</label>
+        <hint>Authenticated staff administering this assessment.</hint>
+      </input>
+    </group>
+
+    <group appearance="field-list" ref="/data/g_timing_start">
+      <label>Assessment Timing - Start</label>
+      <select1 appearance="horizontal-compact" ref="/data/g_timing_start/action_start">
+        <label>Start Assessment*</label>
+        <itemset nodeset="instance('start_action_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_timing_start/start_time_display">
+        <label>⏱️ **Assessment Start Time Recorded:** <output value=" /data/g_timing_start/assessment_start_time "/></label>
+      </input>
     </group>
     <group ref="/data/g_intro">
       <label>Vineland Social Maturity Scale (VSMS)</label>
@@ -881,6 +975,10 @@
     </group>
     <group ref="/data/g_child">
       <label>Child details &amp; assessment date</label>
+      <input ref="/data/g_child/child_dob">
+        <label>Child date of birth</label>
+        <hint>Contacts do not store date of birth, so it is captured here.</hint>
+      </input>
       <input ref="/data/g_child/dob_warning">
         <label>**WARNING:** Child date of birth is missing or invalid. Please enter DOB before scoring. Do not guess age.</label>
       </input>
@@ -1087,7 +1185,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y1_2/item_27">
-        <label>27. Plays with own hands</label>
+        <label>27. Plays with other children</label>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -1579,14 +1677,38 @@
     <input ref="/data/result_invalid">
       <label>❌ Chronological age is outside the VSMS supported range (birth through 15 years). Result marked invalid_age.</label>
     </input>
-    <group ref="/data/g_supporting_docs">
+    <group appearance="field-list" ref="/data/g_timing_end">
+      <label>Assessment Timing - End &amp; Duration</label>
+      <select1 appearance="horizontal-compact" ref="/data/g_timing_end/action_end">
+        <label>End Assessment*</label>
+        <itemset nodeset="instance('end_action_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_timing_end/end_time_display">
+        <label>⏱️ **Assessment End Time Recorded:** <output value=" /data/g_timing_end/assessment_end_time "/></label>
+      </input>
+      <input ref="/data/g_timing_end/assessment_duration_display">
+        <label>⌛ **Total Duration:** <output value="concat(int(/data/g_timing_end/assessment_duration_seconds div 60), ' min ', int(/data/g_timing_end/assessment_duration_seconds mod 60), ' sec')"/></label>
+      </input>
+    </group>
+    <group appearance="field-list" ref="/data/g_supporting_docs">
       <label>Supporting Documents / Scale Upload</label>
+      <select1 appearance="horizontal-compact" ref="/data/g_supporting_docs/upload_format">
+        <label>Are you uploading an Image or PDF?</label>
+        <hint>Optional. Select the format of the completed assessment sheet if you wish to upload.</hint>
+        <itemset nodeset="instance('upload_format_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
       <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*">
-        <label>Upload completed scale / assessment sheet (image)</label>
-        <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG. For PDF use next field.</hint>
+        <label>Upload completed scale / assessment sheet (image)*</label>
+        <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG.</hint>
       </upload>
       <upload ref="/data/g_supporting_docs/upload_scale_pdf" mediatype="application/*">
-        <label>Upload completed scale / assessment sheet (PDF)</label>
+        <label>Upload completed scale / assessment sheet (PDF)*</label>
         <hint>Upload a PDF of the completed paper scale if not already uploaded as image. Accepts PDF.</hint>
       </upload>
       <input ref="/data/g_supporting_docs/upload_caption">

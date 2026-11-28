@@ -79,6 +79,12 @@ const fields = [
   },
   {
     appliesToType: PARTICIPANT,
+    label: 'contact.patient_unique_id',
+    value: contact.patient_unique_id,
+    width: 3,
+  },
+  {
+    appliesToType: PARTICIPANT,
     label: 'contact.age',
     // Age today, not age at registration.
     value: currentAge(contact),

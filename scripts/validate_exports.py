@@ -516,7 +516,24 @@ def test_assessment_visit_integration():
     check('participant-report: Assessment visit section 2 present', '--- Assessment Visit #2 ---' in kv_pr)
 
 
+def test_no_misattribution():
+    """A report is never put under another participant with the same name/CR."""
+    inside = {'_id': 'ravi-A', 'contact_type': 'participant', 'name': 'Ravi Kumar', 'cr_no': 'CR-100'}
+    outside = {'_id': 'ravi-B', 'contact_type': 'participant', 'name': 'Ravi Kumar', 'cr_no': 'CR-100'}
+    report = {'_id': 'r1', 'form': 'phq9',
+              'fields': {'patient_uuid': 'ravi-B', 'patient_id': 'CR-100', 'patient_name': 'Ravi Kumar'}}
+    both = export_emr.ParticipantResolver({'ravi-A': inside, 'ravi-B': outside})
+    only_a = export_emr.ParticipantResolver({'ravi-A': inside})
+    check('resolver: report goes to the participant it names', both.resolve(report) == 'ravi-B')
+    check('resolver: report of someone not in the export is left out, not guessed by name/CR',
+          only_a.resolve(report) is None)
+    legacy = {'_id': 'r2', 'form': 'phq9', 'fields': {'patient_name': 'Ravi Kumar'}}
+    check('resolver: legacy report without an id still matches a unique name',
+          only_a.resolve(legacy) == 'ravi-A')
+
+
 def main():
+    test_no_misattribution()
     test_edge_cases()
     test_camp_workbook()
     test_all_workbook()

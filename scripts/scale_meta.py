@@ -388,6 +388,8 @@ def _hidden_scale_fields(flat, form, parsed=None):
     """
     hidden = {
         'patient_uuid',
+        # copy of the participant's NIMS ID; the report shows patient_unique_id
+        'nims_uid',
         'screened_by',
         'scoring_version',
         'result_complete',
@@ -428,7 +430,7 @@ def _hidden_scale_fields(flat, form, parsed=None):
     if form == 'dst':
         # 18 intermediate band calculation blocks (band_N_*)
         for path in every:
-            if re.match(r'band_\d+_(passed|failed|not_assessed|earned)', path):
+            if re.match(r'band_\d+_(passed|failed|not_assessed|earned|half)', path):
                 hidden.add(path)
     if form == 'ddst':
         hidden |= {
@@ -647,7 +649,7 @@ RESULT_FIELDS = {
         'social_quotient_rounded', 'sq_interpretation',
     ],
     'dst': [
-        'total_passed_items', 'total_failed_items',
+        'total_passed_items', 'total_half_items', 'total_failed_items',
         'total_not_assessed_items', 'developmental_age_months',
         'developmental_age_years', 'developmental_age_remaining_months',
         'developmental_quotient_raw', 'developmental_quotient_rounded',
@@ -739,6 +741,8 @@ KNOWN_FIELD_LABELS = {
     'moca_sheets': 'MoCA sheet',
     'moca_image': 'MoCA sheet photo',
     'g_result': 'Result & Clinical Impression',
+    'upload_format': 'Are you uploading an Image or PDF?',
+    'total_half_items': 'Total 0.5 Items (Can Do If Given the Opportunity)',
     'upload_scale_image': 'Scale Upload (Image)',
     'upload_scale_pdf': 'Scale Upload (PDF)',
     'upload_caption': 'Upload Caption',

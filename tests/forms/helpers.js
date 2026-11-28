@@ -16,10 +16,48 @@ const newHarness = () => new Harness({
 
 const repeat = (value, n) => Array(n).fill(value);
 
-// fill a form (all questions are on one page) and return the saved fields
-const fill = async (harness, form, answers) => {
+// Nov 2026 standardized scales start with "Patient details & consent" and a
+// Start button, and end with an End button. The scoring tests below were
+// written for the scale questions only, so this wraps their answers:
+//   adult / child scales: conducted for, name, CR, consent, date, age, staff, Start
+//   MoCA forms:           conducted for, name, CR, age, Start
+// and closes with End (child scales also pass the optional clinical notes).
+const PATIENT = 'patient';
+const patientStart = date => [PATIENT, 'Test Patient', 'CR1', 'yes', date, '5', 'Tester', 'start'];
+const mocaStart = () => [PATIENT, 'Test Patient', 'CR1', '70', 'start'];
+const CHILD = ['dst', 'vsms', 'vineland', 'vineland_v2'];
+const MOCA = ['moca', 'moca_assessment', 'moca_b', 'moca_telugu'];
+
+const withStandardQuestions = (form, a) => {
+  if (CHILD.includes(form)) {
+    // old: acknowledged, assessment date, date of birth, show all, items...
+    const [ack, date, dob, showAll, ...rest] = a;
+    return [...patientStart(date), ack, dob, showAll, ...rest, '', 'end'];
+  }
+  if (form === 'ddst') {
+    // old: test date, date of birth, show all, items...
+    const [date, dob, showAll, ...rest] = a;
+    return [...patientStart(date), dob, showAll, ...rest, '', 'end'];
+  }
+  if (form === 'moca_assessment') {
+    // old answers end with the assessor's name and, optionally, the date/time;
+    // then the paper-sheet photo list (0 added) and End
+    const tail = a[a.length - 1] === 'Tester' ? ['2026-11-01 10:00'] : [];
+    return [...mocaStart(), ...a, ...tail, 0, 'end'];
+  }
+  if (MOCA.includes(form)) {
+    // a short answer list (no consent) stops at the assessor's name
+    const tail = a[a.length - 1] === 'Tester' ? ['2026-11-13 09:30', '09:30'] : [];
+    return [...mocaStart(), ...a, ...tail, 'end'];
+  }
+  return a;
+};
+
+// fill a form (all questions are on one page) and return the saved fields;
+// `raw: true` passes the answers exactly as given
+const fill = async (harness, form, answers, { raw = false } = {}) => {
   await harness.clear();
-  const result = await harness.fillForm(form, answers);
+  const result = await harness.fillForm(form, raw ? answers : withStandardQuestions(form, answers));
   return { errors: result.errors, fields: result.report && result.report.fields };
 };
 
@@ -32,7 +70,7 @@ const valueOnOpen = async (harness, form, name) => {
 
 const today = () => new Date().toLocaleDateString('en-CA');
 
-module.exports = { newHarness, repeat, fill, formsDir, valueOnOpen, today };
+module.exports = { newHarness, repeat, fill, formsDir, valueOnOpen, today, patientStart, withStandardQuestions };
 
 // DDST-II items in form order, with the age (months) from which each is shown
 const ddstItems = () => {

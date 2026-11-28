@@ -29,16 +29,21 @@
               <age/>
               <phone/>
               <cr_no/>
+              <patient_unique_id/>
             </contact>
           </inputs>
           <patient_uuid/>
           <patient_id/>
           <patient_name/>
           <screened_by/>
-          <screened_by_name/>          <g_patient>
+          <screened_by_name/>
+          <nims_uid/>
+          <patient_unique_id/>          <g_patient>
             <conducted_for/>
             <patient_name_confirm/>
             <patient_cr_confirm/>
+            <display_patient_unique_id/>
+            <missing_patient_unique_id/>
             <attendant_name/>
             <attendant_relation/>
             <attendant_phone/>
@@ -242,11 +247,9 @@
       <!-- Standardized Patient Details & Identification -->
       <bind nodeset="/data/inputs/contact/cr_no" type="string"/>
       <bind nodeset="/data/g_patient/conducted_for" type="string" required="true()"/>
-      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="../conducted_for = 'patient' or ../conducted_for = 'attendant'" required="../conducted_for = 'patient' or ../conducted_for = 'attendant'"/>
-      <setvalue ref="/data/g_patient/patient_name_confirm" value=" /data/inputs/contact/name " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="../conducted_for = 'patient' or ../conducted_for = 'attendant'" required="../conducted_for = 'patient' or ../conducted_for = 'attendant'" calculate="if(. = '', /data/inputs/contact/name, .)"/>
       
-      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="../conducted_for = 'patient'" required="../conducted_for = 'patient'"/>
-      <setvalue ref="/data/g_patient/patient_cr_confirm" value=" /data/inputs/contact/cr_no " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="../conducted_for = 'patient'" required="../conducted_for = 'patient'" calculate="if(. = '', /data/inputs/contact/cr_no, .)"/>
 
       <bind nodeset="/data/g_patient/attendant_name" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'"/>
       <bind nodeset="/data/g_patient/attendant_relation" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'"/>
@@ -258,12 +261,10 @@
       <bind nodeset="/data/g_patient/assessment_date" type="date" required="true()" calculate="if(. = '', today(), .)" constraint=". &lt;= today()" jr:constraintMsg="Date of assessment cannot be in the future."/>
       
       <!-- Optional Age: retrieved from contact, editable, optional -->
-      <bind nodeset="/data/g_patient/patient_age" type="int" required="false()"/>
-      <setvalue ref="/data/g_patient/patient_age" value=" /data/inputs/contact/age " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_age" type="int" required="false()" calculate="if(. = '', /data/inputs/contact/age, .)"/>
 
       <!-- Administered By / Clinical Staff Name -->
-      <bind nodeset="/data/g_patient/administered_by" type="string" required="true()"/>
-      <setvalue ref="/data/g_patient/administered_by" value=" /data/inputs/user/name " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/administered_by" type="string" required="true()" calculate="if(. = '', /data/inputs/user/name, .)"/>
 
       <!-- Backward Compatibility Binds for g_participant -->
       <bind nodeset="/data/g_participant/consent_confirmed" type="string" calculate="/data/g_patient/consent_confirmed"/>
@@ -301,9 +302,14 @@
       <bind nodeset="/data/grp_ad8_scale/display_score_ad8" readonly="true()" type="string"/>
       <bind nodeset="/data/grp_ad8_scale/Survey_Status_ad8" type="string" required="true()"/>
       <bind nodeset="/data/grp_ad8_scale/Reason_for_Dropout_ad8" type="string" required="true()" relevant=" /data/grp_ad8_scale/Survey_Status_ad8  = 'dropout___discontinued'"/>
-      <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary" relevant="../upload_format = \'image\'" required="../upload_format = \'image\'"/>
-      <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary" relevant="../upload_format = \'pdf\'" required="../upload_format = \'pdf\'"/>
+      <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary" relevant="../upload_format = 'image'" required="../upload_format = 'image'"/>
+      <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary" relevant="../upload_format = 'pdf'" required="../upload_format = 'pdf'"/>
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
+      <bind nodeset="/data/inputs/contact/patient_unique_id" type="string"/>
+      <bind nodeset="/data/nims_uid" type="string" calculate="normalize-space(../inputs/contact/patient_unique_id)"/>
+      <bind nodeset="/data/patient_unique_id" type="string" calculate=" /data/nims_uid "/>
+      <bind nodeset="/data/g_patient/display_patient_unique_id" readonly="true()" type="string" relevant=" /data/nims_uid  != ''"/>
+      <bind nodeset="/data/g_patient/missing_patient_unique_id" readonly="true()" type="string" relevant=" /data/nims_uid  = ''"/>
     </model>
   </h:head>
   <h:body>
@@ -335,6 +341,12 @@
       <input ref="/data/g_patient/patient_cr_confirm">
         <label>CR (Case Record) No.*</label>
         <hint>Mandatory when assessment is for Patient; optional for Attendant or Other.</hint>
+      </input>
+      <input ref="/data/g_patient/display_patient_unique_id">
+        <label>**Patient Unique ID:** <output value=" /data/nims_uid "/></label>
+      </input>
+      <input ref="/data/g_patient/missing_patient_unique_id">
+        <label>**Patient Unique ID not set yet.** Open the participant, choose Edit and fill in year of birth, place of birth and mother's name.</label>
       </input>
       <input ref="/data/g_patient/attendant_name">
         <label>Attendant Name*</label>

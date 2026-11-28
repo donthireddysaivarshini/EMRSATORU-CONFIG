@@ -215,6 +215,14 @@ class ParticipantResolver:
             if isinstance(cand, str) and cand in self.by_id:
                 return cand
 
+        # A report that names its participant's CHT id belongs to that
+        # participant only. If they are not in this export (other camp, outside
+        # the date range, deleted) the report is left out - never guessed onto
+        # someone else with the same CR number or name.
+        for cand in (fields.get('patient_uuid'), doc.get('patient_uuid'), input_contact.get('_id')):
+            if isinstance(cand, str) and cand:
+                return None
+
         # 2. Check doc.contact if it is the participant
         doc_contact = doc.get('contact')
         if isinstance(doc_contact, dict):
@@ -433,12 +441,12 @@ def extract_participant_columns(p, camp_doc=None, all_camps=False, scales_done=N
         'Assessment conducted for': p.get('assessment_conducted_for'),
         'Patient Name': p.get('name'),
         'CR (Case Record) No.': p.get('cr_no'),
+        'Patient Unique ID': p.get('patient_unique_id'),
         'Aadhaar (last 4 digits)': p.get('aadhaar_last4'),
         'Age': p.get('age'),
         'Year of birth': p.get('year_of_birth'),
         'Place of birth': p.get('place_of_birth'),
         'Mother\'s name': p.get('mother_name'),
-        'Patient Unique ID': p.get('patient_unique_id'),
         'Sex': GENDER_LABELS.get(p.get('gender'), p.get('gender')),
         'Education': p.get('education_level'),
         'Current Status': cur_status,
@@ -628,8 +636,12 @@ def write_participant_sheet(wb, participant, camp, scales_done, assessment_visit
         {'Field': 'Hospital Name', 'Value': participant.get('hospital_name')},
         {'Field': 'Patient Name', 'Value': participant.get('name')},
         {'Field': 'CR (Case Record) No.', 'Value': participant.get('cr_no')},
+        {'Field': 'Patient Unique ID', 'Value': participant.get('patient_unique_id')},
         {'Field': 'Aadhaar (last 4 digits)', 'Value': participant.get('aadhaar_last4')},
         {'Field': 'Age', 'Value': participant.get('age')},
+        {'Field': 'Year of birth', 'Value': participant.get('year_of_birth')},
+        {'Field': 'Place of birth', 'Value': participant.get('place_of_birth')},
+        {'Field': "Mother's name", 'Value': participant.get('mother_name')},
         {'Field': 'Sex', 'Value': GENDER_LABELS.get(participant.get('gender'),
                                                     participant.get('gender'))},
         {'Field': 'Education', 'Value': participant.get('education_level')},

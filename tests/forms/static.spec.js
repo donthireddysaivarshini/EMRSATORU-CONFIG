@@ -39,8 +39,11 @@ describe('form files', () => {
       // formula any non-empty field counts as true (this made every DDST "Suspect")
       const decode = s => s.replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
       const formulas = [...xml.matchAll(/<bind nodeset="([^"]+)"([^>]*)\/>/g)]
-        .flatMap(([, name, attrs]) => [...attrs.matchAll(/(?:calculate|relevant|constraint)="([^"]*)"/g)].map(m => [name, decode(m[1]).trim()]));
+        .flatMap(([, name, attrs]) => [...attrs.matchAll(/(calculate|relevant|constraint)="([^"]*)"/g)].map(m => [name, decode(m[2]).trim(), m[1]]));
+      // only a calculated value is saved as "true"/"false"; a relevant or
+      // constraint rule on a field (e.g. a date "not in the future") is not
       const flags = formulas
+        .filter(([, , kind]) => kind === 'calculate')
         .filter(([, f]) => !/^(if|concat|floor|round|int|min|max|sum|count|coalesce|number|string|date|today|now|substr|selected-at|format-date)\(|^['"]|^\.\.\//.test(f))
         .filter(([, f]) => /(>|<|=| or | and )/.test(f))
         .map(([name]) => name);

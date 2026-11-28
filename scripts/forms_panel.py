@@ -38,6 +38,7 @@ from email.policy import default as email_policy
 
 import requests
 
+import satoru_theme
 import scale_meta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -187,6 +188,22 @@ def form_version(xml_text):
 def calculations(xml_text):
     return {m.group(1): html.unescape(m.group(2))
             for m in re.finditer(r'<bind nodeset="([^"]+)"[^>]*\scalculate="([^"]*)"', xml_text)}
+
+
+def same_formula(field, old, new):
+    """True when two calculate expressions mean the same thing: whitespace
+    outside string literals is ignored and ../relative paths are resolved
+    against the field (so `../inputs/contact/_id` on /data/patient_uuid equals
+    `/data/inputs/contact/_id`)."""
+    base = field.rsplit('/', 1)[0].split('/')
+
+    def canon(expr):
+        def up(m):
+            n = m.group(0).count('../')
+            return '/'.join(base[:len(base) - n + 1]) + '/'
+        expr = re.sub(r'(?<![\w/.])(?:\.\./)+', up, expr)
+        return re.sub(r"\s+(?=(?:[^']*'[^']*')*[^']*$)", '', expr)
+    return canon(old) == canon(new)
 
 
 def fields(xml_text):
@@ -430,7 +447,8 @@ def check_form(couch, path, form_id, user, source, xlsx=None, xml=None, new_prop
             'added': sorted(set(new_calc) - set(old_calc)),
             'removed': sorted(set(old_calc) - set(new_calc)),
             'changed': [{'field': k, 'old': old_calc[k], 'new': new_calc[k]}
-                        for k in sorted(set(old_calc) & set(new_calc)) if old_calc[k] != new_calc[k]],
+                        for k in sorted(set(old_calc) & set(new_calc))
+                        if not same_formula(k, old_calc[k], new_calc[k])],
         },
         'removed_fields': sorted(fields(live_xml) - fields(new_xml)) if live_xml and new_xml else [],
         'reports_for_form': couch.report_counts().get(form_id, 0),
@@ -715,32 +733,12 @@ def delete_form(couch, form_id, user, confirm):
 # pages
 # ---------------------------------------------------------------------------
 
-STYLE = """<style>
- body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f2f2f3;color:#1a1a1a}
- .wrap{max-width:900px;margin:0 auto;padding:32px 20px 64px}
- h1{font-size:22px;margin:0 0 4px} h2{font-size:16px;margin:0 0 8px}
- .sub{color:#666;font-size:13px;margin-bottom:24px}
- .nav a{margin-right:16px}
- .card{background:#fff;border:1px solid #e2e2e5;border-radius:8px;padding:20px;margin-bottom:16px;overflow-x:auto}
- table{border-collapse:collapse;width:100%;font-size:14px} td,th{padding:6px 8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
- button{font:inherit;padding:9px 16px;border:0;border-radius:5px;background:#0a5ca8;color:#fff;cursor:pointer}
- button[disabled]{background:#999;cursor:not-allowed}
- input,select{font:inherit;padding:6px;margin:4px 0 10px;max-width:100%}
- .ok{color:#0a7a2f;font-weight:600} .bad{color:#b00;font-weight:600} .warn{color:#a15c00;font-weight:600}
- .banner{padding:12px 16px;border-radius:6px;margin-bottom:16px}
- .banner.bad{background:#fde8e8} .banner.warn{background:#fff4dd} .banner.ok{background:#e6f5ea}
- pre{white-space:pre-wrap;background:#f6f6f6;padding:8px;font-size:12px;max-height:320px;overflow:auto}
- code{background:#eee;padding:1px 4px;border-radius:3px;font-size:12px;word-break:break-all}
- label{display:block;font-weight:600;font-size:14px}
-</style>"""
+STYLE = satoru_theme.STYLE   # shared with the exports page and the form builder's colours
 
 
 def page(title, body):
-    return (f'<!doctype html><html><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{html.escape(title)}</title>{STYLE}</head><body><div class="wrap">'
-            f'<div class="nav sub"><a href="../">Excel exports</a><a href="./">Forms</a></div>'
-            f'{body}</div></body></html>')
+    return (f'<!doctype html><html><head>{satoru_theme.page_head(title)}</head><body>'
+            f'{satoru_theme.header("forms", "../")}<div class="wrap">{body}</div></body></html>')
 
 
 def e(value):
@@ -762,8 +760,8 @@ def forms_page(couch, csrf, message=''):
         f'<tr><td><b>{e(title_text(d))}</b><br><code>{e(d.get("internalId"))}</code></td>'
         f'<td>{e(counts.get(d.get("internalId"), 0))}</td>'
         f'<td>{"<span class=ok>yes</span>" if d.get("internalId") in SCALE_SPECS else "<span class=warn>no</span>"}</td>'
-        f'<td>{"<span class=warn>archived</span>" if is_archived(d) else "active"}</td>'
-        f'<td><a href="history?form={urllib.parse.quote(d.get("internalId", ""))}">manage / history</a></td></tr>'
+        f'<td>{"<span class=warn>archived</span>" if is_archived(d) else "<span class=ok>active</span>"}</td>'
+        f'<td><a href="history?form={urllib.parse.quote(d.get("internalId", ""))}">Manage &amp; history</a></td></tr>'
         for d in docs)
     options = ''.join(f'<option value="{e(d.get("internalId"))}">{e(title_text(d))} ({e(d.get("internalId"))})</option>'
                       for d in docs)
@@ -771,6 +769,10 @@ def forms_page(couch, csrf, message=''):
 <h1>Forms</h1>
 <div class="sub">Upload a new version of a form as an Excel XLSForm. It is checked before anything goes live.</div>
 {message}
+<div class="card feature"><h2>Form builder</h2>
+<div class="sub">Build or edit forms on screen, with points per answer and automatic scores — no spreadsheet needed.
+Forms from the builder go through the same checks as an upload.</div>
+<div><a class="button" href="../builder/">Open the form builder</a></div></div>
 <div class="card"><h2>Upload a form</h2>
 <form method="post" action="check" enctype="multipart/form-data">
  <input type="hidden" name="csrf" value="{e(csrf)}">
@@ -889,7 +891,7 @@ def manage_card(couch, form_id, csrf):
         delete = (f'<p><b>Delete</b>: removes the form. A copy is kept in the history below. '
                   f'Type <code>{e(form_id)}</code> to confirm.</p><form method="post" action="delete">{hidden}'
                   f'<input type="text" name="confirm" autocomplete="off" placeholder="{e(form_id)}"> '
-                  f'<button style="background:#b00">Delete form</button></form>')
+                  f'<button class="danger">Delete form</button></form>')
     return f'<div class="card"><h2>{e(title_text(doc))}</h2>{archive}<hr>{delete}</div>'
 
 
@@ -942,6 +944,45 @@ class Panel:
             resp = self.couch._check(self.couch.session.get(url, timeout=60), 'Reading history file')
             return 200, resp.headers.get('Content-Type', 'application/octet-stream'), resp.content, \
                 f'{entry_id.split(":")[0]}-{name}'
+        return 404, 'text/plain', 'Not found'
+
+    # -- JSON API for the visual form builder (/exports/builder/) -------------
+    # Read-only. Publishing still goes through POST /check -> review -> publish,
+    # so a form from the builder gets exactly the same checks as an upload.
+    def handle_api_get(self, path, query, auth_cookie, user):
+        if path == '/api/session':
+            return 200, 'application/json', json.dumps({'user': user, 'csrf': self.csrf(auth_cookie)})
+        if path == '/api/forms':
+            counts = self.couch.report_counts()
+            forms = []
+            for doc in sorted(self.couch.app_forms(), key=lambda d: d['_id']):
+                form_id = doc['_id'][len('form:'):]
+                if not FORM_ID_RE.match(form_id):   # e.g. training:* cards
+                    continue
+                forms.append({
+                    'id': form_id,
+                    'title': title_text(doc),
+                    'archived': is_archived(doc),
+                    'reports': counts.get(doc.get('internalId') or form_id, 0),
+                    'media': sorted(n for n in (doc.get('_attachments') or {}) if n not in ('xml', 'form.html', 'model.xml')),
+                })
+            return 200, 'application/json', json.dumps({'forms': forms})
+        if path == '/api/form':
+            form_id = (query.get('id') or [''])[0]
+            if not FORM_ID_RE.match(form_id):
+                raise PanelError('Unknown form.')
+            doc = self.couch.get_doc(f'form:{form_id}', attachments='false')
+            if not doc or 'xml' not in (doc.get('_attachments') or {}):
+                raise PanelError(f'Form "{form_id}" was not found.')
+            return 200, 'application/xml', self.couch.get_attachment(doc['_id'], 'xml')
+        if path == '/api/form-media':
+            form_id, name = (query.get('id') or [''])[0], (query.get('name') or [''])[0]
+            doc = self.couch.get_doc(f'form:{form_id}', attachments='false') if FORM_ID_RE.match(form_id) else None
+            attachments = (doc or {}).get('_attachments') or {}
+            if name in ('', 'xml', 'form.html', 'model.xml') or name not in attachments:
+                raise PanelError('Unknown file.')
+            content_type = attachments[name].get('content_type') or 'application/octet-stream'
+            return 200, content_type, self.couch.get_attachment(doc['_id'], name)
         return 404, 'text/plain', 'Not found'
 
     def handle_post(self, path, content_type, body, auth_cookie, user):

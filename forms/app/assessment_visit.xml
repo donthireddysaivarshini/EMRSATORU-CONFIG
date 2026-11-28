@@ -245,10 +245,8 @@
       <bind nodeset="/data/g_patient/attendant_relation" type="string" relevant="/data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'attendant'"/>
       <bind nodeset="/data/g_patient/attendant_phone" type="string" relevant="/data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'attendant'" constraint="regex(., '^[0-9]{10}$')" jr:constraintMsg="Enter a valid 10-digit mobile number."/>
       <bind nodeset="/data/g_patient/other_person_name" type="string" relevant="/data/g_patient/assessment_conducted_for = 'other'" required="/data/g_patient/assessment_conducted_for = 'other'"/>
-      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'"/>
-      <setvalue ref="/data/g_patient/patient_name_confirm" value=" /data/inputs/contact/name " event="odk-instance-first-load"/>
-      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient'" required="/data/g_patient/assessment_conducted_for = 'patient'"/>
-      <setvalue ref="/data/g_patient/patient_cr_confirm" value=" /data/inputs/contact/cr_no " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'" calculate="if(. = '', /data/inputs/contact/name, .)"/>
+      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient'" required="/data/g_patient/assessment_conducted_for = 'patient'" calculate="if(. = '', /data/inputs/contact/cr_no, .)"/>
 
       <!-- 2. Consent Details -->
       <bind nodeset="/data/g_consent/consent_mode" type="string" required="true()"/>
@@ -256,8 +254,7 @@
       <bind nodeset="/data/g_consent/consent_doc" type="binary" required="false()"/>
 
       <!-- 3. Assessment Date & Staff Details -->
-      <bind nodeset="/data/g_assessment/assessment_datetime" type="dateTime" required="true()"/>
-      <setvalue ref="/data/g_assessment/assessment_datetime" value="now()" event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_assessment/assessment_datetime" type="dateTime" required="true()" calculate="if(. = '', now(), .)"/>
       <bind nodeset="/data/g_assessment/administered_by" type="string" required="true()"/>
       <bind nodeset="/data/g_assessment/uploaded_by" type="string" required="true()"/>
 
@@ -306,10 +303,8 @@
       <bind nodeset="/data/g_followup/notes_pdf" type="binary" relevant="/data/g_followup/notes_upload_format = 'pdf'" required="/data/g_followup/notes_upload_format = 'pdf'"/>
 
       <!-- 7. Staff Names (Assessed by / Reviewed by) -->
-      <bind nodeset="/data/g_followup/assessed_by" type="string" required="true()"/>
-      <setvalue ref="/data/g_followup/assessed_by" value=" /data/inputs/user/name " event="odk-instance-first-load"/>
-      <bind nodeset="/data/g_followup/reviewed_by" type="string" required="false()"/>
-      <setvalue ref="/data/g_followup/reviewed_by" value=" /data/inputs/user/name " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_followup/assessed_by" type="string" required="true()" calculate="if(. = '', /data/inputs/user/name, .)"/>
+      <bind nodeset="/data/g_followup/reviewed_by" type="string" required="false()" calculate="if(. = '', /data/inputs/user/name, .)"/>
 
       <!-- 8. Quality Control -->
       <bind nodeset="/data/g_office/qc_checked_by" type="string" required="false()"/>

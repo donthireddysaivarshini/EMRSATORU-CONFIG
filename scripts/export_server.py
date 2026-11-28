@@ -30,6 +30,7 @@ import argparse
 import hashlib
 import html
 import io
+import json
 import os
 import sys
 import tempfile
@@ -44,32 +45,16 @@ import requests
 from emr_common import EmrDb, classify_contacts, is_emr_report
 import export_emr
 import forms_panel
+import satoru_theme
 import scale_meta
 
 XLSX_MIME = ('application/vnd.openxmlformats-officedocument'
              '.spreadsheetml.sheet')
 
 PAGE = """<!doctype html>
-<html><head><meta charset="utf-8"><title>Satoru EMR exports</title>
-<style>
- body{{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f2f2f3;color:#1a1a1a}}
- .wrap{{max-width:760px;margin:0 auto;padding:32px 20px 64px}}
- h1{{font-size:22px;margin:0 0 4px}}
- .sub{{color:#666;font-size:13px;margin-bottom:28px}}
- .card{{background:#fff;border:1px solid #e2e2e5;border-radius:8px;padding:20px;margin-bottom:16px}}
- .card h2{{font-size:16px;margin:0 0 6px}}
- .card p{{color:#666;font-size:13px;margin:0 0 14px}}
- select{{font:inherit;padding:8px;border:1px solid #ccc;border-radius:5px;min-width:280px;background:#fff}}
- button{{font:inherit;padding:9px 16px;border:0;border-radius:5px;background:#0a5ca8;color:#fff;cursor:pointer}}
- button:hover{{background:#08498a}}
- .row{{display:flex;gap:10px;align-items:center;flex-wrap:wrap}}
- .date-group{{display:flex;gap:12px;align-items:center;margin:10px 0 14px;font-size:13px;color:#333;flex-wrap:wrap}}
- .date-group input[type=date]{{font:inherit;padding:5px 8px;border:1px solid #ccc;border-radius:4px;background:#fff}}
- .empty{{color:#999;font-style:italic}}
- code{{background:#eee;padding:1px 5px;border-radius:3px;font-size:12px}}
-</style></head><body><div class="wrap">
-<h1>Satoru EMR &mdash; Excel exports</h1>
-<div class="sub">Connected to <code>{host}</code> &middot; {ncamps} camps, {nparts} participants, {nreports} assessments &middot; <a href="forms/">Upload / manage forms</a></div>
+<html><head>{head}</head><body>{topbar}<div class="wrap">
+<h1>Excel exports</h1>
+<div class="sub">Connected to <code>{host}</code> &middot; {ncamps} camps, {nparts} participants, {nreports} assessments</div>
 
 <div class="card">
   <h2>Everyone</h2>
@@ -260,6 +245,28 @@ def same_origin(headers):
     return (urllib.parse.urlsplit(source).hostname or '').lower() == host
 
 
+BUILDER_DIR = os.environ.get('FORM_BUILDER_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'form-builder', 'dist'))
+BUILDER_TYPES = {
+    '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
+    '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
+    '.png': 'image/png', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2',
+    '.ttf': 'font/ttf', '.wasm': 'application/wasm', '.txt': 'text/plain', '.map': 'application/json',
+}
+
+
+def builder_file(rel_path):
+    """(content_type, bytes) for a file of the built form builder, or None.
+    Never serves anything outside BUILDER_DIR."""
+    root = os.path.realpath(BUILDER_DIR)
+    rel = rel_path.lstrip('/') or 'index.html'
+    full = os.path.realpath(os.path.join(root, rel))
+    if not (full == root or full.startswith(root + os.sep)) or not os.path.isfile(full):
+        return None
+    with open(full, 'rb') as f:
+        data = f.read()
+    return BUILDER_TYPES.get(os.path.splitext(full)[1].lower(), 'application/octet-stream'), data
+
+
 def make_handler(url, base_path='', require_login=True, check=None, live_forms=True):
     check = check or (lambda token: lookup_session(url, token))
     panel = forms_panel.Panel(url)
@@ -343,6 +350,17 @@ def make_handler(url, base_path='', require_login=True, check=None, live_forms=T
                 return self._fail('The forms page failed. Ask the admin to check the exports log.')
             self._send(*out)
 
+        def _forms_api(self, parsed, path):
+            try:
+                out = panel.handle_api_get(path[len('/forms'):], urllib.parse.parse_qs(parsed.query),
+                                           auth_cookie(self.headers.get('Cookie')), self.user)
+            except forms_panel.PanelError as exc:
+                return self._send(400, 'application/json', json.dumps({'error': str(exc)}))
+            except Exception as exc:                      # noqa: BLE001
+                sys.stderr.write(f'  FORMS API FAILED: {exc!r}\n')
+                return self._send(500, 'application/json', json.dumps({'error': 'The server could not read CHT. Try again.'}))
+            self._send(*out)
+
         def do_POST(self):
             if not self._allowed():
                 return
@@ -379,8 +397,17 @@ def make_handler(url, base_path='', require_login=True, check=None, live_forms=T
             if not self._allowed():
                 return
             parsed, path = self._route()
+            if path.startswith('/forms/api/'):
+                return self._forms_api(parsed, path)
             if path == '/forms' or path.startswith('/forms/'):
                 return self._forms_get(parsed, path)
+            if path == '/builder':
+                return self._redirect(f'{base_path}/builder/')
+            if path.startswith('/builder/'):
+                found = builder_file(path[len('/builder'):])
+                if found is None:
+                    return self.send_error(404)
+                return self._send(200, *found)
             if path in ('/', ''):
                 return self._page()
             if path == '/export':
@@ -440,6 +467,8 @@ def make_handler(url, base_path='', require_login=True, check=None, live_forms=T
                 return self._fail('Could not read the database. Try again.')
             host = urllib.parse.urlsplit(url).hostname or url
             body = PAGE.format(
+                head=satoru_theme.page_head('Satoru EMR exports'),
+                topbar=satoru_theme.header('exports', ''),
                 host=html.escape(host), ncamps=len(camps),
                 nparts=len(parts), nreports=nreports,
                 camp_options=_options(camps, 'camp-workbook='),
@@ -484,10 +513,12 @@ def make_handler(url, base_path='', require_login=True, check=None, live_forms=T
                              f'to user={self.user}\n')
 
         def _fail(self, message, status=500):
-            body = (f'<!doctype html><meta charset="utf-8">'
-                    f'<body style="font:15px system-ui;padding:32px">'
-                    f'<p style="color:#b00">{html.escape(message)}</p>'
-                    f'<p><a href=".">Back</a></p>').encode('utf-8')
+            root = f'{base_path}/'
+            body = (f'<!doctype html><html><head>{satoru_theme.page_head("Satoru EMR")}</head><body>'
+                    f'{satoru_theme.header("", root)}<div class="wrap">'
+                    f'<div class="banner bad">{html.escape(message)}</div>'
+                    f'<p><a href="javascript:history.back()">Go back</a> &middot; <a href=".">Start again</a></p>'
+                    f'</div></body></html>').encode('utf-8')
             self.send_response(status)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', str(len(body)))

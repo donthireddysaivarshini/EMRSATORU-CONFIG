@@ -69,7 +69,7 @@ describe('DST scoring', () => {
 
   it('assessment date in the future is refused', async () => {
     const { errors } = await fill(harness, 'dst', ['yes', '2099-01-01', '2098-06-01', 'no']);
-    expect(errors.map(e => e.question).join()).to.contain('Assessment date');
+    expect(errors.map(e => e.question).join()).to.contain('Date of assessment');
   });
 
   it('exactly 15 years on the assessment date is accepted, 15 years + 1 day refused', async () => {

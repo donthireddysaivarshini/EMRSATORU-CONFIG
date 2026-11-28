@@ -1,0 +1,33 @@
+/*
+ * Satoru Foundation look (satorufoundation.org): olive green #5e6f47 with
+ * golden yellow #ecc750, on warm sage neutrals instead of the default slate.
+ *
+ * Re-tints PrimeVue's surface scale, which every --odk-* background, border
+ * and muted-text token is built from, so light AND dark mode follow (dark
+ * uses the 800–950 end: #1e2b26 is the site's own dark tone). All text pairs
+ * keep WCAG AA: muted 600 on white 6.1:1, on sage 5.6:1; dark muted 400 on
+ * 900 6.7:1. High-contrast mode is excluded and keeps its own surfaces.
+ * Imported last in main.ts; 0,3,0 beats PrimeVue's runtime :root (0,1,0)
+ * and the generated/builder theme blocks (0,2,0).
+ */
+:root[data-ff-theme]:not([data-ff-contrast='high']) {
+  --p-surface-0: #fff;
+  --p-surface-50: #f9faf6;
+  --p-surface-100: #f4f6f0;
+  --p-surface-200: #e7ebe0;
+  --p-surface-300: #d5dbc9;
+  --p-surface-400: #a9b39b;
+  --p-surface-500: #7d8871;
+  --p-surface-600: #5b6552;
+  --p-surface-700: #434b3c;
+  --p-surface-800: #29342d;
+  --p-surface-900: #1e2b26;
+  --p-surface-950: #141e1a;
+  --satoru-gold: #ecc750;
+}
+
+/* Pages sit on sage (light) / deepest olive (dark); cards and panels keep
+ * the base surface, so they lift off the background like the website's. */
+body {
+  background: var(--odk-muted-background-color);
+}

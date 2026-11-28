@@ -1,0 +1,48 @@
+{
+  "satoru": {
+    "open": {
+      "button": "Ouvrir depuis CHT",
+      "title": "Ouvrir un formulaire depuis CHT",
+      "intro": "Voici les formulaires en ligne sur ce serveur CHT. En ouvrir un le copie dans l'éditeur ; rien ne change dans CHT avant la publication.",
+      "search": "Rechercher des formulaires",
+      "loading": "Chargement des formulaires depuis CHT…",
+      "empty": "Aucun formulaire trouvé.",
+      "reports": "aucun rapport | 1 rapport | {count} rapports",
+      "archived": "Archivé",
+      "openDraft": "Ouvrir mon brouillon",
+      "reloadLive": "Charger la version en ligne",
+      "open": "Ouvrir",
+      "failed": "Impossible d'ouvrir ce formulaire."
+    },
+    "publish": {
+      "button": "Publier sur CHT",
+      "tooltip": "Vérifier ce formulaire et l'envoyer à CHT",
+      "title": "Publier sur CHT",
+      "step1": "Le formulaire est converti et vérifié sur le serveur (conversion CHT, validation, tests de score).",
+      "step2": "Vous voyez chaque vérification sur une page de relecture.",
+      "step3": "Rien n'est mis en ligne avant d'appuyer sur Publier. La version actuelle est conservée dans l'historique et peut être restaurée.",
+      "loading": "Vérification de ce qui est sur CHT…",
+      "badId": "« {id} » ne peut pas servir d'identifiant CHT. Dans les paramètres du formulaire, utilisez des minuscules, des chiffres et _ (ex. hearing_screening).",
+      "hasErrors": "Corrigez d'abord le problème de ce formulaire. | Corrigez d'abord les {count} problèmes de ce formulaire.",
+      "replaceTitle": "Remplace le formulaire en ligne « {title} »",
+      "replaceHint": "Identifiant {id}. Aucun rapport pour l'instant. | Identifiant {id}. 1 rapport — les rapports existants gardent leurs données. | Identifiant {id}. {count} rapports — les rapports existants gardent leurs données.",
+      "newTitle": "Nouveau formulaire",
+      "newHint": "Sera ajouté à CHT sous {id}.",
+      "formTitle": "Titre affiché dans CHT",
+      "filledFor": "Rempli pour",
+      "forPerson": "Une personne",
+      "forPlace": "Un lieu",
+      "cancel": "Annuler",
+      "send": "Vérifier et relire",
+      "failed": "Impossible d'envoyer le formulaire à CHT.",
+      "noLink": "Ce formulaire n'est pas lié à un participant : CHT ne saura pas pour qui il a été rempli.",
+      "linkButton": "Lier à un participant",
+      "undoLink": "Lier à un participant",
+      "undoVersion": "Nouveau numéro de version"
+    },
+    "brand": {
+      "name": "Satoru Form Builder",
+      "tagline": "Créez des formulaires d'évaluation avec score automatique et publiez-les sur CHT."
+    }
+  }
+}
