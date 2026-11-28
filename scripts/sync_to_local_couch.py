@@ -91,25 +91,44 @@ def upload_contact_forms():
         with open(path, 'rb') as f:
             xml_bytes = f.read()
             
-        doc_id = f'form:contact:{form_id}'
-        existing = get_doc(doc_id)
-        doc = {
-            '_id': doc_id,
-            'type': 'form',
-            'internalId': form_id,
-            'xmlVersion': {'time': int(time.time() * 1000)},
-            '_attachments': {
-                'xml': {
-                    'content_type': 'application/xml',
-                    'data': base64.b64encode(xml_bytes).decode('ascii')
+        doc_ids = [f'form:contact:{form_id}']
+        if '-' in form_id:
+            parts = form_id.split('-')
+            doc_ids.append(f'form:contact:{parts[0]}:{parts[1]}')
+            
+        for doc_id in doc_ids:
+            existing = get_doc(doc_id)
+            doc = {
+                '_id': doc_id,
+                'type': 'form',
+                'internalId': form_id,
+                'xmlVersion': {'time': int(time.time() * 1000)},
+                '_attachments': {
+                    'xml': {
+                        'content_type': 'application/xml',
+                        'data': base64.b64encode(xml_bytes).decode('ascii')
+                    }
                 }
             }
-        }
-        if existing:
-            doc['_rev'] = existing['_rev']
-            
-        put_doc(doc)
-        print(f"  [OK] {doc_id}")
+            if existing:
+                doc['_rev'] = existing['_rev']
+                
+            put_doc(doc)
+            print(f"  [OK] {doc_id}")
+
+def update_user_roles():
+    print("\n=== Updating User Roles in _users DB ===")
+    users_url = 'https://medic:password@localhost:10443/_users'
+    r = session.get(f'{users_url}/org.couchdb.user:medic')
+    if r.status_code == 200:
+        u = r.json()
+        roles = list(set(u.get('roles', []) + ['admin', 'supervisor', 'intern', 'mm-online']))
+        u['roles'] = roles
+        r2 = session.put(f'{users_url}/org.couchdb.user:medic', json=u)
+        if r2.status_code in (200, 201):
+            print(f"  [OK] User medic roles updated: {roles}")
+        else:
+            print(f"  [WARNING] Could not update user medic roles: {r2.status_code} {r2.text}")
 
 def upload_settings():
     print("\n=== Updating Settings in Local CouchDB ===")
@@ -131,4 +150,20 @@ if __name__ == '__main__':
     upload_settings()
     upload_contact_forms()
     upload_app_forms()
+    update_user_roles()
+    
+    # Load sample data
+    try:
+        import load_sample_data
+        print("\n=== Loading Sample Data (NIMS Camp, Other Camp, Participants) ===")
+        docs = load_sample_data.build_docs()
+        # post via _bulk_docs
+        r = session.post(f'{COUCH_URL}/_bulk_docs', json={'docs': docs})
+        if r.status_code in (200, 201):
+            print(f"  [OK] Successfully loaded {len(docs)} sample documents (Camps & Participants)!")
+        else:
+            print(f"  [WARNING] Could not load sample docs: {r.status_code} {r.text}")
+    except Exception as e:
+        print(f"  [WARNING] Error loading sample data: {e}")
+        
     print("\n[SUCCESS] Local CouchDB fully updated! You can now open https://localhost:10443 and test.")

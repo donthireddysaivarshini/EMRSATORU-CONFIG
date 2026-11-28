@@ -9,6 +9,9 @@
     "supervisor": {
       "name": "usertype.supervisor",
       "offline": true
+    },
+    "admin": {
+      "name": "Administrator"
     }
   },
   "contact_types": [
@@ -6567,87 +6570,108 @@
   "search_exact_match": true,
   "permissions": {
     "can_browse_all_participants": [
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_view_participants": [
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_create_people": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_view_contacts": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_view_contacts_tab": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_view_reports": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_view_reports_tab": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_view_tasks": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_view_tasks_tab": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_create_places": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_edit_profile": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_export_all": [
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_export_contacts": [
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_edit": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_update_reports": [
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_verify_reports": [
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_delete_contacts": [],
     "can_delete_reports": [],
     "can_bulk_delete_reports": [],
     "can_create_records": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_view_analytics": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_view_analytics_tab": [
       "intern",
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_log_out_on_android": [
       "intern",
       "supervisor"
     ],
     "can_update_places": [
-      "supervisor"
+      "supervisor",
+      "admin"
     ],
     "can_update_people": [
-      "supervisor"
+      "supervisor",
+      "admin"
     ]
   },
   "forms": {},
