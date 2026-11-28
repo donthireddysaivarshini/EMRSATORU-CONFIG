@@ -63,14 +63,6 @@
               <moca_score/>
               <moca_interpretation/>
             </moca>
-            <moca_b>
-              <moca_b_score/>
-              <moca_b_interpretation/>
-            </moca_b>
-            <moca_telugu>
-              <moca_telugu_score/>
-              <moca_telugu_interpretation/>
-            </moca_telugu>
             <cog5>
               <cog5_score/>
               <cog5_interpretation/>
@@ -103,10 +95,14 @@
               <phq9_score/>
               <phq9_interpretation/>
             </phq9>
-            <vineland>
-              <vineland_score/>
-              <vineland_interpretation/>
-            </vineland>
+            <vsms>
+              <vsms_score/>
+              <vsms_interpretation/>
+            </vsms>
+            <vineland_v2>
+              <vineland_v2_score/>
+              <vineland_v2_interpretation/>
+            </vineland_v2>
             <stage1>
               <stage1_score/>
               <stage1_interpretation/>
@@ -152,6 +148,8 @@
           </meta>
         </data>
       </instance>
+      <instance id="contact-summary"/>
+      <instance id="user-contact-summary"/>
 
       <!-- Dropdown Instances -->
       <instance id="assessment_for_list">
@@ -195,9 +193,7 @@
 
       <instance id="scale_list">
         <root>
-          <item><name>moca</name><label>Montreal Cognitive Assessment (MoCA)</label></item>
-          <item><name>moca_b</name><label>MoCA-B (Basic)</label></item>
-          <item><name>moca_telugu</name><label>MoCA Version 7.1 Telugu</label></item>
+          <item><name>moca</name><label>MOCA (Integrated)</label></item>
           <item><name>cog5</name><label>CoG5 - Memory Screening Battery</label></item>
           <item><name>ad8</name><label>AD8 Dementia Screening Interview</label></item>
           <item><name>ddst</name><label>Denver Developmental Screening Test II (DDST-II)</label></item>
@@ -206,7 +202,8 @@
           <item><name>gds15</name><label>Geriatric Depression Scale (GDS-15)</label></item>
           <item><name>mse</name><label>Mental State Examination (MSE)</label></item>
           <item><name>phq9</name><label>PHQ-9 Depression Screening</label></item>
-          <item><name>vineland</name><label>Vineland Social Maturity Scale (VSMS)</label></item>
+          <item><name>vsms</name><label>Vineland Social Maturity Scale (VSMS)</label></item>
+          <item><name>vineland_v2</name><label>Vineland Social Maturity Scale (VSMS) v2</label></item>
           <item><name>stage1</name><label>Stage 1 - Memory Screening</label></item>
           <item><name>stage2</name><label>Stage 2 - Memory Assessment</label></item>
           <item><name>other</name><label>Other Assessment Scale</label></item>
@@ -245,8 +242,10 @@
       <bind nodeset="/data/g_patient/attendant_relation" type="string" relevant="/data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'attendant'"/>
       <bind nodeset="/data/g_patient/attendant_phone" type="string" relevant="/data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'attendant'" constraint="regex(., '^[0-9]{10}$')" jr:constraintMsg="Enter a valid 10-digit mobile number."/>
       <bind nodeset="/data/g_patient/other_person_name" type="string" relevant="/data/g_patient/assessment_conducted_for = 'other'" required="/data/g_patient/assessment_conducted_for = 'other'"/>
-      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'" calculate="if(. = '', /data/inputs/contact/name, .)"/>
-      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient'" required="/data/g_patient/assessment_conducted_for = 'patient'" calculate="if(. = '', /data/inputs/contact/cr_no, .)"/>
+      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'"/>
+      <setvalue ref="/data/g_patient/patient_name_confirm" value=" /data/inputs/contact/name " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient'" required="/data/g_patient/assessment_conducted_for = 'patient'"/>
+      <setvalue ref="/data/g_patient/patient_cr_confirm" value=" /data/inputs/contact/cr_no " event="odk-instance-first-load"/>
 
       <!-- 2. Consent Details -->
       <bind nodeset="/data/g_consent/consent_mode" type="string" required="true()"/>
@@ -254,7 +253,8 @@
       <bind nodeset="/data/g_consent/consent_doc" type="binary" required="false()"/>
 
       <!-- 3. Assessment Date & Staff Details -->
-      <bind nodeset="/data/g_assessment/assessment_datetime" type="dateTime" required="true()" calculate="if(. = '', now(), .)"/>
+      <bind nodeset="/data/g_assessment/assessment_datetime" type="dateTime" required="true()"/>
+      <setvalue ref="/data/g_assessment/assessment_datetime" value="now()" event="odk-instance-first-load"/>
       <bind nodeset="/data/g_assessment/administered_by" type="string" required="true()"/>
       <bind nodeset="/data/g_assessment/uploaded_by" type="string" required="true()"/>
 
@@ -262,10 +262,6 @@
       <bind nodeset="/data/g_assessment/scale_used" type="string" required="true()"/>
       <bind nodeset="/data/g_assessment/scales/moca/moca_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca')" required="selected(/data/g_assessment/scale_used, 'moca')"/>
       <bind nodeset="/data/g_assessment/scales/moca/moca_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca')" required="selected(/data/g_assessment/scale_used, 'moca')"/>
-      <bind nodeset="/data/g_assessment/scales/moca_b/moca_b_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca_b')" required="selected(/data/g_assessment/scale_used, 'moca_b')"/>
-      <bind nodeset="/data/g_assessment/scales/moca_b/moca_b_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca_b')" required="selected(/data/g_assessment/scale_used, 'moca_b')"/>
-      <bind nodeset="/data/g_assessment/scales/moca_telugu/moca_telugu_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca_telugu')" required="selected(/data/g_assessment/scale_used, 'moca_telugu')"/>
-      <bind nodeset="/data/g_assessment/scales/moca_telugu/moca_telugu_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca_telugu')" required="selected(/data/g_assessment/scale_used, 'moca_telugu')"/>
       <bind nodeset="/data/g_assessment/scales/cog5/cog5_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'cog5')" required="selected(/data/g_assessment/scale_used, 'cog5')"/>
       <bind nodeset="/data/g_assessment/scales/cog5/cog5_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'cog5')" required="selected(/data/g_assessment/scale_used, 'cog5')"/>
       <bind nodeset="/data/g_assessment/scales/ad8/ad8_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'ad8')" required="selected(/data/g_assessment/scale_used, 'ad8')"/>
@@ -282,8 +278,10 @@
       <bind nodeset="/data/g_assessment/scales/mse/mse_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'mse')" required="selected(/data/g_assessment/scale_used, 'mse')"/>
       <bind nodeset="/data/g_assessment/scales/phq9/phq9_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'phq9')" required="selected(/data/g_assessment/scale_used, 'phq9')"/>
       <bind nodeset="/data/g_assessment/scales/phq9/phq9_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'phq9')" required="selected(/data/g_assessment/scale_used, 'phq9')"/>
-      <bind nodeset="/data/g_assessment/scales/vineland/vineland_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'vineland')" required="selected(/data/g_assessment/scale_used, 'vineland')"/>
-      <bind nodeset="/data/g_assessment/scales/vineland/vineland_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'vineland')" required="selected(/data/g_assessment/scale_used, 'vineland')"/>
+      <bind nodeset="/data/g_assessment/scales/vsms/vsms_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'vsms')" required="selected(/data/g_assessment/scale_used, 'vsms')"/>
+      <bind nodeset="/data/g_assessment/scales/vsms/vsms_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'vsms')" required="selected(/data/g_assessment/scale_used, 'vsms')"/>
+      <bind nodeset="/data/g_assessment/scales/vineland_v2/vineland_v2_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'vineland_v2')" required="selected(/data/g_assessment/scale_used, 'vineland_v2')"/>
+      <bind nodeset="/data/g_assessment/scales/vineland_v2/vineland_v2_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'vineland_v2')" required="selected(/data/g_assessment/scale_used, 'vineland_v2')"/>
       <bind nodeset="/data/g_assessment/scales/stage1/stage1_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'stage1')" required="selected(/data/g_assessment/scale_used, 'stage1')"/>
       <bind nodeset="/data/g_assessment/scales/stage1/stage1_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'stage1')" required="selected(/data/g_assessment/scale_used, 'stage1')"/>
       <bind nodeset="/data/g_assessment/scales/stage2/stage2_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'stage2')" required="selected(/data/g_assessment/scale_used, 'stage2')"/>
@@ -303,8 +301,10 @@
       <bind nodeset="/data/g_followup/notes_pdf" type="binary" relevant="/data/g_followup/notes_upload_format = 'pdf'" required="/data/g_followup/notes_upload_format = 'pdf'"/>
 
       <!-- 7. Staff Names (Assessed by / Reviewed by) -->
-      <bind nodeset="/data/g_followup/assessed_by" type="string" required="true()" calculate="if(. = '', /data/inputs/user/name, .)"/>
-      <bind nodeset="/data/g_followup/reviewed_by" type="string" required="false()" calculate="if(. = '', /data/inputs/user/name, .)"/>
+      <bind nodeset="/data/g_followup/assessed_by" type="string" required="true()"/>
+      <setvalue ref="/data/g_followup/assessed_by" value=" /data/inputs/user/name " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_followup/reviewed_by" type="string" required="false()"/>
+      <setvalue ref="/data/g_followup/reviewed_by" value=" /data/inputs/user/name " event="odk-instance-first-load"/>
 
       <!-- 8. Quality Control -->
       <bind nodeset="/data/g_office/qc_checked_by" type="string" required="false()"/>
@@ -437,30 +437,12 @@
       <group ref="/data/g_assessment/scales">
         <label>Scale Results &amp; Interpretation</label>
         <group ref="/data/g_assessment/scales/moca" appearance="field-list">
-          <label>Montreal Cognitive Assessment (MoCA)</label>
+          <label>MOCA (Integrated)</label>
           <input ref="/data/g_assessment/scales/moca/moca_score">
-            <label>MoCA Score / Result*</label>
+            <label>MOCA (Integrated) Score / Result*</label>
           </input>
           <input ref="/data/g_assessment/scales/moca/moca_interpretation">
-            <label>MoCA Interpretation*</label>
-          </input>
-        </group>
-        <group ref="/data/g_assessment/scales/moca_b" appearance="field-list">
-          <label>MoCA-B (Basic)</label>
-          <input ref="/data/g_assessment/scales/moca_b/moca_b_score">
-            <label>MoCA-B Score / Result*</label>
-          </input>
-          <input ref="/data/g_assessment/scales/moca_b/moca_b_interpretation">
-            <label>MoCA-B Interpretation*</label>
-          </input>
-        </group>
-        <group ref="/data/g_assessment/scales/moca_telugu" appearance="field-list">
-          <label>MoCA Version 7.1 Telugu</label>
-          <input ref="/data/g_assessment/scales/moca_telugu/moca_telugu_score">
-            <label>MoCA Telugu Score / Result*</label>
-          </input>
-          <input ref="/data/g_assessment/scales/moca_telugu/moca_telugu_interpretation">
-            <label>MoCA Telugu Interpretation*</label>
+            <label>MOCA (Integrated) Interpretation*</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/cog5" appearance="field-list">
@@ -535,13 +517,22 @@
             <label>PHQ-9 Interpretation*</label>
           </input>
         </group>
-        <group ref="/data/g_assessment/scales/vineland" appearance="field-list">
+        <group ref="/data/g_assessment/scales/vsms" appearance="field-list">
           <label>Vineland Social Maturity Scale (VSMS)</label>
-          <input ref="/data/g_assessment/scales/vineland/vineland_score">
+          <input ref="/data/g_assessment/scales/vsms/vsms_score">
             <label>VSMS Score / Result*</label>
           </input>
-          <input ref="/data/g_assessment/scales/vineland/vineland_interpretation">
+          <input ref="/data/g_assessment/scales/vsms/vsms_interpretation">
             <label>VSMS Interpretation*</label>
+          </input>
+        </group>
+        <group ref="/data/g_assessment/scales/vineland_v2" appearance="field-list">
+          <label>Vineland Social Maturity Scale (VSMS) v2</label>
+          <input ref="/data/g_assessment/scales/vineland_v2/vineland_v2_score">
+            <label>VSMS v2 Score / Result*</label>
+          </input>
+          <input ref="/data/g_assessment/scales/vineland_v2/vineland_v2_interpretation">
+            <label>VSMS v2 Interpretation*</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/stage1" appearance="field-list">

@@ -22,9 +22,7 @@ REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP_DIR = os.path.join(REPO_DIR, 'forms', 'app')
 
 SCALES = [
-    ('moca', 'Montreal Cognitive Assessment (MoCA)', 'MoCA'),
-    ('moca_b', 'MoCA-B (Basic)', 'MoCA-B'),
-    ('moca_telugu', 'MoCA Version 7.1 Telugu', 'MoCA Telugu'),
+    ('moca', 'MOCA (Integrated)', 'MOCA (Integrated)'),
     ('cog5', 'CoG5 - Memory Screening Battery', 'CoG-5'),
     ('ad8', 'AD8 Dementia Screening Interview', 'AD8'),
     ('ddst', 'Denver Developmental Screening Test II (DDST-II)', 'DDST-II'),
@@ -33,7 +31,8 @@ SCALES = [
     ('gds15', 'Geriatric Depression Scale (GDS-15)', 'GDS-15'),
     ('mse', 'Mental State Examination (MSE)', 'MSE'),
     ('phq9', 'PHQ-9 Depression Screening', 'PHQ-9'),
-    ('vineland', 'Vineland Social Maturity Scale (VSMS)', 'VSMS'),
+    ('vsms', 'Vineland Social Maturity Scale (VSMS)', 'VSMS'),
+    ('vineland_v2', 'Vineland Social Maturity Scale (VSMS) v2', 'VSMS v2'),
     ('stage1', 'Stage 1 - Memory Screening', 'Stage 1'),
     ('stage2', 'Stage 2 - Memory Assessment', 'Stage 2'),
     ('other', 'Other Assessment Scale', 'Other Scale'),
@@ -202,6 +201,8 @@ def generate_form():
           </meta>
         </data>
       </instance>
+      <instance id="contact-summary"/>
+      <instance id="user-contact-summary"/>
 
       <!-- Dropdown Instances -->
       <instance id="assessment_for_list">

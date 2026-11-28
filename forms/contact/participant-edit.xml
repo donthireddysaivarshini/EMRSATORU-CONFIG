@@ -302,36 +302,36 @@
 
       <!-- 1. Date -->
       <input ref="/data/participant/registration_date">
-        <label>Date*</label>
+        <label>Date</label>
       </input>
 
       <!-- 2. Ward / Dept No -->
       <select1 ref="/data/participant/ward_dept_no">
-        <label>Ward / Dept No*</label>
+        <label>Ward / Dept No</label>
         <itemset nodeset="instance('ward_dept_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/participant/ward_dept_no_other">
-        <label>Specify Ward / Department No*</label>
+        <label>Specify Ward / Department No</label>
       </input>
 
       <!-- 3. Hospital Name -->
       <select1 ref="/data/participant/hospital_name">
-        <label>Hospital Name*</label>
+        <label>Hospital Name</label>
         <itemset nodeset="instance('hospital_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/participant/hospital_name_other">
-        <label>Specify Hospital Name*</label>
+        <label>Specify Hospital Name</label>
       </input>
 
       <!-- 4. Assessment conducted for -->
       <select1 ref="/data/participant/assessment_conducted_for">
-        <label>Assessment conducted for*</label>
+        <label>Assessment conducted for</label>
         <itemset nodeset="instance('assessment_for_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -340,26 +340,26 @@
 
       <!-- 5. Conditional: Attendant / Other -->
       <input ref="/data/participant/attendant_name">
-        <label>Attendant Name*</label>
+        <label>Attendant Name</label>
       </input>
       <select1 ref="/data/participant/attendant_relation">
-        <label>Attendant Relation to Patient*</label>
+        <label>Attendant Relation to Patient</label>
         <itemset nodeset="instance('relation_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/participant/attendant_phone">
-        <label>Attendant Phone Number (10 digits)*</label>
+        <label>Attendant Phone Number (10 digits)</label>
       </input>
 
       <input ref="/data/participant/other_person_name">
-        <label>Specified Person Name*</label>
+        <label>Specified Person Name</label>
       </input>
 
       <!-- Patient Name -->
       <input ref="/data/participant/name">
-        <label>Patient Name*</label>
+        <label>Patient Name</label>
       </input>
 
       <!-- 6. CR No -->
@@ -370,13 +370,13 @@
 
       <!-- 7. Aadhaar -->
       <input ref="/data/participant/aadhaar_last4">
-        <label>Aadhaar (last 4 digits)*</label>
+        <label>Aadhaar (last 4 digits)</label>
         <hint>Enter exactly the last 4 digits of Aadhaar number.</hint>
       </input>
 
       <!-- 8. Age -->
       <input ref="/data/participant/age">
-        <label>Age (in completed years)*</label>
+        <label>Age (in completed years)</label>
       </input>
 
       <!-- 9. Year of birth -->
@@ -387,22 +387,22 @@
 
       <!-- 10. Place of birth -->
       <input ref="/data/participant/place_of_birth">
-        <label>Place of birth (village / town)*</label>
+        <label>Place of birth (village / town)</label>
       </input>
 
       <!-- 11. Mother's name -->
       <input ref="/data/participant/mother_name">
-        <label>Mother's name*</label>
+        <label>Mother's name</label>
       </input>
 
       <!-- Unique ID Note -->
       <input ref="/data/participant/patient_unique_id_note">
-        <label> **Patient Unique ID:** <output value=" /data/participant/patient_unique_id "/></label>
+        <label> Patient Unique ID: <output value=" /data/participant/patient_unique_id "/></label>
       </input>
 
       <!-- 12. Sex -->
       <select1 ref="/data/participant/gender">
-        <label>Sex*</label>
+        <label>Sex</label>
         <itemset nodeset="instance('gender_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -411,7 +411,7 @@
 
       <!-- 13. Education -->
       <select1 ref="/data/participant/education_level">
-        <label>Education (Highest level completed)*</label>
+        <label>Education (Highest level completed)</label>
         <itemset nodeset="instance('education_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -420,95 +420,95 @@
 
       <!-- 14. Current Status -->
       <select1 ref="/data/participant/current_status">
-        <label>Current Status*</label>
+        <label>Current Status</label>
         <itemset nodeset="instance('current_status_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/participant/current_status_other">
-        <label>Specify Current Status*</label>
+        <label>Specify Current Status</label>
       </input>
 
       <!-- 15. Occupation -->
       <select1 ref="/data/participant/occupation">
-        <label>Occupation*</label>
+        <label>Occupation</label>
         <itemset nodeset="instance('occupation_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/participant/occupation_other">
-        <label>Specify Occupation*</label>
+        <label>Specify Occupation</label>
       </input>
 
       <!-- 16. Phone Number -->
       <select1 ref="/data/participant/phone_country_code">
-        <label>Country Code*</label>
+        <label>Country Code</label>
         <itemset nodeset="instance('country_code_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/participant/phone_number">
-        <label>10-digit Mobile Number*</label>
+        <label>10-digit Mobile Number</label>
         <hint>Enter 10-digit mobile number without country code or spaces.</hint>
       </input>
 
       <!-- 17. Address -->
       <select1 ref="/data/participant/state">
-        <label>State*</label>
+        <label>State</label>
         <itemset nodeset="instance('state_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/participant/state_other">
-        <label>Specify State*</label>
+        <label>Specify State</label>
       </input>
 
       <select1 ref="/data/participant/district">
-        <label>District*</label>
+        <label>District</label>
         <itemset nodeset="instance('district_list')/root/item[state=/data/participant/state or (state='other' and /data/participant/state='other')]">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/participant/district_other">
-        <label>Specify District*</label>
+        <label>Specify District</label>
       </input>
 
       <input ref="/data/participant/city_village">
-        <label>City / Town / Village*</label>
+        <label>City / Town / Village</label>
       </input>
 
       <!-- 18. Department (referral) -->
       <select1 ref="/data/participant/referral_department">
-        <label>Department (referral)*</label>
+        <label>Department (referral)</label>
         <itemset nodeset="instance('ward_dept_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/participant/referral_department_other">
-        <label>Specify Department*</label>
+        <label>Specify Department</label>
       </input>
 
       <!-- 19. Referred by (doctor name) -->
       <select1 ref="/data/participant/referred_by">
-        <label>Referred by (doctor name)*</label>
+        <label>Referred by (doctor name)</label>
         <itemset nodeset="instance('doctor_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/participant/referred_by_other">
-        <label>Specify Doctor Name*</label>
+        <label>Specify Doctor Name</label>
       </input>
 
       <!-- 20. Health complaint -->
       <select ref="/data/participant/referral_complaint">
-        <label>Health complaint &amp; reason for referral*</label>
+        <label>Health complaint &amp; reason for referral</label>
         <hint>Select all that apply.</hint>
         <itemset nodeset="instance('complaint_list')/root/item">
           <value ref="name"/>
@@ -516,7 +516,7 @@
         </itemset>
       </select>
       <input ref="/data/participant/referral_complaint_other">
-        <label>Specify Other Health Complaint*</label>
+        <label>Specify Other Health Complaint</label>
       </input>
 
       <!-- 21. Notes -->

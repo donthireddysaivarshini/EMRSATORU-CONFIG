@@ -7,8 +7,8 @@
   ],
   "icon": "icon-healthcare-assessment",
   "context": {
-    "person": true,
+    "person": false,
     "place": false,
-    "expression": "!contact || summary.is_participant"
+    "expression": "false"
   }
 }

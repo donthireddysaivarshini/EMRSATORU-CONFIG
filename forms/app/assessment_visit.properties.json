@@ -9,6 +9,6 @@
   "context": {
     "person": true,
     "place": false,
-    "expression": "!contact || summary.is_participant"
+    "expression": "!contact || !summary || summary.is_participant"
   }
 }
