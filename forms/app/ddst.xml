@@ -27,10 +27,29 @@
               <age/>
               <gender/>
               <date_of_birth/>
+              <cr_no/>
             </contact>
           </inputs>
           <patient_uuid/>
           <patient_name/>
+                    <g_patient>
+            <conducted_for/>
+            <patient_name_confirm/>
+            <patient_cr_confirm/>
+            <attendant_name/>
+            <attendant_relation/>
+            <attendant_phone/>
+            <other_person_name/>
+            <consent_confirmed/>
+            <assessment_date/>
+            <patient_age/>
+            <administered_by/>
+          </g_patient>
+          <g_timing_start>
+            <action_start/>
+            <assessment_start_time/>
+            <start_time_display/>
+          </g_timing_start>
           <g_meta>
             <test_date/>
             <child_dob/>
@@ -313,7 +332,15 @@
           <overall/>
           <scoring_version/>
           <result_note/>
+                    <g_timing_end>
+            <action_end/>
+            <assessment_end_time/>
+            <end_time_display/>
+            <assessment_duration_seconds/>
+            <assessment_duration_display/>
+          </g_timing_end>
           <g_supporting_docs>
+            <upload_format/>
             <upload_scale_image type="binary"/>
             <upload_scale_pdf type="binary"/>
             <upload_caption/>
@@ -325,7 +352,75 @@
       </instance>
       <instance id="contact-summary"/>
       <instance id="user-contact-summary"/>
-      <instance id="yesno">
+      
+      <instance id="conducted_for_list">
+        <root>
+          <item>
+            <name>patient</name>
+            <label>Patient</label>
+          </item>
+          <item>
+            <name>attendant</name>
+            <label>Attendant</label>
+          </item>
+          <item>
+            <name>other</name>
+            <label>Other</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="relation_list">
+        <root>
+          <item><name>father</name><label>Father</label></item>
+          <item><name>mother</name><label>Mother</label></item>
+          <item><name>spouse</name><label>Spouse</label></item>
+          <item><name>child</name><label>Child (Son/Daughter)</label></item>
+          <item><name>sibling</name><label>Sibling (Brother/Sister)</label></item>
+          <item><name>other</name><label>Other Relative / Friend</label></item>
+        </root>
+      </instance>
+      <instance id="upload_format_list">
+        <root>
+          <item>
+            <name>image</name>
+            <label>Image</label>
+          </item>
+          <item>
+            <name>pdf</name>
+            <label>PDF</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="start_action_list">
+        <root>
+          <item>
+            <name>start</name>
+            <label>Start Assessment Now</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="end_action_list">
+        <root>
+          <item>
+            <name>end</name>
+            <label>End Assessment Now</label>
+          </item>
+        </root>
+      </instance>
+
+      <instance id="consent_yes_no">
+        <root>
+          <item>
+            <name>yes</name>
+            <label>Yes</label>
+          </item>
+          <item>
+            <name>no</name>
+            <label>No</label>
+          </item>
+        </root>
+      </instance>
+<instance id="yesno">
         <root>
           <item>
             <name>yes</name>
@@ -382,8 +477,53 @@
       <bind nodeset="/data/inputs/contact/date_of_birth" type="string"/>
       <bind nodeset="/data/patient_uuid" type="string" calculate="../inputs/contact/_id"/>
       <bind nodeset="/data/patient_name" type="string" calculate="../inputs/contact/name"/>
-      <bind nodeset="/data/g_meta/test_date" type="date" required="true()" constraint=". &lt;= today()" jr:constraintMsg="The date cannot be in the future." calculate="if(. = '', today(), .)"/>
-      <bind nodeset="/data/g_meta/child_dob" type="date" required="true()" constraint=". &lt;=  /data/g_meta/test_date " jr:constraintMsg="Date of birth must be on or before the test date."/>
+      <!-- Standardized Patient Details & Identification -->
+      <bind nodeset="/data/inputs/contact/cr_no" type="string"/>
+      <bind nodeset="/data/g_patient/conducted_for" type="string" required="true()"/>
+      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="../conducted_for = 'patient' or ../conducted_for = 'attendant'" required="../conducted_for = 'patient' or ../conducted_for = 'attendant'"/>
+      <setvalue ref="/data/g_patient/patient_name_confirm" value=" /data/inputs/contact/name " event="odk-instance-first-load"/>
+      
+      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="../conducted_for = 'patient'" required="../conducted_for = 'patient'"/>
+      <setvalue ref="/data/g_patient/patient_cr_confirm" value=" /data/inputs/contact/cr_no " event="odk-instance-first-load"/>
+
+      <bind nodeset="/data/g_patient/attendant_name" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'"/>
+      <bind nodeset="/data/g_patient/attendant_relation" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'"/>
+      <bind nodeset="/data/g_patient/attendant_phone" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'" constraint="regex(., '^[0-9]{10}$')" jr:constraintMsg="Enter a valid 10-digit mobile number."/>
+
+      <bind nodeset="/data/g_patient/other_person_name" type="string" relevant="../conducted_for = 'other'" required="../conducted_for = 'other'"/>
+
+      <bind nodeset="/data/g_patient/consent_confirmed" type="string" required="true()"/>
+      <bind nodeset="/data/g_patient/assessment_date" type="date" required="true()" calculate="if(. = '', today(), .)" constraint=". &lt;= today()" jr:constraintMsg="Date of assessment cannot be in the future."/>
+      
+      <!-- Optional Age: retrieved from contact, editable, optional -->
+      <bind nodeset="/data/g_patient/patient_age" type="int" required="false()"/>
+      <setvalue ref="/data/g_patient/patient_age" value=" /data/inputs/contact/age " event="odk-instance-first-load"/>
+
+      <!-- Administered By / Clinical Staff Name -->
+      <bind nodeset="/data/g_patient/administered_by" type="string" required="true()"/>
+      <setvalue ref="/data/g_patient/administered_by" value=" /data/inputs/user/name " event="odk-instance-first-load"/>
+
+      <!-- Backward Compatibility & Sync for date_target -->
+      <bind nodeset="/data/g_meta/test_date" type="date" calculate="/data/g_patient/assessment_date"/>
+
+      <!-- Safe DOB calculation to protect CA and DQ/SQ scoring -->
+      <bind nodeset="/data/g_meta/child_dob" type="date" calculate="if(/data/inputs/contact/date_of_birth != '', /data/inputs/contact/date_of_birth, if(/data/g_patient/patient_age != '', date(decimal-date-time(today()) - (/data/g_patient/patient_age * 365.25)), ''))"/>
+
+      <!-- Start Timestamp Trigger -->
+      <bind nodeset="/data/g_timing_start/action_start" type="string" required="true()"/>
+      <bind nodeset="/data/g_timing_start/assessment_start_time" type="dateTime" calculate="if(/data/g_timing_start/action_start = 'start' and . = '', now(), .)" readonly="true()"/>
+      <bind nodeset="/data/g_timing_start/start_time_display" readonly="true()" type="string" relevant="/data/g_timing_start/assessment_start_time != ''"/>
+
+      <!-- End Timestamp Trigger & Duration -->
+      <bind nodeset="/data/g_timing_end/action_end" type="string" required="true()"/>
+      <bind nodeset="/data/g_timing_end/assessment_end_time" type="dateTime" calculate="if(/data/g_timing_end/action_end = 'end' and . = '', now(), .)" constraint=". &gt;= /data/g_timing_start/assessment_start_time" jr:constraintMsg="Assessment end time cannot be earlier than start time." readonly="true()"/>
+      <bind nodeset="/data/g_timing_end/end_time_display" readonly="true()" type="string" relevant="/data/g_timing_end/assessment_end_time != ''"/>
+      <bind nodeset="/data/g_timing_end/assessment_duration_seconds" type="int" calculate="if(/data/g_timing_end/assessment_end_time != '' and /data/g_timing_start/assessment_start_time != '', round((decimal-date-time(/data/g_timing_end/assessment_end_time) - decimal-date-time(/data/g_timing_start/assessment_start_time)) * 86400), '')"/>
+      <bind nodeset="/data/g_timing_end/assessment_duration_display" readonly="true()" type="string" relevant="/data/g_timing_end/assessment_end_time != ''"/>
+
+      <!-- Supporting Docs / Upload Format -->
+      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="false()"/>
+
       <bind nodeset="/data/g_meta/ca_days" type="string" calculate="int( /data/g_meta/test_date  -  /data/g_meta/child_dob )"/>
       <bind nodeset="/data/g_meta/ca_months_dec" type="string" calculate=" /data/g_meta/ca_days  div 30.4375"/>
       <bind nodeset="/data/g_meta/dob_warning" readonly="true()" type="string" relevant=" /data/g_meta/child_dob  = '' or  /data/g_meta/ca_days  &lt; 0"/>
@@ -654,33 +794,27 @@
       <bind nodeset="/data/overall" type="string" calculate="if( /data/d_ps_status  = 'Suspect' or  /data/d_fm_status  = 'Suspect' or  /data/d_lang_status  = 'Suspect' or  /data/d_gm_status  = 'Suspect' or  /data/caution_domains  &gt;= 2, 'Suspect', 'Normal')"/>
       <bind nodeset="/data/scoring_version" type="string" calculate="'ddst-ii-nims-v1'"/>
       <bind nodeset="/data/result_note" readonly="true()" type="string"/>
-      <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary"/>
-      <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary"/>
+      <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary" relevant="../upload_format = \'image\'" required="../upload_format = \'image\'"/>
+      <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary" relevant="../upload_format = \'pdf\'" required="../upload_format = \'pdf\'"/>
       <bind nodeset="/data/g_supporting_docs/upload_caption" type="string"/>
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
     </model>
   </h:head>
   <h:body>
     <group appearance="field-list" ref="/data/inputs">
-      <label>Participant</label>
+      <label>Patient</label>
       <group appearance="field-list" ref="/data/inputs/user">
         <label>User</label>
       </group>
       <group appearance="field-list" ref="/data/inputs/contact">
-        <label>Participant</label>
+        <label>Patient</label>
         <input ref="/data/inputs/contact/_id" appearance="select-contact type-participant">
-          <label>Select participant</label>
+          <label>Select patient</label>
         </input>
       </group>
     </group>
     <group ref="/data/g_meta">
       <label>Test Information</label>
-      <input ref="/data/g_meta/test_date">
-        <label>Test date</label>
-      </input>
-      <input ref="/data/g_meta/child_dob">
-        <label>Child date of birth</label>
-      </input>
       <input ref="/data/g_meta/dob_warning">
         <label>**WARNING:** Child date of birth is missing or invalid. Please enter DOB before scoring. Do not guess age.</label>
       </input>

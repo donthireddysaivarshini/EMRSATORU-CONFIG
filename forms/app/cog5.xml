@@ -40,13 +40,31 @@
               <sex/>
               <age/>
               <phone/>
+              <cr_no/>
             </contact>
           </inputs>
           <patient_uuid/>
           <patient_id/>
           <patient_name/>
           <screened_by/>
-          <screened_by_name/>
+          <screened_by_name/>          <g_patient>
+            <conducted_for/>
+            <patient_name_confirm/>
+            <patient_cr_confirm/>
+            <attendant_name/>
+            <attendant_relation/>
+            <attendant_phone/>
+            <other_person_name/>
+            <consent_confirmed/>
+            <assessment_date/>
+            <patient_age/>
+            <administered_by/>
+          </g_patient>
+          <g_timing_start>
+            <action_start/>
+            <assessment_start_time/>
+            <start_time_display/>
+          </g_timing_start>
           <g_participant>
             <consent_confirmed/>
             <patient_name_display/>
@@ -143,8 +161,15 @@
             <display_overall/>
             <Survey_Status_cog5/>
             <Reason_for_Dropout_cog5/>
-          </grp_cog5_scale>
+          </grp_cog5_scale>          <g_timing_end>
+            <action_end/>
+            <assessment_end_time/>
+            <end_time_display/>
+            <assessment_duration_seconds/>
+            <assessment_duration_display/>
+          </g_timing_end>
           <g_supporting_docs>
+            <upload_format/>
             <upload_scale_image/>
             <upload_scale_pdf/>
           </g_supporting_docs>
@@ -155,6 +180,61 @@
       </instance>
       <instance id="contact-summary"/>
       <instance id="user-contact-summary"/>
+      
+      <instance id="conducted_for_list">
+        <root>
+          <item>
+            <name>patient</name>
+            <label>Patient</label>
+          </item>
+          <item>
+            <name>attendant</name>
+            <label>Attendant</label>
+          </item>
+          <item>
+            <name>other</name>
+            <label>Other</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="relation_list">
+        <root>
+          <item><name>father</name><label>Father</label></item>
+          <item><name>mother</name><label>Mother</label></item>
+          <item><name>spouse</name><label>Spouse</label></item>
+          <item><name>child</name><label>Child (Son/Daughter)</label></item>
+          <item><name>sibling</name><label>Sibling (Brother/Sister)</label></item>
+          <item><name>other</name><label>Other Relative / Friend</label></item>
+        </root>
+      </instance>
+      <instance id="upload_format_list">
+        <root>
+          <item>
+            <name>image</name>
+            <label>Image</label>
+          </item>
+          <item>
+            <name>pdf</name>
+            <label>PDF</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="start_action_list">
+        <root>
+          <item>
+            <name>start</name>
+            <label>Start Assessment Now</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="end_action_list">
+        <root>
+          <item>
+            <name>end</name>
+            <label>End Assessment Now</label>
+          </item>
+        </root>
+      </instance>
       <instance id="yes_no">
         <root>
           <item>
@@ -620,10 +700,53 @@
       <bind nodeset="/data/patient_name" type="string" calculate="../inputs/contact/name"/>
       <bind nodeset="/data/screened_by" type="string" calculate="../inputs/user/contact_id"/>
       <bind nodeset="/data/screened_by_name" type="string" calculate="../inputs/user/name"/>
-      <bind nodeset="/data/g_participant/consent_confirmed" type="string" required="true()"/>
-      <bind nodeset="/data/g_participant/patient_name_display" type="string" required="true()" calculate="if(. = '',  /data/patient_name , .)"/>
-      <bind nodeset="/data/g_participant/assessment_date" type="date" required="true()" calculate="if(. = '', today(), .)" constraint=". &lt;= today()" jr:constraintMsg="Date of assessment cannot be in the future."/>
-      <bind nodeset="/data/g_participant/dob" type="date" required="true()" constraint=". &lt;= today()" jr:constraintMsg="Date of birth cannot be in the future."/>
+      <!-- Standardized Patient Details & Identification -->
+      <bind nodeset="/data/inputs/contact/cr_no" type="string"/>
+      <bind nodeset="/data/g_patient/conducted_for" type="string" required="true()"/>
+      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="../conducted_for = 'patient' or ../conducted_for = 'attendant'" required="../conducted_for = 'patient' or ../conducted_for = 'attendant'"/>
+      <setvalue ref="/data/g_patient/patient_name_confirm" value=" /data/inputs/contact/name " event="odk-instance-first-load"/>
+      
+      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="../conducted_for = 'patient'" required="../conducted_for = 'patient'"/>
+      <setvalue ref="/data/g_patient/patient_cr_confirm" value=" /data/inputs/contact/cr_no " event="odk-instance-first-load"/>
+
+      <bind nodeset="/data/g_patient/attendant_name" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'"/>
+      <bind nodeset="/data/g_patient/attendant_relation" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'"/>
+      <bind nodeset="/data/g_patient/attendant_phone" type="string" relevant="../conducted_for = 'attendant'" required="../conducted_for = 'attendant'" constraint="regex(., '^[0-9]{10}$')" jr:constraintMsg="Enter a valid 10-digit mobile number."/>
+
+      <bind nodeset="/data/g_patient/other_person_name" type="string" relevant="../conducted_for = 'other'" required="../conducted_for = 'other'"/>
+
+      <bind nodeset="/data/g_patient/consent_confirmed" type="string" required="true()"/>
+      <bind nodeset="/data/g_patient/assessment_date" type="date" required="true()" calculate="if(. = '', today(), .)" constraint=". &lt;= today()" jr:constraintMsg="Date of assessment cannot be in the future."/>
+      
+      <!-- Optional Age: retrieved from contact, editable, optional -->
+      <bind nodeset="/data/g_patient/patient_age" type="int" required="false()"/>
+      <setvalue ref="/data/g_patient/patient_age" value=" /data/inputs/contact/age " event="odk-instance-first-load"/>
+
+      <!-- Administered By / Clinical Staff Name -->
+      <bind nodeset="/data/g_patient/administered_by" type="string" required="true()"/>
+      <setvalue ref="/data/g_patient/administered_by" value=" /data/inputs/user/name " event="odk-instance-first-load"/>
+
+      <!-- Backward Compatibility Binds for g_participant -->
+      <bind nodeset="/data/g_participant/consent_confirmed" type="string" calculate="/data/g_patient/consent_confirmed"/>
+      <bind nodeset="/data/g_participant/patient_name_display" type="string" calculate="/data/g_patient/patient_name_confirm"/>
+      <bind nodeset="/data/g_participant/assessment_date" type="string" calculate="/data/g_patient/assessment_date"/>
+      <bind nodeset="/data/g_participant/dob" type="string" required="false()"/>
+
+      <!-- Start Timestamp Trigger -->
+      <bind nodeset="/data/g_timing_start/action_start" type="string" required="true()"/>
+      <bind nodeset="/data/g_timing_start/assessment_start_time" type="dateTime" calculate="if(/data/g_timing_start/action_start = 'start' and . = '', now(), .)" readonly="true()"/>
+      <bind nodeset="/data/g_timing_start/start_time_display" readonly="true()" type="string" relevant="/data/g_timing_start/assessment_start_time != ''"/>
+
+      <!-- End Timestamp Trigger & Duration -->
+      <bind nodeset="/data/g_timing_end/action_end" type="string" required="true()"/>
+      <bind nodeset="/data/g_timing_end/assessment_end_time" type="dateTime" calculate="if(/data/g_timing_end/action_end = 'end' and . = '', now(), .)" constraint=". &gt;= /data/g_timing_start/assessment_start_time" jr:constraintMsg="Assessment end time cannot be earlier than start time." readonly="true()"/>
+      <bind nodeset="/data/g_timing_end/end_time_display" readonly="true()" type="string" relevant="/data/g_timing_end/assessment_end_time != ''"/>
+      <bind nodeset="/data/g_timing_end/assessment_duration_seconds" type="int" calculate="if(/data/g_timing_end/assessment_end_time != '' and /data/g_timing_start/assessment_start_time != '', round((decimal-date-time(/data/g_timing_end/assessment_end_time) - decimal-date-time(/data/g_timing_start/assessment_start_time)) * 86400), '')"/>
+      <bind nodeset="/data/g_timing_end/assessment_duration_display" readonly="true()" type="string" relevant="/data/g_timing_end/assessment_end_time != ''"/>
+
+      <!-- Supporting Docs / Upload Format -->
+      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="false()"/>
+
       <bind nodeset="/data/g_participant/education" type="string" required="true()"/>
       <bind nodeset="/data/g_participant/education_specify" type="string" relevant=" /data/g_participant/education  = 'not_studied' or  /data/g_participant/education  = 'others'"/>
       <bind nodeset="/data/g_participant/score_education" type="string" calculate="if( /data/g_participant/education ='not_studied' or  /data/g_participant/education ='elementary_middle', 1, 0)"/>
@@ -699,51 +822,88 @@
       <bind nodeset="/data/grp_cog5_scale/display_overall" readonly="true()" type="string"/>
       <bind nodeset="/data/grp_cog5_scale/Survey_Status_cog5" type="string" required="true()"/>
       <bind nodeset="/data/grp_cog5_scale/Reason_for_Dropout_cog5" type="string" required="true()" relevant=" /data/grp_cog5_scale/Survey_Status_cog5  = 'dropout___discontinued'"/>
-      <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary" required="false()"/>
-      <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary" required="false()"/>
+      <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary" relevant="../upload_format = \'image\'" required="../upload_format = \'image\'"/>
+      <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary" relevant="../upload_format = \'pdf\'" required="../upload_format = \'pdf\'"/>
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
     </model>
   </h:head>
   <h:body>
     <group appearance="field-list" ref="/data/inputs">
-      <label>Participant</label>
+      <label>Patient</label>
       <group appearance="field-list" ref="/data/inputs/user">
         <label>User</label>
       </group>
       <group appearance="field-list" ref="/data/inputs/contact">
-        <label>Select participant</label>
+        <label>Select patient</label>
         <input ref="/data/inputs/contact/_id" appearance="select-contact type-participant">
-          <label>Select participant</label>
+          <label>Select patient</label>
         </input>
       </group>
     </group>
-    <group appearance="field-list" ref="/data/g_participant">
-      <label>Participant details &amp; consent</label>
-      <select1 ref="/data/g_participant/consent_confirmed">
-        <label>Did the participant (or guardian) provide informed consent for this assessment?</label>
+    <group appearance="field-list" ref="/data/g_patient">
+      <label>Patient details &amp; consent</label>
+      <select1 ref="/data/g_patient/conducted_for">
+        <label>Assessment is being conducted for*</label>
+        <itemset nodeset="instance('conducted_for_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_patient/patient_name_confirm">
+        <label>Patient Name*</label>
+        <hint>Automatically retrieved from Patient Registration. Edit if needed.</hint>
+      </input>
+      <input ref="/data/g_patient/patient_cr_confirm">
+        <label>CR (Case Record) No.*</label>
+        <hint>Mandatory when assessment is for Patient; optional for Attendant or Other.</hint>
+      </input>
+      <input ref="/data/g_patient/attendant_name">
+        <label>Attendant Name*</label>
+      </input>
+      <select1 ref="/data/g_patient/attendant_relation">
+        <label>Attendant Relation*</label>
+        <itemset nodeset="instance('relation_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_patient/attendant_phone">
+        <label>Attendant Phone Number (10 digits)*</label>
+      </input>
+      <input ref="/data/g_patient/other_person_name">
+        <label>Person Name*</label>
+      </input>
+      <select1 ref="/data/g_patient/consent_confirmed">
+        <label>Did the patient (or guardian) provide informed consent for this assessment?*</label>
         <itemset nodeset="instance('yes_no')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
-      <input ref="/data/g_participant/patient_name_display">
-        <label>Participant Name</label>
+      <input ref="/data/g_patient/assessment_date">
+        <label>Date of assessment*</label>
       </input>
-      <input ref="/data/g_participant/assessment_date">
-        <label>Date of assessment</label>
+      <input ref="/data/g_patient/patient_age">
+        <label>Age (years)</label>
+        <hint>Optional. Age of the patient.</hint>
       </input>
-      <input ref="/data/g_participant/dob">
-        <label>Date of birth</label>
+      <input ref="/data/g_patient/administered_by">
+        <label>Clinical Staff Name*</label>
+        <hint>Authenticated staff administering this assessment.</hint>
       </input>
-      <select1 ref="/data/g_participant/education">
-        <label>Education level</label>
-        <itemset nodeset="instance('km1en86')/root/item">
+    </group>
+
+    <group appearance="field-list" ref="/data/g_timing_start">
+      <label>Assessment Timing - Start</label>
+      <select1 appearance="horizontal-compact" ref="/data/g_timing_start/action_start">
+        <label>Start Assessment*</label>
+        <itemset nodeset="instance('start_action_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
-      <input ref="/data/g_participant/education_specify">
-        <label>Please specify education:</label>
+      <input ref="/data/g_timing_start/start_time_display">
+        <label>⏱️ **Assessment Start Time Recorded:** <output value=" /data/g_timing_start/assessment_start_time "/></label>
       </input>
     </group>
     <group ref="/data/grp_cog5_scale">
@@ -1109,14 +1269,38 @@
         <hint>Please explain why the survey was stopped.</hint>
       </input>
     </group>
+    <group appearance="field-list" ref="/data/g_timing_end">
+      <label>Assessment Timing - End &amp; Duration</label>
+      <select1 appearance="horizontal-compact" ref="/data/g_timing_end/action_end">
+        <label>End Assessment*</label>
+        <itemset nodeset="instance('end_action_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/g_timing_end/end_time_display">
+        <label>⏱️ **Assessment End Time Recorded:** <output value=" /data/g_timing_end/assessment_end_time "/></label>
+      </input>
+      <input ref="/data/g_timing_end/assessment_duration_display">
+        <label>⌛ **Total Duration:** <output value="concat(int(/data/g_timing_end/assessment_duration_seconds div 60), ' min ', int(/data/g_timing_end/assessment_duration_seconds mod 60), ' sec')"/></label>
+      </input>
+    </group>
     <group appearance="field-list" ref="/data/g_supporting_docs">
       <label>Upload scale sheets</label>
+      <select1 appearance="horizontal-compact" ref="/data/g_supporting_docs/upload_format">
+        <label>Are you uploading an Image or PDF?</label>
+        <hint>Optional. Select the format of the completed assessment sheet if you wish to upload.</hint>
+        <itemset nodeset="instance('upload_format_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
       <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*">
-        <label>Upload completed scale / assessment sheet (image)</label>
-        <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG. For PDF use next field.</hint>
+        <label>Upload completed scale / assessment sheet (image)*</label>
+        <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG.</hint>
       </upload>
       <upload ref="/data/g_supporting_docs/upload_scale_pdf" mediatype="application/*">
-        <label>Upload completed scale / assessment sheet (PDF)</label>
+        <label>Upload completed scale / assessment sheet (PDF)*</label>
         <hint>Upload a PDF of the completed paper scale if not already uploaded as image. Accepts PDF.</hint>
       </upload>
     </group>

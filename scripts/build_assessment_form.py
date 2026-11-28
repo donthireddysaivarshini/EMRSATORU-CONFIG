@@ -277,9 +277,9 @@ def generate_form():
       <bind nodeset="/data/g_patient/attendant_relation" type="string" relevant="/data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'attendant'"/>
       <bind nodeset="/data/g_patient/attendant_phone" type="string" relevant="/data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'attendant'" constraint="regex(., '^[0-9]{{10}}$')" jr:constraintMsg="Enter a valid 10-digit mobile number."/>
       <bind nodeset="/data/g_patient/other_person_name" type="string" relevant="/data/g_patient/assessment_conducted_for = 'other'" required="/data/g_patient/assessment_conducted_for = 'other'"/>
-      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" required="true()"/>
+      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'"/>
       <setvalue ref="/data/g_patient/patient_name_confirm" value=" /data/inputs/contact/name " event="odk-instance-first-load"/>
-      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" required="/data/g_patient/assessment_conducted_for = 'patient'"/>
+      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient'" required="/data/g_patient/assessment_conducted_for = 'patient'"/>
       <setvalue ref="/data/g_patient/patient_cr_confirm" value=" /data/inputs/contact/cr_no " event="odk-instance-first-load"/>
 
       <!-- 2. Consent Details -->
