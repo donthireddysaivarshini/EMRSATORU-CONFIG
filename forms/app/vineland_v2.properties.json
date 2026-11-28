@@ -1,0 +1,14 @@
+{
+  "title": [
+    {
+      "locale": "en",
+      "content": "Vineland Social Maturity Scale (VSMS) v2"
+    }
+  ],
+  "icon": "icon-healthcare-assessment",
+  "context": {
+    "person": true,
+    "place": false,
+    "expression": "!contact || summary.is_participant"
+  }
+}

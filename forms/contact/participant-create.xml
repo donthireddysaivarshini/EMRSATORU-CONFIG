@@ -4,7 +4,7 @@
     <h:title>New Participant</h:title>
     <model odk:xforms-version="1.0.0">
       <instance>
-        <data id="contact:participant:create" version="2026-08-20 00-00" prefix="J1!contact:participant:create!" delimiter="#">
+        <data id="contact:participant:create" version="2026-11-28 00-00" prefix="J1!contact:participant:create!" delimiter="#">
           <inputs>
             <meta>
               <location>
@@ -25,38 +25,229 @@
             <type>participant</type>
             <registration_date/>
             <ward_dept_no/>
+            <ward_dept_no_other/>
             <hospital_name/>
+            <hospital_name_other/>
+            <assessment_conducted_for>patient</assessment_conducted_for>
+            <attendant_name/>
+            <attendant_relation/>
+            <attendant_phone/>
+            <other_person_name/>
             <name/>
             <cr_no/>
             <aadhaar_last4/>
             <age/>
+            <year_of_birth/>
+            <place_of_birth/>
+            <mother_name/>
+            <patient_unique_id/>
+            <patient_unique_id_note/>
             <gender/>
             <education_level/>
+            <current_status/>
+            <current_status_other/>
             <occupation/>
+            <occupation_other/>
+            <phone_country_code>+91</phone_country_code>
+            <phone_number/>
             <phone/>
+            <state>telangana</state>
+            <state_other/>
+            <district/>
+            <district_other/>
+            <city_village/>
             <address/>
             <referral_department/>
+            <referral_department_other/>
             <referred_by/>
+            <referred_by_other/>
             <referral_complaint/>
+            <referral_complaint_other/>
             <notes/>
+            <op_record_front/>
+            <op_record_back/>
           </participant>
+          <uid_name/>
+          <uid_birthplace/>
+          <uid_mother/>
+          <uid_year/>
           <meta tag="hidden">
             <instanceID/>
           </meta>
         </data>
       </instance>
-      <instance id="gender_list">
-        <root>
-          <item>
-            <name>male</name>
-            <label>Male</label>
-          </item>
-          <item>
-            <name>female</name>
-            <label>Female</label>
-          </item>
-        </root>
-      </instance>
+      <instance id="gender_list">\n        <root>
+          <item><name>male</name><label>Male</label></item>
+          <item><name>female</name><label>Female</label></item>
+          <item><name>other</name><label>Other</label></item>
+        </root>\n      </instance>
+      <instance id="assessment_for_list">\n        <root>
+          <item><name>patient</name><label>Patient</label></item>
+          <item><name>attendant</name><label>Attendant</label></item>
+          <item><name>other</name><label>Other</label></item>
+        </root>\n      </instance>
+      <instance id="relation_list">\n        <root>
+          <item><name>spouse</name><label>Spouse (Husband / Wife)</label></item>
+          <item><name>child</name><label>Son / Daughter</label></item>
+          <item><name>parent</name><label>Father / Mother</label></item>
+          <item><name>sibling</name><label>Brother / Sister</label></item>
+          <item><name>other</name><label>Other relative / Caregiver</label></item>
+        </root>\n      </instance>
+      <instance id="hospital_list">\n        <root>
+          <item><name>nims</name><label>NIMS (Nizam&#x27;s Institute of Medical Sciences)</label></item>
+          <item><name>other</name><label>Other Hospital (specify)</label></item>
+        </root>\n      </instance>
+      <instance id="ward_dept_list">\n        <root>
+          <item><name>neurology</name><label>Neurology</label></item>
+          <item><name>movement_disorder</name><label>Movement Disorder Clinic</label></item>
+          <item><name>pediatric_neurology</name><label>Pediatric Neurology</label></item>
+          <item><name>clinical_immunology_rheumatology</name><label>Clinical Immunology &amp; Rheumatology</label></item>
+          <item><name>psychiatry</name><label>Psychiatry</label></item>
+          <item><name>ctvs</name><label>Cardiovascular &amp; Thoracic Surgery (CTVS)</label></item>
+          <item><name>gastroenterology</name><label>Gastroenterology</label></item>
+          <item><name>other</name><label>Other (specify)</label></item>
+        </root>\n      </instance>
+      <instance id="education_list">\n        <root>
+          <item><name>not_studied</name><label>Not studied in school</label></item>
+          <item><name>elementary_middle</name><label>Elementary - middle school</label></item>
+          <item><name>upto_high_school</name><label>Upto High School</label></item>
+          <item><name>completed_high_school</name><label>Completed High School</label></item>
+          <item><name>intermediate_puc</name><label>S.S.L.C. / PUC (Intermediate)</label></item>
+          <item><name>vocational_technical</name><label>Vocational / Technical</label></item>
+          <item><name>graduate</name><label>Graduate - Degree</label></item>
+          <item><name>post_graduate</name><label>Post Graduate</label></item>
+          <item><name>phd</name><label>PhD</label></item>
+          <item><name>other</name><label>Others</label></item>
+        </root>\n      </instance>
+      <instance id="current_status_list">\n        <root>
+          <item><name>working</name><label>Working</label></item>
+          <item><name>student</name><label>Student</label></item>
+          <item><name>homemaker</name><label>Homemaker</label></item>
+          <item><name>unemployed</name><label>Unemployed</label></item>
+          <item><name>retired</name><label>Retired</label></item>
+          <item><name>other</name><label>Other</label></item>
+        </root>\n      </instance>
+      <instance id="occupation_list">\n        <root>
+          <item><name>formally_employed</name><label>Formally Employed (Govt / Pvt / MNC)</label></item>
+          <item><name>informally_employed</name><label>Informally Employed (Casual labour / Daily wage)</label></item>
+          <item><name>self_employed</name><label>Self-Employed (Agriculture, Small business, etc.)</label></item>
+          <item><name>other</name><label>Other (specify)</label></item>
+        </root>\n      </instance>
+      <instance id="country_code_list">\n        <root>
+          <item><name>+91</name><label>+91 (India)</label></item>
+          <item><name>+1</name><label>+1 (USA / Canada)</label></item>
+          <item><name>+44</name><label>+44 (UK)</label></item>
+          <item><name>+971</name><label>+971 (UAE)</label></item>
+          <item><name>+966</name><label>+966 (Saudi Arabia)</label></item>
+          <item><name>other</name><label>Other country code</label></item>
+        </root>\n      </instance>
+      <instance id="doctor_list">\n        <root>
+          <item><name>dr_suryaprabha</name><label>Dr. Suryaprabha</label></item>
+          <item><name>dr_sireesha</name><label>Dr. Sireesha</label></item>
+          <item><name>dr_phani_shankar</name><label>Dr. Phani Shankar</label></item>
+          <item><name>dr_phanindra_suchanda</name><label>Dr. Phanindra / Dr. Suchanda Bhattacharyya</label></item>
+          <item><name>dr_amaresh_rao</name><label>Dr. Amaresh Rao Malempati</label></item>
+          <item><name>dr_liza_rajashekar</name><label>Dr. Liza Rajashekar</label></item>
+          <item><name>dr_hari_krishna</name><label>Dr. Hari Krishna</label></item>
+          <item><name>dr_asma</name><label>Dr. Asma</label></item>
+          <item><name>dr_harika</name><label>Dr. Harika</label></item>
+          <item><name>dr_shreya</name><label>Dr. Shreya</label></item>
+          <item><name>dr_priyanka</name><label>Dr. Priyanka</label></item>
+          <item><name>dr_reeshma</name><label>Dr. Reeshma</label></item>
+          <item><name>dr_soha</name><label>Dr. Soha</label></item>
+          <item><name>dr_suneel_kumar</name><label>Dr. Suneel Kumar</label></item>
+          <item><name>dr_dileep</name><label>Dr. Dileep</label></item>
+          <item><name>dr_padmaja</name><label>Dr. Padmaja</label></item>
+          <item><name>dr_prakruta</name><label>Dr. Prakruta</label></item>
+          <item><name>opd</name><label>OPD / Walk-in</label></item>
+          <item><name>other</name><label>Other Doctor (specify)</label></item>
+        </root>\n      </instance>
+      <instance id="complaint_list">\n        <root>
+          <item><name>parkinsons_tremors</name><label>Parkinson&#x27;s / Movement Disorder / Tremors</label></item>
+          <item><name>dbs_evaluation</name><label>DBS Evaluation / Pre-DBS Clearance</label></item>
+          <item><name>memory_complaints</name><label>Memory Complaints / Forgetfulness / Cognitive Decline</label></item>
+          <item><name>stroke_ischemia</name><label>Stroke / Ischemia / Post-Stroke Follow-up</label></item>
+          <item><name>seizures_fits</name><label>Seizures / Fits / Epilepsy</label></item>
+          <item><name>developmental_delay</name><label>Developmental Delay / GDD / Delayed Milestones</label></item>
+          <item><name>speech_language</name><label>Speech &amp; Language Disturbances / Aphasia / Dysarthria</label></item>
+          <item><name>behavioral_psychiatric</name><label>Behavioral Changes / Psychiatric Symptoms / Hallucinations</label></item>
+          <item><name>tbi_head_injury</name><label>Traumatic Brain Injury (TBI) / Head Injury</label></item>
+          <item><name>sleep_disturbances</name><label>Sleep Disturbances / Insomnia / Sleep Apnea</label></item>
+          <item><name>headache_migraine</name><label>Headache / Migraine / Facial Pain</label></item>
+          <item><name>neuropathy_numbness</name><label>Neuropathy / Numbness / Tingling / Weakness</label></item>
+          <item><name>falls_balance</name><label>Frequent Falls / Balance Issues / Giddiness</label></item>
+          <item><name>academic_iq</name><label>Academic / IQ / Learning Difficulties</label></item>
+          <item><name>other</name><label>Other Clinical Complaint (specify)</label></item>
+        </root>\n      </instance>
+      <instance id="state_list">\n        <root>
+          <item><name>telangana</name><label>Telangana</label></item>
+          <item><name>andhra_pradesh</name><label>Andhra Pradesh</label></item>
+          <item><name>other</name><label>Other State</label></item>
+        </root>\n      </instance>
+      <instance id="district_list">\n        <root>
+          <item><name>adilabad</name><label>Adilabad</label><state>telangana</state></item>
+          <item><name>bhadradri_kothagudem</name><label>Bhadradri Kothagudem</label><state>telangana</state></item>
+          <item><name>hanumakonda</name><label>Hanumakonda</label><state>telangana</state></item>
+          <item><name>hyderabad</name><label>Hyderabad</label><state>telangana</state></item>
+          <item><name>jagtial</name><label>Jagtial</label><state>telangana</state></item>
+          <item><name>jangaon</name><label>Jangaon</label><state>telangana</state></item>
+          <item><name>jayashankar_bhupalpally</name><label>Jayashankar Bhupalpally</label><state>telangana</state></item>
+          <item><name>jogulamba_gadwal</name><label>Jogulamba Gadwal</label><state>telangana</state></item>
+          <item><name>kamareddy</name><label>Kamareddy</label><state>telangana</state></item>
+          <item><name>karimnagar</name><label>Karimnagar</label><state>telangana</state></item>
+          <item><name>khammam</name><label>Khammam</label><state>telangana</state></item>
+          <item><name>kumuram_bheem</name><label>Kumuram Bheem Asifabad</label><state>telangana</state></item>
+          <item><name>mahabubabad</name><label>Mahabubabad</label><state>telangana</state></item>
+          <item><name>mahabubnagar</name><label>Mahabubnagar</label><state>telangana</state></item>
+          <item><name>mancherial</name><label>Mancherial</label><state>telangana</state></item>
+          <item><name>medak</name><label>Medak</label><state>telangana</state></item>
+          <item><name>medchal_malkajgiri</name><label>Medchal-Malkajgiri</label><state>telangana</state></item>
+          <item><name>mulugu</name><label>Mulugu</label><state>telangana</state></item>
+          <item><name>nagarkurnool</name><label>Nagarkurnool</label><state>telangana</state></item>
+          <item><name>nalgonda</name><label>Nalgonda</label><state>telangana</state></item>
+          <item><name>narayanpet</name><label>Narayanpet</label><state>telangana</state></item>
+          <item><name>nirmal</name><label>Nirmal</label><state>telangana</state></item>
+          <item><name>nizamabad</name><label>Nizamabad</label><state>telangana</state></item>
+          <item><name>peddapalli</name><label>Peddapalli</label><state>telangana</state></item>
+          <item><name>rajanna_sircilla</name><label>Rajanna Sircilla</label><state>telangana</state></item>
+          <item><name>rangareddy</name><label>Rangareddy</label><state>telangana</state></item>
+          <item><name>sangareddy</name><label>Sangareddy</label><state>telangana</state></item>
+          <item><name>siddipet</name><label>Siddipet</label><state>telangana</state></item>
+          <item><name>suryapet</name><label>Suryapet</label><state>telangana</state></item>
+          <item><name>vikarabad</name><label>Vikarabad</label><state>telangana</state></item>
+          <item><name>wanaparthy</name><label>Wanaparthy</label><state>telangana</state></item>
+          <item><name>warangal</name><label>Warangal</label><state>telangana</state></item>
+          <item><name>yadadri_bhuvanagiri</name><label>Yadadri Bhuvanagiri</label><state>telangana</state></item>
+          <item><name>alluri_sitharama_raju</name><label>Alluri Sitharama Raju</label><state>andhra_pradesh</state></item>
+          <item><name>anakapalli</name><label>Anakapalli</label><state>andhra_pradesh</state></item>
+          <item><name>ananthapuramu</name><label>Ananthapuramu</label><state>andhra_pradesh</state></item>
+          <item><name>annamayya</name><label>Annamayya</label><state>andhra_pradesh</state></item>
+          <item><name>bapatla</name><label>Bapatla</label><state>andhra_pradesh</state></item>
+          <item><name>chittoor</name><label>Chittoor</label><state>andhra_pradesh</state></item>
+          <item><name>dr_br_ambedkar_konaseema</name><label>Dr. B.R. Ambedkar Konaseema</label><state>andhra_pradesh</state></item>
+          <item><name>east_godavari</name><label>East Godavari</label><state>andhra_pradesh</state></item>
+          <item><name>eluru</name><label>Eluru</label><state>andhra_pradesh</state></item>
+          <item><name>guntur</name><label>Guntur</label><state>andhra_pradesh</state></item>
+          <item><name>kakinada</name><label>Kakinada</label><state>andhra_pradesh</state></item>
+          <item><name>krishna</name><label>Krishna</label><state>andhra_pradesh</state></item>
+          <item><name>kurnool</name><label>Kurnool</label><state>andhra_pradesh</state></item>
+          <item><name>nandyal</name><label>Nandyal</label><state>andhra_pradesh</state></item>
+          <item><name>ntr</name><label>NTR (Vijayawada)</label><state>andhra_pradesh</state></item>
+          <item><name>palnadu</name><label>Palnadu</label><state>andhra_pradesh</state></item>
+          <item><name>parvathipuram_manyam</name><label>Parvathipuram Manyam</label><state>andhra_pradesh</state></item>
+          <item><name>prakasam</name><label>Prakasam</label><state>andhra_pradesh</state></item>
+          <item><name>spsr_nellore</name><label>SPSR Nellore</label><state>andhra_pradesh</state></item>
+          <item><name>sri_sathya_sai</name><label>Sri Sathya Sai</label><state>andhra_pradesh</state></item>
+          <item><name>srikakulam</name><label>Srikakulam</label><state>andhra_pradesh</state></item>
+          <item><name>tirupati</name><label>Tirupati</label><state>andhra_pradesh</state></item>
+          <item><name>visakhapatnam</name><label>Visakhapatnam</label><state>andhra_pradesh</state></item>
+          <item><name>vizianagaram</name><label>Vizianagaram</label><state>andhra_pradesh</state></item>
+          <item><name>west_godavari</name><label>West Godavari</label><state>andhra_pradesh</state></item>
+          <item><name>ysr_kadapa</name><label>YSR Kadapa</label><state>andhra_pradesh</state></item>
+          <item><name>other</name><label>Other District (specify)</label><state>other</state></item>
+          <item><name>other_tg</name><label>Other District in Telangana</label><state>telangana</state></item>
+          <item><name>other_ap</name><label>Other District in AP</label><state>andhra_pradesh</state></item>
+        </root>\n      </instance>
       <bind nodeset="/data/inputs" relevant="false()"/>
       <bind nodeset="/data/inputs/user/contact_id" type="string"/>
       <bind nodeset="/data/inputs/user/facility_id" type="string"/>
@@ -65,21 +256,67 @@
       <bind nodeset="/data/participant/type" type="string"/>
       <bind nodeset="/data/participant/registration_date" type="date" required="true()"/>
       <setvalue ref="/data/participant/registration_date" value="today()" event="odk-instance-first-load"/>
+
       <bind nodeset="/data/participant/ward_dept_no" type="string" required="true()"/>
+      <bind nodeset="/data/participant/ward_dept_no_other" type="string" relevant="/data/participant/ward_dept_no = 'other'" required="/data/participant/ward_dept_no = 'other'"/>
+
       <bind nodeset="/data/participant/hospital_name" type="string" required="true()"/>
+      <bind nodeset="/data/participant/hospital_name_other" type="string" relevant="/data/participant/hospital_name = 'other'" required="/data/participant/hospital_name = 'other'"/>
+
+      <bind nodeset="/data/participant/assessment_conducted_for" type="string" required="true()"/>
+      <bind nodeset="/data/participant/attendant_name" type="string" relevant="/data/participant/assessment_conducted_for = 'attendant'" required="/data/participant/assessment_conducted_for = 'attendant'"/>
+      <bind nodeset="/data/participant/attendant_relation" type="string" relevant="/data/participant/assessment_conducted_for = 'attendant'" required="/data/participant/assessment_conducted_for = 'attendant'"/>
+      <bind nodeset="/data/participant/attendant_phone" type="string" relevant="/data/participant/assessment_conducted_for = 'attendant'" required="/data/participant/assessment_conducted_for = 'attendant'" constraint="regex(., '^[0-9]{10}$')" jr:constraintMsg="Enter a valid 10-digit mobile number."/>
+      <bind nodeset="/data/participant/other_person_name" type="string" relevant="/data/participant/assessment_conducted_for = 'other'" required="/data/participant/assessment_conducted_for = 'other'"/>
+
       <bind nodeset="/data/participant/name" type="string" required="true()"/>
-      <bind nodeset="/data/participant/cr_no" type="string" required="true()"/>
-      <bind nodeset="/data/participant/aadhaar_last4" type="string" required="true()"/>
-      <bind nodeset="/data/participant/age" type="int" required="true()" constraint=". &gt;= 0 and . &lt;= 130" jr:constraintMsg="Age must be between 0 and 130"/>
+      <bind nodeset="/data/participant/cr_no" type="string" required="/data/participant/assessment_conducted_for = 'patient'"/>
+
+      <bind nodeset="/data/participant/aadhaar_last4" type="string" required="true()" constraint="regex(., '^[0-9]{4}$')" jr:constraintMsg="Aadhaar must be exactly the last 4 digits."/>
+      <bind nodeset="/data/participant/age" type="int" required="true()" constraint=". &gt;= 0 and . &lt;= 130" jr:constraintMsg="Age must be between 0 and 130."/>
+      <bind nodeset="/data/participant/year_of_birth" type="int" required="false()" constraint=". &gt;= 1890 and . &lt;= number(format-date(today(), '%Y'))" jr:constraintMsg="Enter a valid 4-digit year."/>
+      <bind nodeset="/data/participant/place_of_birth" type="string" required="true()"/>
+      <bind nodeset="/data/participant/mother_name" type="string" required="true()"/>
+
+      <!-- Unique ID calculation -->
+      <bind nodeset="/data/uid_name" type="string" calculate="substr(concat(translate(translate(../participant/name, translate(../participant/name, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
+      <bind nodeset="/data/uid_birthplace" type="string" calculate="substr(concat(translate(translate( /data/participant/place_of_birth , translate( /data/participant/place_of_birth , 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
+      <bind nodeset="/data/uid_mother" type="string" calculate="substr(concat(translate(translate( /data/participant/mother_name , translate( /data/participant/mother_name , 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
+      <bind nodeset="/data/uid_year" type="string" calculate="if(string( /data/participant/year_of_birth ) != '', string( /data/participant/year_of_birth ), string(number(format-date(today(), '%Y')) - number( /data/participant/age )))"/>
+      <bind nodeset="/data/participant/patient_unique_id" type="string" calculate="if(normalize-space(../name) != '' and normalize-space( /data/participant/place_of_birth ) != '' and normalize-space( /data/participant/mother_name ) != '', concat( /data/uid_name , /data/uid_birthplace , /data/uid_mother , /data/uid_year ), '')"/>
+      <bind nodeset="/data/participant/patient_unique_id_note" readonly="true()" type="string" relevant=" /data/participant/patient_unique_id != ''"/>
+
       <bind nodeset="/data/participant/gender" type="string" required="true()"/>
-      <bind nodeset="/data/participant/education_level" type="string"/>
-      <bind nodeset="/data/participant/occupation" type="string"/>
-      <bind nodeset="/data/participant/phone" type="tel" constraint="true()" jr:constraintMsg="Please enter a valid phone number."/>
-      <bind nodeset="/data/participant/address" type="string"/>
-      <bind nodeset="/data/participant/referral_department" type="string"/>
-      <bind nodeset="/data/participant/referred_by" type="string"/>
-      <bind nodeset="/data/participant/referral_complaint" type="string"/>
+      <bind nodeset="/data/participant/education_level" type="string" required="true()"/>
+      <bind nodeset="/data/participant/current_status" type="string" required="true()"/>
+      <bind nodeset="/data/participant/current_status_other" type="string" relevant="/data/participant/current_status = 'other'" required="/data/participant/current_status = 'other'"/>
+      <bind nodeset="/data/participant/occupation" type="string" relevant="/data/participant/current_status = 'working'" required="/data/participant/current_status = 'working'"/>
+      <bind nodeset="/data/participant/occupation_other" type="string" relevant="/data/participant/current_status = 'working' and /data/participant/occupation = 'other'" required="/data/participant/current_status = 'working' and /data/participant/occupation = 'other'"/>
+
+      <bind nodeset="/data/participant/phone_country_code" type="string" required="true()"/>
+      <bind nodeset="/data/participant/phone_number" type="string" required="true()" constraint="regex(., '^[0-9]{10}$')" jr:constraintMsg="Enter a valid 10-digit mobile number."/>
+      <bind nodeset="/data/participant/phone" type="string" calculate="concat( /data/participant/phone_country_code , ' ', /data/participant/phone_number )"/>
+
+      <bind nodeset="/data/participant/state" type="string" required="true()"/>
+      <bind nodeset="/data/participant/state_other" type="string" relevant="/data/participant/state = 'other'" required="/data/participant/state = 'other'"/>
+      <bind nodeset="/data/participant/district" type="string" required="true()"/>
+      <bind nodeset="/data/participant/district_other" type="string" relevant="/data/participant/district = 'other' or /data/participant/district = 'other_tg' or /data/participant/district = 'other_ap'" required="/data/participant/district = 'other' or /data/participant/district = 'other_tg' or /data/participant/district = 'other_ap'"/>
+      <bind nodeset="/data/participant/city_village" type="string" required="true()"/>
+      <bind nodeset="/data/participant/address" type="string" calculate="concat( /data/participant/city_village , ', ', if( /data/participant/district = 'other' or /data/participant/district = 'other_tg' or /data/participant/district = 'other_ap', /data/participant/district_other , /data/participant/district ), ', ', if( /data/participant/state = 'other', /data/participant/state_other , /data/participant/state ))"/>
+
+      <bind nodeset="/data/participant/referral_department" type="string" required="true()"/>
+      <bind nodeset="/data/participant/referral_department_other" type="string" relevant="/data/participant/referral_department = 'other'" required="/data/participant/referral_department = 'other'"/>
+
+      <bind nodeset="/data/participant/referred_by" type="string" required="true()"/>
+      <bind nodeset="/data/participant/referred_by_other" type="string" relevant="/data/participant/referred_by = 'other'" required="/data/participant/referred_by = 'other'"/>
+
+      <bind nodeset="/data/participant/referral_complaint" type="string" required="true()"/>
+      <bind nodeset="/data/participant/referral_complaint_other" type="string" relevant="selected(/data/participant/referral_complaint, 'other')" required="selected(/data/participant/referral_complaint, 'other')"/>
+
       <bind nodeset="/data/participant/notes" type="string"/>
+      <bind nodeset="/data/participant/op_record_front" type="binary" required="true()"/>
+      <bind nodeset="/data/participant/op_record_back" type="binary" required="true()"/>
+
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
     </model>
   </h:head>
@@ -88,72 +325,249 @@
       <label>NO_LABEL</label>
       <group ref="/data/inputs/user">
         <label>NO_LABEL</label>
-        <input ref="/data/inputs/user/contact_id">
-          <label>NO_LABEL</label>
-        </input>
-        <input ref="/data/inputs/user/facility_id">
-          <label>NO_LABEL</label>
-        </input>
-        <input ref="/data/inputs/user/name">
-          <label>NO_LABEL</label>
-        </input>
+        <input ref="/data/inputs/user/contact_id"><label>NO_LABEL</label></input>
+        <input ref="/data/inputs/user/facility_id"><label>NO_LABEL</label></input>
+        <input ref="/data/inputs/user/name"><label>NO_LABEL</label></input>
       </group>
     </group>
+
     <group appearance="field-list" ref="/data/participant">
       <label>Patient Registration</label>
+
+      <!-- 1. Date -->
       <input ref="/data/participant/registration_date">
-        <label>Date</label>
+        <label>Date*</label>
       </input>
-      <input ref="/data/participant/ward_dept_no">
-        <label>Ward / Dept No</label>
+
+      <!-- 2. Ward / Dept No -->
+      <select1 ref="/data/participant/ward_dept_no">
+        <label>Ward / Dept No*</label>
+        <itemset nodeset="instance('ward_dept_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/participant/ward_dept_no_other">
+        <label>Specify Ward / Department No*</label>
       </input>
-      <input ref="/data/participant/hospital_name">
-        <label>Hospital Name</label>
+
+      <!-- 3. Hospital Name -->
+      <select1 ref="/data/participant/hospital_name">
+        <label>Hospital Name*</label>
+        <itemset nodeset="instance('hospital_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/participant/hospital_name_other">
+        <label>Specify Hospital Name*</label>
       </input>
+
+      <!-- 4. Assessment conducted for -->
+      <select1 ref="/data/participant/assessment_conducted_for">
+        <label>Assessment conducted for*</label>
+        <itemset nodeset="instance('assessment_for_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+
+      <!-- 5. Conditional: Attendant / Other -->
+      <input ref="/data/participant/attendant_name">
+        <label>Attendant Name*</label>
+      </input>
+      <select1 ref="/data/participant/attendant_relation">
+        <label>Attendant Relation to Patient*</label>
+        <itemset nodeset="instance('relation_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/participant/attendant_phone">
+        <label>Attendant Phone Number (10 digits)*</label>
+      </input>
+
+      <input ref="/data/participant/other_person_name">
+        <label>Specified Person Name*</label>
+      </input>
+
+      <!-- Patient Name -->
       <input ref="/data/participant/name">
-        <label>Patient Name</label>
+        <label>Patient Name*</label>
       </input>
+
+      <!-- 6. CR No -->
       <input ref="/data/participant/cr_no">
         <label>CR (Case Record) No.</label>
-        <hint>Check for an existing participant with this CR No. before creating a new one to avoid duplicates.</hint>
+        <hint>Check for an existing participant with this CR No. before creating a new one to avoid duplicates. Mandatory if assessment is for patient.</hint>
       </input>
+
+      <!-- 7. Aadhaar -->
       <input ref="/data/participant/aadhaar_last4">
-        <label>Aadhaar (last 4 digits)</label>
+        <label>Aadhaar (last 4 digits)*</label>
+        <hint>Enter exactly the last 4 digits of Aadhaar number.</hint>
       </input>
+
+      <!-- 8. Age -->
       <input ref="/data/participant/age">
-        <label>Age</label>
+        <label>Age (in completed years)*</label>
       </input>
+
+      <!-- 9. Year of birth -->
+      <input ref="/data/participant/year_of_birth">
+        <label>Year of birth (Optional)</label>
+        <hint>Four digits, e.g. 1956. If not known, leave blank.</hint>
+      </input>
+
+      <!-- 10. Place of birth -->
+      <input ref="/data/participant/place_of_birth">
+        <label>Place of birth (village / town)*</label>
+      </input>
+
+      <!-- 11. Mother's name -->
+      <input ref="/data/participant/mother_name">
+        <label>Mother's name*</label>
+      </input>
+
+      <!-- Unique ID Note -->
+      <input ref="/data/participant/patient_unique_id_note">
+        <label> **Patient Unique ID:** <output value=" /data/participant/patient_unique_id "/></label>
+      </input>
+
+      <!-- 12. Sex -->
       <select1 ref="/data/participant/gender">
-        <label>Sex</label>
+        <label>Sex*</label>
         <itemset nodeset="instance('gender_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
-      <input ref="/data/participant/education_level">
-        <label>Education</label>
+
+      <!-- 13. Education -->
+      <select1 ref="/data/participant/education_level">
+        <label>Education (Highest level completed)*</label>
+        <itemset nodeset="instance('education_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+
+      <!-- 14. Current Status -->
+      <select1 ref="/data/participant/current_status">
+        <label>Current Status*</label>
+        <itemset nodeset="instance('current_status_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/participant/current_status_other">
+        <label>Specify Current Status*</label>
       </input>
-      <input ref="/data/participant/occupation">
-        <label>Occupation</label>
+
+      <!-- 15. Occupation -->
+      <select1 ref="/data/participant/occupation">
+        <label>Occupation*</label>
+        <itemset nodeset="instance('occupation_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/participant/occupation_other">
+        <label>Specify Occupation*</label>
       </input>
-      <input ref="/data/participant/phone">
-        <label>Phone (patient / caregiver / attendant)</label>
+
+      <!-- 16. Phone Number -->
+      <select1 ref="/data/participant/phone_country_code">
+        <label>Country Code*</label>
+        <itemset nodeset="instance('country_code_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/participant/phone_number">
+        <label>10-digit Mobile Number*</label>
+        <hint>Enter 10-digit mobile number without country code or spaces.</hint>
       </input>
-      <input ref="/data/participant/address">
-        <label>Address / Locality - City / Town / Village / District</label>
+
+      <!-- 17. Address -->
+      <select1 ref="/data/participant/state">
+        <label>State*</label>
+        <itemset nodeset="instance('state_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/participant/state_other">
+        <label>Specify State*</label>
       </input>
-      <input ref="/data/participant/referral_department">
-        <label>Department (referral)</label>
+
+      <select1 ref="/data/participant/district">
+        <label>District*</label>
+        <itemset nodeset="instance('district_list')/root/item[state=/data/participant/state or (state='other' and /data/participant/state='other')]">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/participant/district_other">
+        <label>Specify District*</label>
       </input>
-      <input ref="/data/participant/referred_by">
-        <label>Referred by (doctor name)</label>
+
+      <input ref="/data/participant/city_village">
+        <label>City / Town / Village*</label>
       </input>
-      <input ref="/data/participant/referral_complaint">
-        <label>Health complaint &amp; reason for referral</label>
+
+      <!-- 18. Department (referral) -->
+      <select1 ref="/data/participant/referral_department">
+        <label>Department (referral)*</label>
+        <itemset nodeset="instance('ward_dept_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/participant/referral_department_other">
+        <label>Specify Department*</label>
       </input>
+
+      <!-- 19. Referred by (doctor name) -->
+      <select1 ref="/data/participant/referred_by">
+        <label>Referred by (doctor name)*</label>
+        <itemset nodeset="instance('doctor_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/participant/referred_by_other">
+        <label>Specify Doctor Name*</label>
+      </input>
+
+      <!-- 20. Health complaint -->
+      <select ref="/data/participant/referral_complaint">
+        <label>Health complaint &amp; reason for referral*</label>
+        <hint>Select all that apply.</hint>
+        <itemset nodeset="instance('complaint_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select>
+      <input ref="/data/participant/referral_complaint_other">
+        <label>Specify Other Health Complaint*</label>
+      </input>
+
+      <!-- 21. Notes -->
       <input ref="/data/participant/notes" appearance="multiline">
-        <label>Notes</label>
+        <label>Notes (Optional)</label>
       </input>
+
+      <!-- 22. Outpatient Record Uploads -->
+      <upload ref="/data/participant/op_record_front" mediatype="image/*">
+        <label>Outpatient Record - Front side (photo/scan)*</label>
+        <hint>Upload a clear photo of the front page of the outpatient record. Accepts JPG, JPEG, PNG.</hint>
+      </upload>
+      <upload ref="/data/participant/op_record_back" mediatype="image/*">
+        <label>Outpatient Record - Back side (photo/scan)*</label>
+        <hint>Upload a clear photo of the back page of the outpatient record. Accepts JPG, JPEG, PNG.</hint>
+      </upload>
+
     </group>
   </h:body>
 </h:html>

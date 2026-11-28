@@ -415,23 +415,41 @@ ATTACHMENT_BASE_URL = 'https://cht.kobosatorufoundation.org/exports/attachment/'
 
 
 def extract_participant_columns(p, camp_doc=None, all_camps=False, scales_done=None):
+    ward = p.get('ward_dept_no_other') if p.get('ward_dept_no') == 'other' else p.get('ward_dept_no')
+    hosp = p.get('hospital_name_other') if p.get('hospital_name') == 'other' else p.get('hospital_name')
+    dept = p.get('referral_department_other') if p.get('referral_department') == 'other' else p.get('referral_department')
+    doc = p.get('referred_by_other') if p.get('referred_by') == 'other' else p.get('referred_by')
+    cur_status = p.get('current_status_other') if p.get('current_status') == 'other' else p.get('current_status')
+    occ = p.get('occupation_other') if p.get('occupation') == 'other' else p.get('occupation')
+    st = p.get('state_other') if p.get('state') == 'other' else p.get('state')
+    dist = p.get('district_other') if p.get('district') in ('other', 'other_tg', 'other_ap') else p.get('district')
+
     row = {
         'CHT ID': p.get('_id'),
         'Date registered (CHT)': iso_datetime(p.get('reported_date')),
         'Date': iso_datetime(p.get('registration_date')),
-        'Ward / Dept No': p.get('ward_dept_no'),
-        'Hospital Name': p.get('hospital_name'),
+        'Ward / Dept No': ward,
+        'Hospital Name': hosp,
+        'Assessment conducted for': p.get('assessment_conducted_for'),
         'Patient Name': p.get('name'),
         'CR (Case Record) No.': p.get('cr_no'),
         'Aadhaar (last 4 digits)': p.get('aadhaar_last4'),
         'Age': p.get('age'),
+        'Year of birth': p.get('year_of_birth'),
+        'Place of birth': p.get('place_of_birth'),
+        'Mother\'s name': p.get('mother_name'),
+        'Patient Unique ID': p.get('patient_unique_id'),
         'Sex': GENDER_LABELS.get(p.get('gender'), p.get('gender')),
         'Education': p.get('education_level'),
-        'Occupation': p.get('occupation'),
+        'Current Status': cur_status,
+        'Occupation': occ,
         'Phone (patient / caregiver / attendant)': p.get('phone'),
+        'State': st,
+        'District': dist,
+        'City / Town / Village': p.get('city_village'),
         'Address / Locality - City / Town / Village / District': p.get('address'),
-        'Department (referral)': p.get('referral_department'),
-        'Referred by (doctor name)': p.get('referred_by'),
+        'Department (referral)': dept,
+        'Referred by (doctor name)': doc,
         'Health complaint & reason for referral': p.get('referral_complaint'),
         'Notes': p.get('notes'),
     }
