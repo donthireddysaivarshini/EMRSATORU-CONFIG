@@ -474,7 +474,7 @@ def generate_form():
           <label ref="label"/>
         </itemset>
       </select1>
-      <upload ref="/data/g_followup/notes_image" mediatype="image/*">
+      <upload ref="/data/g_followup/notes_image" mediatype="image/*" orx:max-pixels="1024">
         <label>Upload Notes Image*</label>
         <hint>Upload a clear photo of clinical notes. Accepts JPG, JPEG, PNG.</hint>
       </upload>
@@ -515,11 +515,11 @@ def generate_form():
         </itemset>
       </select1>
 
-      <upload ref="/data/g_assessment_sheets/assessment_image_front" mediatype="image/*">
+      <upload ref="/data/g_assessment_sheets/assessment_image_front" mediatype="image/*" orx:max-pixels="1024">
         <label>Upload Assessment Sheet Front Side (Photo)*</label>
         <hint>Upload clear photo of the front page. Accepts JPG, JPEG, PNG. (&lt; 30MB)</hint>
       </upload>
-      <upload ref="/data/g_assessment_sheets/assessment_image_back" mediatype="image/*">
+      <upload ref="/data/g_assessment_sheets/assessment_image_back" mediatype="image/*" orx:max-pixels="1024">
         <label>Upload Assessment Sheet Back Side (Photo)*</label>
         <hint>Upload clear photo of the back page. Accepts JPG, JPEG, PNG. (&lt; 30MB)</hint>
       </upload>

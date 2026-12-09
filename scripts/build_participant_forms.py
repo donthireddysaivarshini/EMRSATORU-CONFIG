@@ -349,7 +349,7 @@ def generate_create_form():
       <bind nodeset="/data/uid_mother" type="string" calculate="substr(concat(translate(translate( /data/participant/mother_name , translate( /data/participant/mother_name , 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
       <bind nodeset="/data/uid_year" type="string" calculate="if(string( /data/participant/year_of_birth ) != '', string( /data/participant/year_of_birth ), string(number(format-date(today(), '%Y')) - number( /data/participant/age )))"/>
       <bind nodeset="/data/participant/patient_unique_id" type="string" calculate="if(. = '', concat('SAT-', substring(translate(uuid(), '-', ''), 1, 10)), .)"/>
-      <bind nodeset="/data/participant/patient_unique_id_note" readonly="true()" type="string" relevant=" /data/participant/patient_unique_id != ''"/>
+      <bind nodeset="/data/participant/patient_unique_id_note" readonly="true()" type="string" relevant="false()"/>
 
       <bind nodeset="/data/participant/gender" type="string" required="true()"/>
       <bind nodeset="/data/participant/education_level" type="string" required="true()"/>
@@ -405,7 +405,7 @@ def generate_create_form():
       </input>
 
       <!-- 2. Ward / Dept No -->
-      <select1 ref="/data/participant/ward_dept_no">
+      <select1 ref="/data/participant/ward_dept_no" appearance="minimal">
         <label>Ward / Dept No</label>
         <itemset nodeset="instance('ward_dept_list')/root/item">
           <value ref="name"/>
@@ -429,7 +429,7 @@ def generate_create_form():
       </input>
 
       <!-- 4. Assessment conducted for -->
-      <select1 ref="/data/participant/assessment_conducted_for">
+      <select1 ref="/data/participant/assessment_conducted_for" appearance="minimal">
         <label>Assessment conducted for</label>
         <itemset nodeset="instance('assessment_for_list')/root/item">
           <value ref="name"/>
@@ -509,7 +509,7 @@ def generate_create_form():
       </select1>
 
       <!-- 13. Education -->
-      <select1 ref="/data/participant/education_level">
+      <select1 ref="/data/participant/education_level" appearance="minimal">
         <label>Education (Highest level completed)</label>
         <itemset nodeset="instance('education_list')/root/item">
           <value ref="name"/>
@@ -518,7 +518,7 @@ def generate_create_form():
       </select1>
 
       <!-- 14. Current Status -->
-      <select1 ref="/data/participant/current_status">
+      <select1 ref="/data/participant/current_status" appearance="minimal">
         <label>Current Status</label>
         <itemset nodeset="instance('current_status_list')/root/item">
           <value ref="name"/>
@@ -530,7 +530,7 @@ def generate_create_form():
       </input>
 
       <!-- 15. Occupation -->
-      <select1 ref="/data/participant/occupation">
+      <select1 ref="/data/participant/occupation" appearance="minimal">
         <label>Occupation</label>
         <itemset nodeset="instance('occupation_list')/root/item">
           <value ref="name"/>
@@ -542,20 +542,22 @@ def generate_create_form():
       </input>
 
       <!-- 16. Phone Number -->
-      <select1 ref="/data/participant/phone_country_code">
-        <label>Country Code</label>
-        <itemset nodeset="instance('country_code_list')/root/item">
-          <value ref="name"/>
-          <label ref="label"/>
-        </itemset>
-      </select1>
-      <input ref="/data/participant/phone_number">
-        <label>10-digit Mobile Number</label>
-        <hint>Enter 10-digit mobile number without country code or spaces.</hint>
-      </input>
+      <group appearance="field-list" ref="/data/participant/phone_row">
+        <select1 ref="/data/participant/phone_country_code" appearance="minimal w2">
+          <label>Country Code</label>
+          <itemset nodeset="instance('country_code_list')/root/item">
+            <value ref="name"/>
+            <label ref="label"/>
+          </itemset>
+        </select1>
+        <input ref="/data/participant/phone_number" appearance="w4">
+          <label>10-digit Mobile Number</label>
+          <hint>Enter 10-digit mobile number without country code or spaces.</hint>
+        </input>
+      </group>
 
       <!-- 17. Address -->
-      <select1 ref="/data/participant/state">
+      <select1 ref="/data/participant/state" appearance="minimal">
         <label>State</label>
         <itemset nodeset="instance('state_list')/root/item">
           <value ref="name"/>
@@ -566,7 +568,7 @@ def generate_create_form():
         <label>Specify State</label>
       </input>
 
-      <select1 ref="/data/participant/district">
+      <select1 ref="/data/participant/district" appearance="minimal">
         <label>District</label>
         <itemset nodeset="instance('district_list')/root/item[state=/data/participant/state or (state='other' and /data/participant/state='other')]">
           <value ref="name"/>
@@ -582,7 +584,7 @@ def generate_create_form():
       </input>
 
       <!-- 18. Department (referral) -->
-      <select1 ref="/data/participant/referral_department">
+      <select1 ref="/data/participant/referral_department" appearance="minimal">
         <label>Department (referral)</label>
         <itemset nodeset="instance('ward_dept_list')/root/item">
           <value ref="name"/>
@@ -624,11 +626,11 @@ def generate_create_form():
       </input>
 
       <!-- 22. Outpatient Record Uploads -->
-      <upload ref="/data/participant/op_record_front" mediatype="image/*">
+      <upload ref="/data/participant/op_record_front" mediatype="image/*" orx:max-pixels="1024">
         <label>Outpatient Record - Front side (photo/scan)</label>
         <hint>Upload a clear photo of the front page of the outpatient record. Accepts JPG, JPEG, PNG.</hint>
       </upload>
-      <upload ref="/data/participant/op_record_back" mediatype="image/*">
+      <upload ref="/data/participant/op_record_back" mediatype="image/*" orx:max-pixels="1024">
         <label>Outpatient Record - Back side (photo/scan)</label>
         <hint>Upload a clear photo of the back page of the outpatient record. Accepts JPG, JPEG, PNG.</hint>
       </upload>
@@ -733,7 +735,7 @@ def generate_edit_form():
       <bind nodeset="/data/uid_mother" type="string" calculate="substr(concat(translate(translate( /data/participant/mother_name , translate( /data/participant/mother_name , 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
       <bind nodeset="/data/uid_year" type="string" calculate="if(string( /data/participant/year_of_birth ) != '', string( /data/participant/year_of_birth ), string(number(format-date(today(), '%Y')) - number( /data/participant/age )))"/>
       <bind nodeset="/data/participant/patient_unique_id" type="string" calculate="if(. = '', concat('SAT-', substring(translate(uuid(), '-', ''), 1, 10)), .)"/>
-      <bind nodeset="/data/participant/patient_unique_id_note" readonly="true()" type="string" relevant=" /data/participant/patient_unique_id != ''"/>
+      <bind nodeset="/data/participant/patient_unique_id_note" readonly="true()" type="string" relevant="false()"/>
 
       <bind nodeset="/data/participant/gender" type="string" required="true()"/>
       <bind nodeset="/data/participant/education_level" type="string" required="true()"/>
@@ -779,7 +781,7 @@ def generate_edit_form():
       </input>
 
       <!-- 2. Ward / Dept No -->
-      <select1 ref="/data/participant/ward_dept_no">
+      <select1 ref="/data/participant/ward_dept_no" appearance="minimal">
         <label>Ward / Dept No</label>
         <itemset nodeset="instance('ward_dept_list')/root/item">
           <value ref="name"/>
@@ -803,7 +805,7 @@ def generate_edit_form():
       </input>
 
       <!-- 4. Assessment conducted for -->
-      <select1 ref="/data/participant/assessment_conducted_for">
+      <select1 ref="/data/participant/assessment_conducted_for" appearance="minimal">
         <label>Assessment conducted for</label>
         <itemset nodeset="instance('assessment_for_list')/root/item">
           <value ref="name"/>
@@ -883,7 +885,7 @@ def generate_edit_form():
       </select1>
 
       <!-- 13. Education -->
-      <select1 ref="/data/participant/education_level">
+      <select1 ref="/data/participant/education_level" appearance="minimal">
         <label>Education (Highest level completed)</label>
         <itemset nodeset="instance('education_list')/root/item">
           <value ref="name"/>
@@ -892,7 +894,7 @@ def generate_edit_form():
       </select1>
 
       <!-- 14. Current Status -->
-      <select1 ref="/data/participant/current_status">
+      <select1 ref="/data/participant/current_status" appearance="minimal">
         <label>Current Status</label>
         <itemset nodeset="instance('current_status_list')/root/item">
           <value ref="name"/>
@@ -904,7 +906,7 @@ def generate_edit_form():
       </input>
 
       <!-- 15. Occupation -->
-      <select1 ref="/data/participant/occupation">
+      <select1 ref="/data/participant/occupation" appearance="minimal">
         <label>Occupation</label>
         <itemset nodeset="instance('occupation_list')/root/item">
           <value ref="name"/>
@@ -916,20 +918,22 @@ def generate_edit_form():
       </input>
 
       <!-- 16. Phone Number -->
-      <select1 ref="/data/participant/phone_country_code">
-        <label>Country Code</label>
-        <itemset nodeset="instance('country_code_list')/root/item">
-          <value ref="name"/>
-          <label ref="label"/>
-        </itemset>
-      </select1>
-      <input ref="/data/participant/phone_number">
-        <label>10-digit Mobile Number</label>
-        <hint>Enter 10-digit mobile number without country code or spaces.</hint>
-      </input>
+      <group appearance="field-list" ref="/data/participant/phone_row">
+        <select1 ref="/data/participant/phone_country_code" appearance="minimal w2">
+          <label>Country Code</label>
+          <itemset nodeset="instance('country_code_list')/root/item">
+            <value ref="name"/>
+            <label ref="label"/>
+          </itemset>
+        </select1>
+        <input ref="/data/participant/phone_number" appearance="w4">
+          <label>10-digit Mobile Number</label>
+          <hint>Enter 10-digit mobile number without country code or spaces.</hint>
+        </input>
+      </group>
 
       <!-- 17. Address -->
-      <select1 ref="/data/participant/state">
+      <select1 ref="/data/participant/state" appearance="minimal">
         <label>State</label>
         <itemset nodeset="instance('state_list')/root/item">
           <value ref="name"/>
@@ -940,7 +944,7 @@ def generate_edit_form():
         <label>Specify State</label>
       </input>
 
-      <select1 ref="/data/participant/district">
+      <select1 ref="/data/participant/district" appearance="minimal">
         <label>District</label>
         <itemset nodeset="instance('district_list')/root/item[state=/data/participant/state or (state='other' and /data/participant/state='other')]">
           <value ref="name"/>
@@ -956,7 +960,7 @@ def generate_edit_form():
       </input>
 
       <!-- 18. Department (referral) -->
-      <select1 ref="/data/participant/referral_department">
+      <select1 ref="/data/participant/referral_department" appearance="minimal">
         <label>Department (referral)</label>
         <itemset nodeset="instance('ward_dept_list')/root/item">
           <value ref="name"/>
@@ -1002,7 +1006,7 @@ def generate_edit_form():
         <label>Outpatient Record - Front side (photo/scan)</label>
         <hint>Upload a clear photo of the front page of the outpatient record. Accepts JPG, JPEG, PNG.</hint>
       </upload>
-      <upload ref="/data/participant/op_record_back" mediatype="image/*">
+      <upload ref="/data/participant/op_record_back" mediatype="image/*" orx:max-pixels="1024">
         <label>Outpatient Record - Back side (photo/scan)</label>
         <hint>Upload a clear photo of the back page of the outpatient record. Accepts JPG, JPEG, PNG.</hint>
       </upload>

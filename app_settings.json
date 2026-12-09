@@ -7077,7 +7077,10 @@
       ]
     }
   },
-  "purge": {},
+  "purge": {
+    "cron": "0 0 * * *",
+    "fn": "function(userCtx, contact, reports) { const cutoff = Date.now() - 90 * 24 * 60 * 60 * 1000; return reports.filter(r => r.reported_date < cutoff).map(r => r._id); }"
+  },
   "place_hierarchy_types": [
     "screening_camp"
   ],
