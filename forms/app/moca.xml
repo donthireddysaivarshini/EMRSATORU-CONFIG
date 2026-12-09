@@ -234,9 +234,9 @@
             <value>Details of other factor</value>
           </text>
           <text id="/data/preassessment_divider:label">
-            <value>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+            <value>---
 📋 PRE-ASSESSMENT COMPLETE ➔ CLINICAL TEST STARTS HERE
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</value>
+---</value>
           </text>
           <text id="/data/g_instrument_banner:label">
             <value>4. INSTRUMENT SELECTION &amp; START TIME</value>
@@ -266,9 +266,9 @@
             <value>Record the time when cognitive testing begins.</value>
           </text>
           <text id="/data/te_top_header:label">
-            <value>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+            <value>---
 # ICMR-NCTB TELUGU MoCA (Version 7.1)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</value>
+---</value>
           </text>
           <text id="/data/te_g_visuospatial:label">
             <value>VISUOSPATIAL / EXECUTIVE</value>
@@ -502,9 +502,9 @@
             <value>నగరం (City)</value>
           </text>
           <text id="/data/mb_top_header:label">
-            <value>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+            <value>---
 # MONTREAL COGNITIVE ASSESSMENT - BASIC (MoCA-B)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</value>
+---</value>
           </text>
           <text id="/data/mb_g_timing:label">
             <value>TIMING</value>
@@ -779,9 +779,9 @@
             <value>TOTAL TIME (sec)</value>
           </text>
           <text id="/data/m8_top_header:label">
-            <value>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+            <value>---
 # MONTREAL COGNITIVE ASSESSMENT (MoCA 8.2)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</value>
+---</value>
           </text>
           <text id="/data/m8_g_visuospatial:label">
             <value>VISUOSPATIAL / EXECUTIVE</value>
@@ -1293,9 +1293,9 @@
             <value>ఇతర వివరాలు</value>
           </text>
           <text id="/data/preassessment_divider:label">
-            <value>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+            <value>---
 📋 ముందస్తు అంచనా పూర్తయింది ➔ క్లినికల్ పరీక్ష ఇక్కడ ప్రారంభమవుతుంది
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</value>
+---</value>
           </text>
           <text id="/data/g_instrument_banner:label">
             <value>4. పరీక్ష ఎంపిక మరియు ప్రారంభ సమయం</value>
@@ -1304,9 +1304,9 @@
             <value>పరీక్ష ప్రారంభ సమయం</value>
           </text>
           <text id="/data/te_top_header:label">
-            <value>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+            <value>---
 # ICMR-NCTB తెలుగు మోకా (వెర్షన్ 7.1)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</value>
+---</value>
           </text>
           <text id="/data/te_g_visuospatial:label">
             <value>విజువోస్పేషియల్ / ఎగ్జిక్యూటివ్</value>
@@ -2883,7 +2883,7 @@
       <bind nodeset="/data/g_sensory_conditions/factor_sedating_medication" type="string" required="true()"/>
       <bind nodeset="/data/g_sensory_conditions/factor_other" type="string" required="true()"/>
       <bind nodeset="/data/g_sensory_conditions/factor_other_details" type="string" relevant=" /data/g_sensory_conditions/factor_other  = 'yes'" required="false()"/>
-      <bind nodeset="/data/selected_instrument" type="string" calculate="if( /data/g_consent/consent_reconfirmed  != 'yes', '', if( /data/g_edu_lang_informant/test_language  = 'telugu', 'moca_telugu', if( /data/g_edu_lang_informant/test_language  = 'english' and  /data/g_edu_lang_informant/education_band  = 'A', 'moca_b', if( /data/g_edu_lang_informant/test_language  = 'english' and ( /data/g_edu_lang_informant/education_band  = 'B' or  /data/g_edu_lang_informant/education_band  = 'C'), 'moca_8_2', 'none'))))"/>
+      <bind nodeset="/data/selected_instrument" type="string" calculate="if( /data/g_consent/consent_reconfirmed  != 'yes', '', if( /data/g_edu_lang_informant/education_band  = 'A', 'moca_b', if( /data/g_edu_lang_informant/test_language  = 'telugu', 'moca_telugu', if( /data/g_edu_lang_informant/test_language  = 'english' and ( /data/g_edu_lang_informant/education_band  = 'B' or  /data/g_edu_lang_informant/education_band  = 'C'), 'moca_8_2', 'none'))))"/>
       <bind nodeset="/data/education_confounded" type="string" calculate="if( /data/selected_instrument  = 'moca_telugu' and  /data/g_edu_lang_informant/education_band  = 'A', 'yes', 'no')"/>
       <bind nodeset="/data/preassessment_divider" readonly="true()" type="string" relevant=" /data/g_consent/consent_reconfirmed  = 'yes'"/>
       <bind nodeset="/data/g_instrument_banner" relevant=" /data/selected_instrument  != ''"/>
