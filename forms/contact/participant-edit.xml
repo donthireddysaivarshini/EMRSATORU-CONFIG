@@ -252,14 +252,14 @@
       <bind nodeset="/data/participant/age" type="int" required="true()" constraint=". &gt;= 0 and . &lt;= 130" jr:constraintMsg="Age must be between 0 and 130."/>
       <bind nodeset="/data/participant/year_of_birth" type="int" required="false()" constraint=". &gt;= 1890 and . &lt;= number(format-date(today(), '%Y'))" jr:constraintMsg="Enter a valid 4-digit year."/>
       <bind nodeset="/data/participant/place_of_birth" type="string" required="true()"/>
-      <bind nodeset="/data/participant/mother_name" type="string" required="true()"/>
+      <bind nodeset="/data/participant/mother_name" type="string" required="false()"/>
 
       <!-- Unique ID calculation -->
       <bind nodeset="/data/uid_name" type="string" calculate="substr(concat(translate(translate(../participant/name, translate(../participant/name, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
       <bind nodeset="/data/uid_birthplace" type="string" calculate="substr(concat(translate(translate( /data/participant/place_of_birth , translate( /data/participant/place_of_birth , 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
       <bind nodeset="/data/uid_mother" type="string" calculate="substr(concat(translate(translate( /data/participant/mother_name , translate( /data/participant/mother_name , 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
       <bind nodeset="/data/uid_year" type="string" calculate="if(string( /data/participant/year_of_birth ) != '', string( /data/participant/year_of_birth ), string(number(format-date(today(), '%Y')) - number( /data/participant/age )))"/>
-      <bind nodeset="/data/participant/patient_unique_id" type="string" calculate="if(normalize-space(../name) != '' and normalize-space( /data/participant/place_of_birth ) != '' and normalize-space( /data/participant/mother_name ) != '', concat( /data/uid_name , /data/uid_birthplace , /data/uid_mother , /data/uid_year ), '')"/>
+      <bind nodeset="/data/participant/patient_unique_id" type="string" calculate="if(. = '', concat('SAT-', substring(translate(uuid(), '-', ''), 1, 10)), .)"/>
       <bind nodeset="/data/participant/patient_unique_id_note" readonly="true()" type="string" relevant=" /data/participant/patient_unique_id != ''"/>
 
       <bind nodeset="/data/participant/gender" type="string" required="true()"/>
