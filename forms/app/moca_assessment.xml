@@ -1216,7 +1216,7 @@
       <bind nodeset="/data/g_timing_end/assessment_duration_display" readonly="true()" type="string" relevant="/data/g_timing_end/assessment_end_time != ''"/>
 
       <!-- Supporting Docs / Upload Format -->
-      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="false()"/>
+      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="true()"/>
       <bind nodeset="/data/g_supporting_docs/upload_scale_image" type="binary" relevant="../upload_format = 'image'" required="../upload_format = 'image'"/>
       <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary" relevant="../upload_format = 'pdf'" required="../upload_format = 'pdf'"/>
 

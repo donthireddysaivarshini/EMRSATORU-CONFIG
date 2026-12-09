@@ -288,7 +288,7 @@
       <bind nodeset="/data/g_timing_end/assessment_duration_display" readonly="true()" type="string" relevant="/data/g_timing_end/assessment_end_time != ''"/>
 
       <!-- Supporting Docs / Upload Format -->
-      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="false()"/>
+      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="true()"/>
       <bind nodeset="/data/grp_easi_scale/_Notice_easi" readonly="true()" type="string"/>
 
       <bind nodeset="/data/grp_easi_scale/_Instructions_easi" readonly="true()" type="string"/>

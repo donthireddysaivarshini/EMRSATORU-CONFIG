@@ -268,7 +268,7 @@
       <bind nodeset="/data/g_timing_end/assessment_duration_display" readonly="true()" type="string" relevant="/data/g_timing_end/assessment_end_time != ''"/>
 
       <!-- Supporting Docs / Upload Format -->
-      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="false()"/>
+      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="true()"/>
 
       <bind nodeset="/data/grp_gds15_scale/gds15_instructions" readonly="true()" type="string"/>
       <bind nodeset="/data/grp_gds15_scale/gds_q1" type="string" required="true()"/>

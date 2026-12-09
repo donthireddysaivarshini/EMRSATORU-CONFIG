@@ -473,7 +473,7 @@
       <bind nodeset="/data/g_timing_end/assessment_duration_display" readonly="true()" type="string" relevant="/data/g_timing_end/assessment_end_time != ''"/>
 
       <!-- Supporting Docs / Upload Format -->
-      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="false()"/>
+      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="true()"/>
 
       <bind nodeset="/data/screened_by" type="string" calculate="../inputs/user/contact_id"/>
       <bind nodeset="/data/screened_by_name" type="string" calculate="../inputs/user/name"/>

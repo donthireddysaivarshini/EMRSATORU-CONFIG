@@ -746,7 +746,7 @@
       <bind nodeset="/data/g_timing_end/assessment_duration_display" readonly="true()" type="string" relevant="/data/g_timing_end/assessment_end_time != ''"/>
 
       <!-- Supporting Docs / Upload Format -->
-      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="false()"/>
+      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="true()"/>
 
       <bind nodeset="/data/g_participant/education" type="string" required="true()"/>
       <bind nodeset="/data/g_participant/education_specify" type="string" relevant=" /data/g_participant/education  = 'not_studied' or  /data/g_participant/education  = 'others'"/>
