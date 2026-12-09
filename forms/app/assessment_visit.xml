@@ -359,7 +359,7 @@
       <label>Patient &amp; Respondent Details</label>
 
       <select1 ref="/data/g_patient/assessment_conducted_for">
-        <label>Assessment is being conducted for*</label>
+        <label>Assessment is being conducted for</label>
         <itemset nodeset="instance('assessment_for_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -367,25 +367,25 @@
       </select1>
 
       <input ref="/data/g_patient/attendant_name">
-        <label>Attendant Name*</label>
+        <label>Attendant Name</label>
       </input>
       <select1 ref="/data/g_patient/attendant_relation">
-        <label>Attendant Relation to Patient*</label>
+        <label>Attendant Relation to Patient</label>
         <itemset nodeset="instance('relation_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/g_patient/attendant_phone">
-        <label>Attendant Phone Number (10 digits)*</label>
+        <label>Attendant Phone Number (10 digits)</label>
       </input>
 
       <input ref="/data/g_patient/other_person_name">
-        <label>Person Name*</label>
+        <label>Person Name</label>
       </input>
 
       <input ref="/data/g_patient/patient_name_confirm">
-        <label>Patient Name*</label>
+        <label>Patient Name</label>
         <hint>Automatically retrieved from Patient Registration. Edit if needed.</hint>
       </input>
 
@@ -399,14 +399,14 @@
     <group appearance="field-list" ref="/data/g_consent">
       <label>Consent</label>
       <select1 ref="/data/g_consent/consent_mode">
-        <label>Type of consent obtained*</label>
+        <label>Type of consent obtained</label>
         <itemset nodeset="instance('consent_mode_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <select1 ref="/data/g_consent/consent_given">
-        <label>Consent given for screening*</label>
+        <label>Consent given for screening</label>
         <hint>Explain purpose, confidentiality, and the right to stop at any time.</hint>
         <itemset nodeset="instance('yes_no')/root/item">
           <value ref="name"/>
@@ -423,13 +423,13 @@
     <group appearance="field-list" ref="/data/g_assessment">
       <label>Assessment</label>
       <input ref="/data/g_assessment/assessment_datetime">
-        <label>Date &amp; time of assessment*</label>
+        <label>Date &amp; time of assessment</label>
       </input>
       <input ref="/data/g_assessment/administered_by">
-        <label>Administered by (staff name/s)*</label>
+        <label>Administered by (staff name/s)</label>
       </input>
       <select1 ref="/data/g_assessment/uploaded_by">
-        <label>Uploaded by*</label>
+        <label>Uploaded by</label>
         <itemset nodeset="instance('uploaded_by_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -437,7 +437,7 @@
       </select1>
 
       <select ref="/data/g_assessment/scale_used">
-        <label>Assessment scale(s) used*</label>
+        <label>Assessment scale(s) used</label>
         <hint>Select all scales administered in this visit.</hint>
         <itemset nodeset="instance('scale_list')/root/item">
           <value ref="name"/>
@@ -450,130 +450,130 @@
         <group ref="/data/g_assessment/scales/moca" appearance="field-list">
           <label>MOCA (Integrated)</label>
           <input ref="/data/g_assessment/scales/moca/moca_score">
-            <label>MOCA (Integrated) Score / Result*</label>
+            <label>MOCA (Integrated) Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/moca/moca_interpretation">
-            <label>MOCA (Integrated) Interpretation*</label>
+            <label>MOCA (Integrated) Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/cog5" appearance="field-list">
           <label>CoG5 - Memory Screening Battery</label>
           <input ref="/data/g_assessment/scales/cog5/cog5_score">
-            <label>CoG-5 Score / Result*</label>
+            <label>CoG-5 Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/cog5/cog5_interpretation">
-            <label>CoG-5 Interpretation*</label>
+            <label>CoG-5 Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/ad8" appearance="field-list">
           <label>AD8 Dementia Screening Interview</label>
           <input ref="/data/g_assessment/scales/ad8/ad8_score">
-            <label>AD8 Score / Result*</label>
+            <label>AD8 Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/ad8/ad8_interpretation">
-            <label>AD8 Interpretation*</label>
+            <label>AD8 Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/ddst" appearance="field-list">
           <label>Denver Developmental Screening Test II (DDST-II)</label>
           <input ref="/data/g_assessment/scales/ddst/ddst_score">
-            <label>DDST-II Score / Result*</label>
+            <label>DDST-II Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/ddst/ddst_interpretation">
-            <label>DDST-II Interpretation*</label>
+            <label>DDST-II Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/dst" appearance="field-list">
           <label>Developmental Screening Test (DST)</label>
           <input ref="/data/g_assessment/scales/dst/dst_score">
-            <label>DST Score / Result*</label>
+            <label>DST Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/dst/dst_interpretation">
-            <label>DST Interpretation*</label>
+            <label>DST Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/easi" appearance="field-list">
           <label>Everyday Abilities Scale for India (EASI)</label>
           <input ref="/data/g_assessment/scales/easi/easi_score">
-            <label>EASI Score / Result*</label>
+            <label>EASI Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/easi/easi_interpretation">
-            <label>EASI Interpretation*</label>
+            <label>EASI Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/gds15" appearance="field-list">
           <label>Geriatric Depression Scale (GDS-15)</label>
           <input ref="/data/g_assessment/scales/gds15/gds15_score">
-            <label>GDS-15 Score / Result*</label>
+            <label>GDS-15 Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/gds15/gds15_interpretation">
-            <label>GDS-15 Interpretation*</label>
+            <label>GDS-15 Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/mse" appearance="field-list">
           <label>Mental State Examination (MSE)</label>
           <input ref="/data/g_assessment/scales/mse/mse_score">
-            <label>MSE Score / Result*</label>
+            <label>MSE Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/mse/mse_interpretation">
-            <label>MSE Interpretation*</label>
+            <label>MSE Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/phq9" appearance="field-list">
           <label>PHQ-9 Depression Screening</label>
           <input ref="/data/g_assessment/scales/phq9/phq9_score">
-            <label>PHQ-9 Score / Result*</label>
+            <label>PHQ-9 Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/phq9/phq9_interpretation">
-            <label>PHQ-9 Interpretation*</label>
+            <label>PHQ-9 Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/vsms" appearance="field-list">
           <label>Vineland Social Maturity Scale (VSMS)</label>
           <input ref="/data/g_assessment/scales/vsms/vsms_score">
-            <label>VSMS Score / Result*</label>
+            <label>VSMS Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/vsms/vsms_interpretation">
-            <label>VSMS Interpretation*</label>
+            <label>VSMS Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/vineland_v2" appearance="field-list">
           <label>Vineland Social Maturity Scale (VSMS) v2</label>
           <input ref="/data/g_assessment/scales/vineland_v2/vineland_v2_score">
-            <label>VSMS v2 Score / Result*</label>
+            <label>VSMS v2 Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/vineland_v2/vineland_v2_interpretation">
-            <label>VSMS v2 Interpretation*</label>
+            <label>VSMS v2 Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/stage1" appearance="field-list">
           <label>Stage 1 - Memory Screening</label>
           <input ref="/data/g_assessment/scales/stage1/stage1_score">
-            <label>Stage 1 Score / Result*</label>
+            <label>Stage 1 Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/stage1/stage1_interpretation">
-            <label>Stage 1 Interpretation*</label>
+            <label>Stage 1 Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/stage2" appearance="field-list">
           <label>Stage 2 - Memory Assessment</label>
           <input ref="/data/g_assessment/scales/stage2/stage2_score">
-            <label>Stage 2 Score / Result*</label>
+            <label>Stage 2 Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/stage2/stage2_interpretation">
-            <label>Stage 2 Interpretation*</label>
+            <label>Stage 2 Interpretation</label>
           </input>
         </group>
         <group ref="/data/g_assessment/scales/other" appearance="field-list">
           <label>Other Scale Details</label>
           <input ref="/data/g_assessment/scales/other/other_name">
-            <label>Scale Name*</label>
+            <label>Scale Name</label>
           </input>
           <input ref="/data/g_assessment/scales/other/other_score">
-            <label>Score / Result*</label>
+            <label>Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/other/other_interpretation">
-            <label>Interpretation*</label>
+            <label>Interpretation</label>
           </input>
         </group>
       </group>
@@ -606,15 +606,15 @@
         </itemset>
       </select1>
       <upload ref="/data/g_followup/notes_image" mediatype="image/*" orx:max-pixels="1024">
-        <label>Upload Notes Image*</label>
+        <label>Upload Notes Image</label>
         <hint>Upload a clear photo of clinical notes. Accepts JPG, JPEG, PNG.</hint>
       </upload>
       <upload ref="/data/g_followup/notes_pdf" mediatype="application/pdf">
-        <label>Upload Notes PDF*</label>
+        <label>Upload Notes PDF</label>
         <hint>Upload clinical notes as PDF document.</hint>
       </upload>
       <input ref="/data/g_followup/assessed_by">
-        <label>Assessed by (staff - name &amp; signature)*</label>
+        <label>Assessed by (staff - name &amp; signature)</label>
       </input>
       <input ref="/data/g_followup/reviewed_by">
         <label>Reviewed by (staff - name &amp; signature)</label>
@@ -639,7 +639,7 @@
     <group appearance="field-list" ref="/data/g_assessment_sheets">
       <label>Assessment Sheet Upload</label>
       <select1 ref="/data/g_assessment_sheets/assessment_sheet_format">
-        <label>Are you uploading the Assessment Sheet as Photos or PDF?*</label>
+        <label>Are you uploading the Assessment Sheet as Photos or PDF?</label>
         <itemset nodeset="instance('sheet_format_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -647,16 +647,16 @@
       </select1>
 
       <upload ref="/data/g_assessment_sheets/assessment_image_front" mediatype="image/*" orx:max-pixels="1024">
-        <label>Upload Assessment Sheet Front Side (Photo)*</label>
+        <label>Upload Assessment Sheet Front Side (Photo)</label>
         <hint>Upload clear photo of the front page. Accepts JPG, JPEG, PNG. (&lt; 30MB)</hint>
       </upload>
       <upload ref="/data/g_assessment_sheets/assessment_image_back" mediatype="image/*" orx:max-pixels="1024">
-        <label>Upload Assessment Sheet Back Side (Photo)*</label>
+        <label>Upload Assessment Sheet Back Side (Photo)</label>
         <hint>Upload clear photo of the back page. Accepts JPG, JPEG, PNG. (&lt; 30MB)</hint>
       </upload>
 
       <upload ref="/data/g_assessment_sheets/assessment_pdf" mediatype="application/pdf">
-        <label>Upload Assessment Sheet (PDF)*</label>
+        <label>Upload Assessment Sheet (PDF)</label>
         <hint>Upload completed assessment sheet as PDF. Accepts PDF. (&lt; 30MB)</hint>
       </upload>
 

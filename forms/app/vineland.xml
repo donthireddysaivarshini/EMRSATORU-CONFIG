@@ -709,52 +709,52 @@
     <group appearance="field-list" ref="/data/g_patient">
       <label>Patient details &amp; consent</label>
       <select1 ref="/data/g_patient/conducted_for">
-        <label>Assessment is being conducted for*</label>
+        <label>Assessment is being conducted for</label>
         <itemset nodeset="instance('conducted_for_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/g_patient/patient_name_confirm">
-        <label>Patient Name*</label>
+        <label>Patient Name</label>
         <hint>Automatically retrieved from Patient Registration. Edit if needed.</hint>
       </input>
       <input ref="/data/g_patient/patient_cr_confirm">
-        <label>CR (Case Record) No.*</label>
+        <label>CR (Case Record) No.</label>
         <hint>Mandatory when assessment is for Patient; optional for Attendant or Other.</hint>
       </input>
       <input ref="/data/g_patient/attendant_name">
-        <label>Attendant Name*</label>
+        <label>Attendant Name</label>
       </input>
       <select1 ref="/data/g_patient/attendant_relation">
-        <label>Attendant Relation*</label>
+        <label>Attendant Relation</label>
         <itemset nodeset="instance('relation_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/g_patient/attendant_phone">
-        <label>Attendant Phone Number (10 digits)*</label>
+        <label>Attendant Phone Number (10 digits)</label>
       </input>
       <input ref="/data/g_patient/other_person_name">
-        <label>Person Name*</label>
+        <label>Person Name</label>
       </input>
       <select1 ref="/data/g_patient/consent_confirmed">
-        <label>Did the patient (or guardian) provide informed consent for this assessment?*</label>
+        <label>Did the patient (or guardian) provide informed consent for this assessment?</label>
         <itemset nodeset="instance('consent_yes_no')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/g_patient/assessment_date">
-        <label>Date of assessment*</label>
+        <label>Date of assessment</label>
       </input>
       <input ref="/data/g_patient/patient_age">
         <label>Age (years)</label>
         <hint>Optional. Age of the patient.</hint>
       </input>
       <input ref="/data/g_patient/administered_by">
-        <label>Clinical Staff Name*</label>
+        <label>Clinical Staff Name</label>
         <hint>Authenticated staff administering this assessment.</hint>
       </input>
     </group>
@@ -762,7 +762,7 @@
     <group appearance="field-list" ref="/data/g_timing_start">
       <label>Assessment Timing - Start</label>
       <select1 appearance="horizontal-compact" ref="/data/g_timing_start/action_start">
-        <label>Start Assessment*</label>
+        <label>Start Assessment</label>
         <itemset nodeset="instance('start_action_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -851,7 +851,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y0_1/item_7">
-        <label>7. Occupies self unattended*</label>
+        <label>7. Occupies self unattended</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -967,7 +967,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y1_2/item_23">
-        <label>23. Overcomes simple obstacles*</label>
+        <label>23. Overcomes simple obstacles</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -989,7 +989,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y1_2/item_26">
-        <label>26. Walks or uses a go-cart for walking*</label>
+        <label>26. Walks or uses a go-cart for walking</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -1278,7 +1278,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y6_7/item_65">
-        <label>65. Goes to bed unassisted*</label>
+        <label>65. Goes to bed unassisted</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -1296,7 +1296,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y7_8/item_67">
-        <label>67. Helps himself during meals*</label>
+        <label>67. Helps himself during meals</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -1311,7 +1311,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y7_8/item_69">
-        <label>69. Participates in pre-adolescent play*</label>
+        <label>69. Participates in pre-adolescent play</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -1329,7 +1329,7 @@
     <group ref="/data/g_y8_9">
       <label>8–9 Years</label>
       <select1 ref="/data/g_y8_9/item_71">
-        <label>71. Uses tools or utensils*</label>
+        <label>71. Uses tools or utensils</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -1337,7 +1337,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y8_9/item_72">
-        <label>72. Does routine household tasks*</label>
+        <label>72. Does routine household tasks</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -1369,7 +1369,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y9_10/item_76">
-        <label>76. Makes minor purchases*</label>
+        <label>76. Makes minor purchases</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -1394,7 +1394,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y10_11/item_79">
-        <label>79. Makes independent choice of shops*</label>
+        <label>79. Makes independent choice of shops</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -1402,7 +1402,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y10_11/item_80">
-        <label>80. Does small remunerative work; makes articles*</label>
+        <label>80. Does small remunerative work; makes articles</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -1458,7 +1458,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y12_15/item_87">
-        <label>87. Buys own clothing accessories*</label>
+        <label>87. Buys own clothing accessories</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -1466,7 +1466,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y12_15/item_88">
-        <label>88. Engages in adolescent group activities*</label>
+        <label>88. Engages in adolescent group activities</label>
         <hint>Speech/Language-related</hint>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
@@ -1499,7 +1499,7 @@
     <group appearance="field-list" ref="/data/g_timing_end">
       <label>Assessment Timing - End &amp; Duration</label>
       <select1 appearance="horizontal-compact" ref="/data/g_timing_end/action_end">
-        <label>End Assessment*</label>
+        <label>End Assessment</label>
         <itemset nodeset="instance('end_action_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -1523,11 +1523,11 @@
         </itemset>
       </select1>
       <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*" orx:max-pixels="1024">
-        <label>Upload completed scale / assessment sheet (image)*</label>
+        <label>Upload completed scale / assessment sheet (image)</label>
         <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG.</hint>
       </upload>
       <upload ref="/data/g_supporting_docs/upload_scale_pdf" mediatype="application/*">
-        <label>Upload completed scale / assessment sheet (PDF)*</label>
+        <label>Upload completed scale / assessment sheet (PDF)</label>
         <hint>Upload a PDF of the completed paper scale if not already uploaded as image. Accepts PDF.</hint>
       </upload>
       <input ref="/data/g_supporting_docs/upload_caption">

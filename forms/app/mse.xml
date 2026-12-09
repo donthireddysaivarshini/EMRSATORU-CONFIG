@@ -415,18 +415,18 @@
     <group appearance="field-list" ref="/data/g_patient">
       <label>Patient details &amp; consent</label>
       <select1 ref="/data/g_patient/conducted_for">
-        <label>Assessment is being conducted for*</label>
+        <label>Assessment is being conducted for</label>
         <itemset nodeset="instance('conducted_for_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/g_patient/patient_name_confirm">
-        <label>Patient Name*</label>
+        <label>Patient Name</label>
         <hint>Automatically retrieved from Patient Registration. Edit if needed.</hint>
       </input>
       <input ref="/data/g_patient/patient_cr_confirm">
-        <label>CR (Case Record) No.*</label>
+        <label>CR (Case Record) No.</label>
         <hint>Mandatory when assessment is for Patient; optional for Attendant or Other.</hint>
       </input>
       <input ref="/data/g_patient/display_patient_unique_id">
@@ -436,37 +436,37 @@
         <label>**Patient Unique ID not set yet.** Open the participant, choose Edit and fill in year of birth, place of birth and mother's name.</label>
       </input>
       <input ref="/data/g_patient/attendant_name">
-        <label>Attendant Name*</label>
+        <label>Attendant Name</label>
       </input>
       <select1 ref="/data/g_patient/attendant_relation">
-        <label>Attendant Relation*</label>
+        <label>Attendant Relation</label>
         <itemset nodeset="instance('relation_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/g_patient/attendant_phone">
-        <label>Attendant Phone Number (10 digits)*</label>
+        <label>Attendant Phone Number (10 digits)</label>
       </input>
       <input ref="/data/g_patient/other_person_name">
-        <label>Person Name*</label>
+        <label>Person Name</label>
       </input>
       <select1 ref="/data/g_patient/consent_confirmed">
-        <label>Did the patient (or guardian) provide informed consent for this assessment?*</label>
+        <label>Did the patient (or guardian) provide informed consent for this assessment?</label>
         <itemset nodeset="instance('yes_no')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/g_patient/assessment_date">
-        <label>Date of assessment*</label>
+        <label>Date of assessment</label>
       </input>
       <input ref="/data/g_patient/patient_age">
         <label>Age (years)</label>
         <hint>Optional. Age of the patient.</hint>
       </input>
       <input ref="/data/g_patient/administered_by">
-        <label>Clinical Staff Name*</label>
+        <label>Clinical Staff Name</label>
         <hint>Authenticated staff administering this assessment.</hint>
       </input>
     </group>
@@ -474,7 +474,7 @@
     <group appearance="field-list" ref="/data/g_timing_start">
       <label>Assessment Timing - Start</label>
       <select1 appearance="horizontal-compact" ref="/data/g_timing_start/action_start">
-        <label>Start Assessment*</label>
+        <label>Start Assessment</label>
         <itemset nodeset="instance('start_action_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -656,7 +656,7 @@
     <group appearance="field-list" ref="/data/g_timing_end">
       <label>Assessment Timing - End &amp; Duration</label>
       <select1 appearance="horizontal-compact" ref="/data/g_timing_end/action_end">
-        <label>End Assessment*</label>
+        <label>End Assessment</label>
         <itemset nodeset="instance('end_action_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -680,11 +680,11 @@
         </itemset>
       </select1>
       <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*" orx:max-pixels="1024">
-        <label>Upload completed scale / assessment sheet (image)*</label>
+        <label>Upload completed scale / assessment sheet (image)</label>
         <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG.</hint>
       </upload>
       <upload ref="/data/g_supporting_docs/upload_scale_pdf" mediatype="application/*">
-        <label>Upload completed scale / assessment sheet (PDF)*</label>
+        <label>Upload completed scale / assessment sheet (PDF)</label>
         <hint>Upload a PDF of the completed paper scale if not already uploaded as image. Accepts PDF.</hint>
       </upload>
     </group>

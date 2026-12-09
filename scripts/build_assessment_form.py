@@ -87,23 +87,23 @@ def generate_form():
             body_scale.append(f"""        <group ref="/data/g_assessment/scales/other" appearance="field-list">
           <label>Other Scale Details</label>
           <input ref="/data/g_assessment/scales/other/other_name">
-            <label>Scale Name*</label>
+            <label>Scale Name</label>
           </input>
           <input ref="/data/g_assessment/scales/other/other_score">
-            <label>Score / Result*</label>
+            <label>Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/other/other_interpretation">
-            <label>Interpretation*</label>
+            <label>Interpretation</label>
           </input>
         </group>""")
         else:
             body_scale.append(f"""        <group ref="/data/g_assessment/scales/{code}" appearance="field-list">
           <label>{html.escape(full_name)}</label>
           <input ref="/data/g_assessment/scales/{code}/{code}_score">
-            <label>{html.escape(short)} Score / Result*</label>
+            <label>{html.escape(short)} Score / Result</label>
           </input>
           <input ref="/data/g_assessment/scales/{code}/{code}_interpretation">
-            <label>{html.escape(short)} Interpretation*</label>
+            <label>{html.escape(short)} Interpretation</label>
           </input>
         </group>""")
     body_scale_xml = '\n'.join(body_scale)
@@ -355,7 +355,7 @@ def generate_form():
       <label>Patient &amp; Respondent Details</label>
 
       <select1 ref="/data/g_patient/assessment_conducted_for">
-        <label>Assessment is being conducted for*</label>
+        <label>Assessment is being conducted for</label>
         <itemset nodeset="instance('assessment_for_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -363,25 +363,25 @@ def generate_form():
       </select1>
 
       <input ref="/data/g_patient/attendant_name">
-        <label>Attendant Name*</label>
+        <label>Attendant Name</label>
       </input>
       <select1 ref="/data/g_patient/attendant_relation">
-        <label>Attendant Relation to Patient*</label>
+        <label>Attendant Relation to Patient</label>
         <itemset nodeset="instance('relation_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <input ref="/data/g_patient/attendant_phone">
-        <label>Attendant Phone Number (10 digits)*</label>
+        <label>Attendant Phone Number (10 digits)</label>
       </input>
 
       <input ref="/data/g_patient/other_person_name">
-        <label>Person Name*</label>
+        <label>Person Name</label>
       </input>
 
       <input ref="/data/g_patient/patient_name_confirm">
-        <label>Patient Name*</label>
+        <label>Patient Name</label>
         <hint>Automatically retrieved from Patient Registration. Edit if needed.</hint>
       </input>
 
@@ -395,14 +395,14 @@ def generate_form():
     <group appearance="field-list" ref="/data/g_consent">
       <label>Consent</label>
       <select1 ref="/data/g_consent/consent_mode">
-        <label>Type of consent obtained*</label>
+        <label>Type of consent obtained</label>
         <itemset nodeset="instance('consent_mode_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
       </select1>
       <select1 ref="/data/g_consent/consent_given">
-        <label>Consent given for screening*</label>
+        <label>Consent given for screening</label>
         <hint>Explain purpose, confidentiality, and the right to stop at any time.</hint>
         <itemset nodeset="instance('yes_no')/root/item">
           <value ref="name"/>
@@ -419,13 +419,13 @@ def generate_form():
     <group appearance="field-list" ref="/data/g_assessment">
       <label>Assessment</label>
       <input ref="/data/g_assessment/assessment_datetime">
-        <label>Date &amp; time of assessment*</label>
+        <label>Date &amp; time of assessment</label>
       </input>
       <input ref="/data/g_assessment/administered_by">
-        <label>Administered by (staff name/s)*</label>
+        <label>Administered by (staff name/s)</label>
       </input>
       <select1 ref="/data/g_assessment/uploaded_by">
-        <label>Uploaded by*</label>
+        <label>Uploaded by</label>
         <itemset nodeset="instance('uploaded_by_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -433,7 +433,7 @@ def generate_form():
       </select1>
 
       <select ref="/data/g_assessment/scale_used">
-        <label>Assessment scale(s) used*</label>
+        <label>Assessment scale(s) used</label>
         <hint>Select all scales administered in this visit.</hint>
         <itemset nodeset="instance('scale_list')/root/item">
           <value ref="name"/>
@@ -474,15 +474,15 @@ def generate_form():
         </itemset>
       </select1>
       <upload ref="/data/g_followup/notes_image" mediatype="image/*" orx:max-pixels="1024">
-        <label>Upload Notes Image*</label>
+        <label>Upload Notes Image</label>
         <hint>Upload a clear photo of clinical notes. Accepts JPG, JPEG, PNG.</hint>
       </upload>
       <upload ref="/data/g_followup/notes_pdf" mediatype="application/pdf">
-        <label>Upload Notes PDF*</label>
+        <label>Upload Notes PDF</label>
         <hint>Upload clinical notes as PDF document.</hint>
       </upload>
       <input ref="/data/g_followup/assessed_by">
-        <label>Assessed by (staff - name &amp; signature)*</label>
+        <label>Assessed by (staff - name &amp; signature)</label>
       </input>
       <input ref="/data/g_followup/reviewed_by">
         <label>Reviewed by (staff - name &amp; signature)</label>
@@ -507,7 +507,7 @@ def generate_form():
     <group appearance="field-list" ref="/data/g_assessment_sheets">
       <label>Assessment Sheet Upload</label>
       <select1 ref="/data/g_assessment_sheets/assessment_sheet_format">
-        <label>Are you uploading the Assessment Sheet as Photos or PDF?*</label>
+        <label>Are you uploading the Assessment Sheet as Photos or PDF?</label>
         <itemset nodeset="instance('sheet_format_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
@@ -515,16 +515,16 @@ def generate_form():
       </select1>
 
       <upload ref="/data/g_assessment_sheets/assessment_image_front" mediatype="image/*" orx:max-pixels="1024">
-        <label>Upload Assessment Sheet Front Side (Photo)*</label>
+        <label>Upload Assessment Sheet Front Side (Photo)</label>
         <hint>Upload clear photo of the front page. Accepts JPG, JPEG, PNG. (&lt; 30MB)</hint>
       </upload>
       <upload ref="/data/g_assessment_sheets/assessment_image_back" mediatype="image/*" orx:max-pixels="1024">
-        <label>Upload Assessment Sheet Back Side (Photo)*</label>
+        <label>Upload Assessment Sheet Back Side (Photo)</label>
         <hint>Upload clear photo of the back page. Accepts JPG, JPEG, PNG. (&lt; 30MB)</hint>
       </upload>
 
       <upload ref="/data/g_assessment_sheets/assessment_pdf" mediatype="application/pdf">
-        <label>Upload Assessment Sheet (PDF)*</label>
+        <label>Upload Assessment Sheet (PDF)</label>
         <hint>Upload completed assessment sheet as PDF. Accepts PDF. (&lt; 30MB)</hint>
       </upload>
 

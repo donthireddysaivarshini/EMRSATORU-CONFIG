@@ -147,7 +147,7 @@
             <value>Standing start, usual pace, no run-in.</value>
           </text>
           <text id="/data/g_mcr/mcr_result:label">
-            <value> Gait speed: **<output value=" /data/g_mcr/gait_speed_mps "/> m/s**</value>
+            <value> Gait speed: **<output value=" /data/g_mcr/gait_speed_mps "/> m/s*</value>
           </text>
           <text id="/data/g_outcome:label">
             <value>Screening outcome</value>
