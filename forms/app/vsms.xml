@@ -1671,7 +1671,29 @@
       <label>Clinical notes</label>
     </input>
     <input ref="/data/result_complete">
-      <label> **RESULTS BREAKDOWN**\n\n| Age range | Yes count | Multiplier | Calculation | Score |\n| :--- | :---: | :---: | :---: | :---: |\n| 0–1 year | <output value=" /data/band_1_yes_count "/> | 0.7 | <output value=" /data/band_1_yes_count "/> × 0.7 | <output value=" /data/band_1_score "/> |\n| 1–2 years | <output value=" /data/band_2_yes_count "/> | 0.7 | <output value=" /data/band_2_yes_count "/> × 0.7 | <output value=" /data/band_2_score "/> |\n| 2–3 years | <output value=" /data/band_3_yes_count "/> | 1.2 | <output value=" /data/band_3_yes_count "/> × 1.2 | <output value=" /data/band_3_score "/> |\n| 3–4 years | <output value=" /data/band_4_yes_count "/> | 2.0 | <output value=" /data/band_4_yes_count "/> × 2.0 | <output value=" /data/band_4_score "/> |\n| 4–5 years | <output value=" /data/band_5_yes_count "/> | 2.0 | <output value=" /data/band_5_yes_count "/> × 2.0 | <output value=" /data/band_5_score "/> |\n| 5–6 years | <output value=" /data/band_6_yes_count "/> | 2.4 | <output value=" /data/band_6_yes_count "/> × 2.4 | <output value=" /data/band_6_score "/> |\n| 6–7 years | <output value=" /data/band_7_yes_count "/> | 3.0 | <output value=" /data/band_7_yes_count "/> × 3.0 | <output value=" /data/band_7_score "/> |\n| 7–8 years | <output value=" /data/band_8_yes_count "/> | 2.4 | <output value=" /data/band_8_yes_count "/> × 2.4 | <output value=" /data/band_8_score "/> |\n| 8–9 years | <output value=" /data/band_9_yes_count "/> | 3.0 | <output value=" /data/band_9_yes_count "/> × 3.0 | <output value=" /data/band_9_score "/> |\n| 9–10 years | <output value=" /data/band_10_yes_count "/> | 4.0 | <output value=" /data/band_10_yes_count "/> × 4.0 | <output value=" /data/band_10_score "/> |\n| 10–11 years | <output value=" /data/band_11_yes_count "/> | 3.0 | <output value=" /data/band_11_yes_count "/> × 3.0 | <output value=" /data/band_11_score "/> |\n| 11–12 years | <output value=" /data/band_12_yes_count "/> | 4.0 | <output value=" /data/band_12_yes_count "/> × 4.0 | <output value=" /data/band_12_score "/> |\n| 12–15 years | <output value=" /data/band_13_yes_count "/> | 2.5 | <output value=" /data/band_13_yes_count "/> × 2.5 | <output value=" /data/band_13_score "/> |\n\n**Total Social Age (SA) score:** <output value=" /data/social_age_months "/> (<output value=" /data/social_age_years "/>y <output value=" /data/social_age_remaining_months "/>m)\n**Social Quotient (SQ):** <output value=" /data/social_quotient_rounded "/> (raw: <output value=" /data/social_quotient_raw "/>) &amp;mdash; **<output value=" /data/sq_interpretation "/>**\n\nSA = sum of age-range scores (qualifying Yes count × multiplier). SQ = SA / chronological age × 100.\nThis is a screening estimate and must be reviewed by a qualified clinician. </label>
+      <label> **RESULTS BREAKDOWN**
+
+| Age range | Yes count | Multiplier | Calculation | Score |
+| :--- | :---: | :---: | :---: | :---: |
+| 0–1 year | <output value=" /data/band_1_yes_count "/> | 0.7 | <output value=" /data/band_1_yes_count "/> × 0.7 | <output value=" /data/band_1_score "/> |
+| 1–2 years | <output value=" /data/band_2_yes_count "/> | 0.7 | <output value=" /data/band_2_yes_count "/> × 0.7 | <output value=" /data/band_2_score "/> |
+| 2–3 years | <output value=" /data/band_3_yes_count "/> | 1.2 | <output value=" /data/band_3_yes_count "/> × 1.2 | <output value=" /data/band_3_score "/> |
+| 3–4 years | <output value=" /data/band_4_yes_count "/> | 2.0 | <output value=" /data/band_4_yes_count "/> × 2.0 | <output value=" /data/band_4_score "/> |
+| 4–5 years | <output value=" /data/band_5_yes_count "/> | 2.0 | <output value=" /data/band_5_yes_count "/> × 2.0 | <output value=" /data/band_5_score "/> |
+| 5–6 years | <output value=" /data/band_6_yes_count "/> | 2.4 | <output value=" /data/band_6_yes_count "/> × 2.4 | <output value=" /data/band_6_score "/> |
+| 6–7 years | <output value=" /data/band_7_yes_count "/> | 3.0 | <output value=" /data/band_7_yes_count "/> × 3.0 | <output value=" /data/band_7_score "/> |
+| 7–8 years | <output value=" /data/band_8_yes_count "/> | 2.4 | <output value=" /data/band_8_yes_count "/> × 2.4 | <output value=" /data/band_8_score "/> |
+| 8–9 years | <output value=" /data/band_9_yes_count "/> | 3.0 | <output value=" /data/band_9_yes_count "/> × 3.0 | <output value=" /data/band_9_score "/> |
+| 9–10 years | <output value=" /data/band_10_yes_count "/> | 4.0 | <output value=" /data/band_10_yes_count "/> × 4.0 | <output value=" /data/band_10_score "/> |
+| 10–11 years | <output value=" /data/band_11_yes_count "/> | 3.0 | <output value=" /data/band_11_yes_count "/> × 3.0 | <output value=" /data/band_11_score "/> |
+| 11–12 years | <output value=" /data/band_12_yes_count "/> | 4.0 | <output value=" /data/band_12_yes_count "/> × 4.0 | <output value=" /data/band_12_score "/> |
+| 12–15 years | <output value=" /data/band_13_yes_count "/> | 2.5 | <output value=" /data/band_13_yes_count "/> × 2.5 | <output value=" /data/band_13_score "/> |
+
+**Total Social Age (SA) score:** <output value=" /data/social_age_months "/> (<output value=" /data/social_age_years "/>y <output value=" /data/social_age_remaining_months "/>m)
+**Social Quotient (SQ):** <output value=" /data/social_quotient_rounded "/> (raw: <output value=" /data/social_quotient_raw "/>) &amp;mdash; **<output value=" /data/sq_interpretation "/>**
+
+SA = sum of age-range scores (qualifying Yes count × multiplier). SQ = SA / chronological age × 100.
+This is a screening estimate and must be reviewed by a qualified clinician. </label>
     </input>
     <input ref="/data/result_incomplete">
       <label>⚠️ Score incomplete — clinician review required. Some items were NOT ASSESSED; Social Age and SQ are withheld.</label>

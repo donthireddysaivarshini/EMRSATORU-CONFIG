@@ -242,10 +242,8 @@
       <bind nodeset="/data/g_patient/attendant_relation" type="string" relevant="/data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'attendant'"/>
       <bind nodeset="/data/g_patient/attendant_phone" type="string" relevant="/data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'attendant'" constraint="regex(., '^[0-9]{10}$')" jr:constraintMsg="Enter a valid 10-digit mobile number."/>
       <bind nodeset="/data/g_patient/other_person_name" type="string" relevant="/data/g_patient/assessment_conducted_for = 'other'" required="/data/g_patient/assessment_conducted_for = 'other'"/>
-      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'"/>
-      <setvalue ref="/data/g_patient/patient_name_confirm" value=" /data/inputs/contact/name " event="odk-instance-first-load"/>
-      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient'" required="/data/g_patient/assessment_conducted_for = 'patient'"/>
-      <setvalue ref="/data/g_patient/patient_cr_confirm" value=" /data/inputs/contact/cr_no " event="odk-instance-first-load"/>
+      <bind nodeset="/data/g_patient/patient_name_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'" required="/data/g_patient/assessment_conducted_for = 'patient' or /data/g_patient/assessment_conducted_for = 'attendant'" calculate="if(. = '', /data/inputs/contact/name, .)"/>
+      <bind nodeset="/data/g_patient/patient_cr_confirm" type="string" relevant="/data/g_patient/assessment_conducted_for = 'patient'" required="/data/g_patient/assessment_conducted_for = 'patient'" calculate="if(. = '', /data/inputs/contact/cr_no, .)"/>
 
       <!-- 2. Consent Details -->
       <bind nodeset="/data/g_consent/consent_mode" type="string" required="true()"/>
@@ -260,30 +258,43 @@
 
       <!-- 4. Assessment Scales Multi-Select -->
       <bind nodeset="/data/g_assessment/scale_used" type="string" required="true()"/>
+      <bind nodeset="/data/g_assessment/scales/moca" relevant="selected(/data/g_assessment/scale_used, 'moca')"/>
       <bind nodeset="/data/g_assessment/scales/moca/moca_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca')" required="selected(/data/g_assessment/scale_used, 'moca')"/>
       <bind nodeset="/data/g_assessment/scales/moca/moca_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'moca')" required="selected(/data/g_assessment/scale_used, 'moca')"/>
+      <bind nodeset="/data/g_assessment/scales/cog5" relevant="selected(/data/g_assessment/scale_used, 'cog5')"/>
       <bind nodeset="/data/g_assessment/scales/cog5/cog5_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'cog5')" required="selected(/data/g_assessment/scale_used, 'cog5')"/>
       <bind nodeset="/data/g_assessment/scales/cog5/cog5_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'cog5')" required="selected(/data/g_assessment/scale_used, 'cog5')"/>
+      <bind nodeset="/data/g_assessment/scales/ad8" relevant="selected(/data/g_assessment/scale_used, 'ad8')"/>
       <bind nodeset="/data/g_assessment/scales/ad8/ad8_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'ad8')" required="selected(/data/g_assessment/scale_used, 'ad8')"/>
       <bind nodeset="/data/g_assessment/scales/ad8/ad8_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'ad8')" required="selected(/data/g_assessment/scale_used, 'ad8')"/>
+      <bind nodeset="/data/g_assessment/scales/ddst" relevant="selected(/data/g_assessment/scale_used, 'ddst')"/>
       <bind nodeset="/data/g_assessment/scales/ddst/ddst_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'ddst')" required="selected(/data/g_assessment/scale_used, 'ddst')"/>
       <bind nodeset="/data/g_assessment/scales/ddst/ddst_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'ddst')" required="selected(/data/g_assessment/scale_used, 'ddst')"/>
+      <bind nodeset="/data/g_assessment/scales/dst" relevant="selected(/data/g_assessment/scale_used, 'dst')"/>
       <bind nodeset="/data/g_assessment/scales/dst/dst_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'dst')" required="selected(/data/g_assessment/scale_used, 'dst')"/>
       <bind nodeset="/data/g_assessment/scales/dst/dst_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'dst')" required="selected(/data/g_assessment/scale_used, 'dst')"/>
+      <bind nodeset="/data/g_assessment/scales/easi" relevant="selected(/data/g_assessment/scale_used, 'easi')"/>
       <bind nodeset="/data/g_assessment/scales/easi/easi_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'easi')" required="selected(/data/g_assessment/scale_used, 'easi')"/>
       <bind nodeset="/data/g_assessment/scales/easi/easi_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'easi')" required="selected(/data/g_assessment/scale_used, 'easi')"/>
+      <bind nodeset="/data/g_assessment/scales/gds15" relevant="selected(/data/g_assessment/scale_used, 'gds15')"/>
       <bind nodeset="/data/g_assessment/scales/gds15/gds15_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'gds15')" required="selected(/data/g_assessment/scale_used, 'gds15')"/>
       <bind nodeset="/data/g_assessment/scales/gds15/gds15_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'gds15')" required="selected(/data/g_assessment/scale_used, 'gds15')"/>
+      <bind nodeset="/data/g_assessment/scales/mse" relevant="selected(/data/g_assessment/scale_used, 'mse')"/>
       <bind nodeset="/data/g_assessment/scales/mse/mse_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'mse')" required="selected(/data/g_assessment/scale_used, 'mse')"/>
       <bind nodeset="/data/g_assessment/scales/mse/mse_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'mse')" required="selected(/data/g_assessment/scale_used, 'mse')"/>
+      <bind nodeset="/data/g_assessment/scales/phq9" relevant="selected(/data/g_assessment/scale_used, 'phq9')"/>
       <bind nodeset="/data/g_assessment/scales/phq9/phq9_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'phq9')" required="selected(/data/g_assessment/scale_used, 'phq9')"/>
       <bind nodeset="/data/g_assessment/scales/phq9/phq9_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'phq9')" required="selected(/data/g_assessment/scale_used, 'phq9')"/>
+      <bind nodeset="/data/g_assessment/scales/vsms" relevant="selected(/data/g_assessment/scale_used, 'vsms')"/>
       <bind nodeset="/data/g_assessment/scales/vsms/vsms_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'vsms')" required="selected(/data/g_assessment/scale_used, 'vsms')"/>
       <bind nodeset="/data/g_assessment/scales/vsms/vsms_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'vsms')" required="selected(/data/g_assessment/scale_used, 'vsms')"/>
+      <bind nodeset="/data/g_assessment/scales/vineland_v2" relevant="selected(/data/g_assessment/scale_used, 'vineland_v2')"/>
       <bind nodeset="/data/g_assessment/scales/vineland_v2/vineland_v2_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'vineland_v2')" required="selected(/data/g_assessment/scale_used, 'vineland_v2')"/>
       <bind nodeset="/data/g_assessment/scales/vineland_v2/vineland_v2_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'vineland_v2')" required="selected(/data/g_assessment/scale_used, 'vineland_v2')"/>
+      <bind nodeset="/data/g_assessment/scales/stage1" relevant="selected(/data/g_assessment/scale_used, 'stage1')"/>
       <bind nodeset="/data/g_assessment/scales/stage1/stage1_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'stage1')" required="selected(/data/g_assessment/scale_used, 'stage1')"/>
       <bind nodeset="/data/g_assessment/scales/stage1/stage1_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'stage1')" required="selected(/data/g_assessment/scale_used, 'stage1')"/>
+      <bind nodeset="/data/g_assessment/scales/stage2" relevant="selected(/data/g_assessment/scale_used, 'stage2')"/>
       <bind nodeset="/data/g_assessment/scales/stage2/stage2_score" type="string" relevant="selected(/data/g_assessment/scale_used, 'stage2')" required="selected(/data/g_assessment/scale_used, 'stage2')"/>
       <bind nodeset="/data/g_assessment/scales/stage2/stage2_interpretation" type="string" relevant="selected(/data/g_assessment/scale_used, 'stage2')" required="selected(/data/g_assessment/scale_used, 'stage2')"/>
       <bind nodeset="/data/g_assessment/scales/other/other_name" type="string" relevant="selected(/data/g_assessment/scale_used, 'other')" required="selected(/data/g_assessment/scale_used, 'other')"/>
