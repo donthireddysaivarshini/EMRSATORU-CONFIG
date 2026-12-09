@@ -373,7 +373,7 @@ def generate_create_form():
       <bind nodeset="/data/participant/referral_department_other" type="string" relevant="/data/participant/referral_department = 'other'" required="/data/participant/referral_department = 'other'"/>
 
       <bind nodeset="/data/participant/referred_by" type="string" required="true()"/>
-      <bind nodeset="/data/participant/referred_by_other" type="string" relevant="/data/participant/referred_by = 'other'" required="/data/participant/referred_by = 'other'"/>
+      <bind nodeset="/data/participant/referred_by_other" type="string" relevant="selected(/data/participant/referred_by, 'other')" required="selected(/data/participant/referred_by, 'other')"/>
 
       <bind nodeset="/data/participant/referral_complaint" type="string" required="true()"/>
       <bind nodeset="/data/participant/referral_complaint_other" type="string" relevant="selected(/data/participant/referral_complaint, 'other')" required="selected(/data/participant/referral_complaint, 'other')"/>
@@ -594,13 +594,13 @@ def generate_create_form():
       </input>
 
       <!-- 19. Referred by (doctor name) -->
-      <select1 ref="/data/participant/referred_by">
+      <select ref="/data/participant/referred_by">
         <label>Referred by (doctor name)</label>
         <itemset nodeset="instance('doctor_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
-      </select1>
+      </select>
       <input ref="/data/participant/referred_by_other">
         <label>Specify Doctor Name</label>
       </input>
@@ -757,7 +757,7 @@ def generate_edit_form():
       <bind nodeset="/data/participant/referral_department_other" type="string" relevant="/data/participant/referral_department = 'other'" required="/data/participant/referral_department = 'other'"/>
 
       <bind nodeset="/data/participant/referred_by" type="string" required="true()"/>
-      <bind nodeset="/data/participant/referred_by_other" type="string" relevant="/data/participant/referred_by = 'other'" required="/data/participant/referred_by = 'other'"/>
+      <bind nodeset="/data/participant/referred_by_other" type="string" relevant="selected(/data/participant/referred_by, 'other')" required="selected(/data/participant/referred_by, 'other')"/>
 
       <bind nodeset="/data/participant/referral_complaint" type="string" required="true()"/>
       <bind nodeset="/data/participant/referral_complaint_other" type="string" relevant="selected(/data/participant/referral_complaint, 'other')" required="selected(/data/participant/referral_complaint, 'other')"/>
@@ -968,13 +968,13 @@ def generate_edit_form():
       </input>
 
       <!-- 19. Referred by (doctor name) -->
-      <select1 ref="/data/participant/referred_by">
+      <select ref="/data/participant/referred_by">
         <label>Referred by (doctor name)</label>
         <itemset nodeset="instance('doctor_list')/root/item">
           <value ref="name"/>
           <label ref="label"/>
         </itemset>
-      </select1>
+      </select>
       <input ref="/data/participant/referred_by_other">
         <label>Specify Doctor Name</label>
       </input>

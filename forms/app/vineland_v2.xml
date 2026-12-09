@@ -985,7 +985,7 @@
         <label>**WARNING:** Child date of birth is missing or invalid. Please enter DOB before scoring. Do not guess age.</label>
       </input>
       <input ref="/data/g_child/ca_display">
-        <label> Chronological age: **<output value=" /data/g_child/ca_years_display "/>y <output value=" /data/g_child/ca_rem_months "/>m** (<output value=" /data/g_child/ca_days "/> days). </label>
+        <label> Chronological age: **<output value=" /data/g_child/ca_years_display "/>y <output value=" /data/g_child/ca_rem_months "/>m** (<output value=" /data/g_child/ca_days "/> days). Total months: **<output value=" /data/g_child/ca_months_floor "/> months**. </label>
       </input>
       <select1 ref="/data/g_child/show_all">
         <label>Show all VSMS items? (trained assessors)</label>
@@ -1187,7 +1187,7 @@
         </itemset>
       </select1>
       <select1 ref="/data/g_y1_2/item_27">
-        <label>27. Plays with other children</label>
+        <label>27. Play with other children</label>
         <itemset nodeset="instance('vsms_response')/root/item">
           <value ref="name"/>
           <label ref="label"/>
