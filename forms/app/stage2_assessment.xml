@@ -1610,7 +1610,7 @@ AD8 <output value=" /data/g_ad8/ad8_total "/>/8 | HMSE <output value=" /data/g_h
     </group>
     <group appearance="field-list" ref="/data/g_supporting_docs">
       <label ref="jr:itext('/data/g_supporting_docs:label')"/>
-      <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*">
+      <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*" orx:max-pixels="1024">
         <label ref="jr:itext('/data/g_supporting_docs/upload_scale_image:label')"/>
       </upload>
       <upload ref="/data/g_supporting_docs/upload_scale_pdf" mediatype="application/*">

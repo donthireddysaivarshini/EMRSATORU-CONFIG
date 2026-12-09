@@ -1830,7 +1830,7 @@
       <group ref="/data/g_moca_sheets/moca_sheets">
         <label ref="jr:itext('/data/g_moca_sheets/moca_sheets:label')"/>
         <repeat nodeset="/data/g_moca_sheets/moca_sheets" appearance="field-list">
-          <upload ref="/data/g_moca_sheets/moca_sheets/moca_image" mediatype="image/*">
+          <upload ref="/data/g_moca_sheets/moca_sheets/moca_image" mediatype="image/*" orx:max-pixels="1024">
             <label ref="jr:itext('/data/g_moca_sheets/moca_sheets/moca_image:label')"/>
           </upload>
           <upload ref="/data/g_moca_sheets/moca_sheets/moca_pdf" mediatype="application/*">
@@ -1865,7 +1865,7 @@
           <label ref="label"/>
         </itemset>
       </select1>
-      <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*">
+      <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*" orx:max-pixels="1024">
         <label>Upload completed scale sheet (image)*</label>
         <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG.</hint>
       </upload>

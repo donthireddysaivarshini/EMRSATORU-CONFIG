@@ -952,7 +952,7 @@
             <label ref="label"/>
           </itemset>
         </select1>
-        <upload ref="/data/grp_cog5_scale/grp_picture_based_screening_test/pbst_upload_file" mediatype="image/*">
+        <upload ref="/data/grp_cog5_scale/grp_picture_based_screening_test/pbst_upload_file" mediatype="image/*" orx:max-pixels="1024">
           <label>Upload File</label>
         </upload>
         <input ref="/data/grp_cog5_scale/grp_picture_based_screening_test/pbst_upload_reason">
@@ -1307,7 +1307,7 @@
           <label ref="label"/>
         </itemset>
       </select1>
-      <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*">
+      <upload ref="/data/g_supporting_docs/upload_scale_image" mediatype="image/*" orx:max-pixels="1024">
         <label>Upload completed scale / assessment sheet (image)*</label>
         <hint>Upload clear photos of the completed paper scale, consent form, or supporting assessment document. Accepts JPG, JPEG, PNG.</hint>
       </upload>

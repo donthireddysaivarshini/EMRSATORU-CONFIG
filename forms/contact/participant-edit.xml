@@ -527,7 +527,7 @@
       </input>
 
       <!-- 22. Outpatient Record Uploads (optional in edit mode so photo isn't lost if not re-selected) -->
-      <upload ref="/data/participant/op_record_front" mediatype="image/*">
+      <upload ref="/data/participant/op_record_front" mediatype="image/*" orx:max-pixels="1024">
         <label>Outpatient Record - Front side (photo/scan)</label>
         <hint>Upload a clear photo of the front page of the outpatient record. Accepts JPG, JPEG, PNG.</hint>
       </upload>
