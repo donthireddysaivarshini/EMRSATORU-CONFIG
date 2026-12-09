@@ -227,7 +227,7 @@
 
       <!-- Auto-populate Contact Linkage -->
       <bind nodeset="/data/inputs" relevant="false()"/>
-      <bind nodeset="/data/patient_id" type="string" calculate=" /data/inputs/contact/_id "/>
+      <bind nodeset="/data/patient_id" type="string" calculate="if(string(/data/inputs/contact/patient_id) != '', /data/inputs/contact/patient_id, /data/inputs/contact/_id)"/>
       <bind nodeset="/data/patient_uuid" type="string" calculate=" /data/inputs/contact/_id "/>
       <bind nodeset="/data/patient_name" type="string" calculate=" /data/inputs/contact/name "/>
       <bind nodeset="/data/patient_sex" type="string" calculate=" /data/inputs/contact/gender "/>
