@@ -2992,22 +2992,22 @@
             <mbt_abstraction_3/>
           </mbt_g_abstraction>
           <mbt_g_delayed_recall>
-            <mbt_delayed_inst/>
-            <mbt_delayed_rose/>
-            <mbt_delayed_rose_cat/>
-            <mbt_delayed_rose_mc/>
-            <mbt_delayed_chair/>
-            <mbt_delayed_chair_cat/>
-            <mbt_delayed_chair_mc/>
-            <mbt_delayed_hand/>
-            <mbt_delayed_hand_cat/>
-            <mbt_delayed_hand_mc/>
-            <mbt_delayed_blue/>
-            <mbt_delayed_blue_cat/>
-            <mbt_delayed_blue_mc/>
-            <mbt_delayed_spoon/>
-            <mbt_delayed_spoon_cat/>
-            <mbt_delayed_spoon_mc/>
+            <mb_delayed_inst/>
+            <mb_delayed_rose/>
+            <mb_delayed_rose_cat/>
+            <mb_delayed_rose_mc/>
+            <mb_delayed_chair/>
+            <mb_delayed_chair_cat/>
+            <mb_delayed_chair_mc/>
+            <mb_delayed_hand/>
+            <mb_delayed_hand_cat/>
+            <mb_delayed_hand_mc/>
+            <mb_delayed_blue/>
+            <mb_delayed_blue_cat/>
+            <mb_delayed_blue_mc/>
+            <mb_delayed_spoon/>
+            <mb_delayed_spoon_cat/>
+            <mb_delayed_spoon_mc/>
           </mbt_g_delayed_recall>
           <mbt_g_visuoperception>
             <mbt_visuoperception_inst/>
@@ -3148,6 +3148,18 @@
           <mb_attention_white_score/>
           <mb_attention_black_score/>
           <mb_attention_total/>
+          <mbt_executive_total/>
+          <mbt_fluency_total/>
+          <mbt_orientation_total/>
+          <mbt_calculation_total/>
+          <mbt_abstraction_total/>
+          <mbt_memory_total/>
+          <mbt_visuoperception_count/>
+          <mbt_visuoperception_total/>
+          <mbt_naming_total/>
+          <mbt_attention_white_score/>
+          <mbt_attention_black_score/>
+          <mbt_attention_total/>
           <mb_raw_total/>
           <mb_education_adj/>
           <mb_literacy_adj/>
@@ -3880,6 +3892,18 @@
       <bind nodeset="/data/mb_attention_white_score" type="string" calculate="if( /data/mb_g_attention/mb_attention_white_errors  != &quot;&quot; and  /data/mb_g_attention/mb_attention_white_errors  &lt;= 1, 1, 0)"/>
       <bind nodeset="/data/mb_attention_black_score" type="string" calculate="if( /data/mb_g_attention/mb_attention_black_errors  != &quot;&quot; and  /data/mb_g_attention/mb_attention_black_errors  &lt;= 2, 2, if( /data/mb_g_attention/mb_attention_black_errors  = 3, 1, 0))"/>
       <bind nodeset="/data/mb_attention_total" type="string" calculate=" /data/mb_attention_white_score  +  /data/mb_attention_black_score "/>
+      <bind nodeset="/data/mbt_executive_total" type="string" calculate="if( /data/mbt_g_executive/mb_trail_making  = &quot;yes&quot;, 1, 0)"/>
+      <bind nodeset="/data/mbt_fluency_total" type="string" calculate="if( /data/mbt_g_fluency/mb_fluency_count  != &quot;&quot; and  /data/mbt_g_fluency/mb_fluency_count  &gt;= 13, 2, if( /data/mbt_g_fluency/mb_fluency_count  != &quot;&quot; and  /data/mbt_g_fluency/mb_fluency_count  &gt;= 8, 1, 0))"/>
+      <bind nodeset="/data/mbt_orientation_total" type="string" calculate="if( /data/mbt_g_orientation/mb_orientation_time  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_orientation/mb_orientation_day  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_orientation/mb_orientation_month  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_orientation/mb_orientation_year  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_orientation/mb_orientation_place  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_orientation/mb_orientation_city  = &quot;yes&quot;, 1, 0)"/>
+      <bind nodeset="/data/mbt_calculation_total" type="string" calculate="if( /data/mbt_g_calculation/mb_calculation_score_select  != &quot;&quot;, number( /data/mbt_g_calculation/mb_calculation_score_select ), 0)"/>
+      <bind nodeset="/data/mbt_abstraction_total" type="string" calculate="if( /data/mbt_g_abstraction/mb_abstraction_1  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_abstraction/mb_abstraction_2  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_abstraction/mb_abstraction_3  = &quot;yes&quot;, 1, 0)"/>
+      <bind nodeset="/data/mbt_memory_total" type="string" calculate="if( /data/mbt_g_delayed_recall/mb_delayed_rose  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_delayed_recall/mb_delayed_chair  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_delayed_recall/mb_delayed_hand  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_delayed_recall/mb_delayed_blue  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_delayed_recall/mb_delayed_spoon  = &quot;yes&quot;, 1, 0)"/>
+      <bind nodeset="/data/mbt_visuoperception_count" type="string" calculate="if( /data/mbt_g_visuoperception/mb_vp_scissors  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_visuoperception/mb_vp_tshirt  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_visuoperception/mb_vp_banana  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_visuoperception/mb_vp_lamp  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_visuoperception/mb_vp_candle  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_visuoperception/mb_vp_watch  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_visuoperception/mb_vp_cup  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_visuoperception/mb_vp_leaf  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_visuoperception/mb_vp_key  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_visuoperception/mb_vp_spoon  = &quot;yes&quot;, 1, 0)"/>
+      <bind nodeset="/data/mbt_visuoperception_total" type="string" calculate="if( /data/mbt_visuoperception_count  &gt;= 9, 3, if( /data/mbt_visuoperception_count  &gt;= 6, 2, if( /data/mbt_visuoperception_count  &gt;= 4, 1, 0)))"/>
+      <bind nodeset="/data/mbt_naming_total" type="string" calculate="if( /data/mbt_g_naming/mb_naming_zebra  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_naming/mb_naming_peacock  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_naming/mb_naming_tiger  = &quot;yes&quot;, 1, 0) + if( /data/mbt_g_naming/mb_naming_butterfly  = &quot;yes&quot;, 1, 0)"/>
+      <bind nodeset="/data/mbt_attention_white_score" type="string" calculate="if( /data/mbt_g_attention/mb_attention_white_errors  != &quot;&quot; and  /data/mbt_g_attention/mb_attention_white_errors  &lt;= 1, 1, 0)"/>
+      <bind nodeset="/data/mbt_attention_black_score" type="string" calculate="if( /data/mbt_g_attention/mb_attention_black_errors  != &quot;&quot; and  /data/mbt_g_attention/mb_attention_black_errors  &lt;= 2, 2, if( /data/mbt_g_attention/mb_attention_black_errors  = 3, 1, 0))"/>
+      <bind nodeset="/data/mbt_attention_total" type="string" calculate=" /data/mbt_attention_white_score  +  /data/mbt_attention_black_score "/>
       <bind nodeset="/data/mb_raw_total" type="string" calculate=" /data/mb_executive_total  +  /data/mb_fluency_total  +  /data/mb_orientation_total  +  /data/mb_calculation_total  +  /data/mb_abstraction_total  +  /data/mb_memory_total  +  /data/mb_visuoperception_total  +  /data/mb_naming_total  +  /data/mb_attention_total "/>
       <bind nodeset="/data/mb_education_adj" type="string" calculate="if( /data/g_edu_lang_informant/years_schooling  != &quot;&quot; and number( /data/g_edu_lang_informant/years_schooling ) &lt; 4, 1, 0)"/>
       <bind nodeset="/data/mb_literacy_adj" type="string" calculate="if( /data/g_edu_lang_informant/can_read_write  = &quot;no&quot;, 1, 0)"/>
