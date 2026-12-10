@@ -23,6 +23,9 @@
             <year_of_birth/>
             <place_of_birth/>
             <mother_name/>
+            <surname/>
+            <marital_status/>
+            <spouse_name/>
             <patient_unique_id/>
             <patient_unique_id_note/>
             <gender/>
@@ -63,6 +66,14 @@
           <item><name>male</name><label>Male</label></item>
           <item><name>female</name><label>Female</label></item>
           <item><name>other</name><label>Other</label></item>
+        </root>\n      </instance>
+      <instance id="marital_status_list">\n        <root>
+          <item><name>married</name><label>Married</label></item>
+          <item><name>never_married</name><label>Never married</label></item>
+          <item><name>widowed</name><label>Widowed (spouse has died)</label></item>
+          <item><name>separated</name><label>Separated (living apart, no legal divorce)</label></item>
+          <item><name>deserted</name><label>Deserted (spouse left / abandoned)</label></item>
+          <item><name>divorced</name><label>Divorced (legal)</label></item>
         </root>\n      </instance>
       <instance id="assessment_for_list">\n        <root>
           <item><name>patient</name><label>Patient</label></item>
@@ -253,6 +264,9 @@
       <bind nodeset="/data/participant/year_of_birth" type="int" required="false()" constraint=". &gt;= 1890 and . &lt;= number(format-date(today(), '%Y'))" jr:constraintMsg="Enter a valid 4-digit year."/>
       <bind nodeset="/data/participant/place_of_birth" type="string" required="true()"/>
       <bind nodeset="/data/participant/mother_name" type="string" required="false()"/>
+      <bind nodeset="/data/participant/surname" type="string" required="true()"/>
+      <bind nodeset="/data/participant/marital_status" type="string" required="true()"/>
+      <bind nodeset="/data/participant/spouse_name" type="string" relevant="/data/participant/marital_status != '' and /data/participant/marital_status != 'never_married'" required="/data/participant/marital_status != '' and /data/participant/marital_status != 'never_married'"/>
 
       <!-- Unique ID calculation -->
       <bind nodeset="/data/uid_name" type="string" calculate="substr(concat(translate(translate(../participant/name, translate(../participant/name, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
@@ -390,9 +404,28 @@
         <label>Place of birth (village / town)</label>
       </input>
 
-      <!-- 11. Mother's name -->
+      <!-- 11. Mother's / Father's name -->
       <input ref="/data/participant/mother_name">
-        <label>Mother's name</label>
+        <label>Mother's / Father's name</label>
+      </input>
+
+      <!-- Surname (conditional label by gender) -->
+      <input ref="/data/participant/surname">
+        <label>Surname<output value="if(/data/participant/gender = 'female', ' before marriage', '')"/></label>
+      </input>
+
+      <!-- Marital Status -->
+      <select1 ref="/data/participant/marital_status" appearance="minimal">
+        <label>What is your current marital status?</label>
+        <itemset nodeset="instance('marital_status_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+
+      <!-- Spouse Name (hidden if never_married) -->
+      <input ref="/data/participant/spouse_name">
+        <label>Spouse Name</label>
       </input>
 
       <!-- Unique ID Note -->
@@ -527,7 +560,7 @@
       </input>
 
       <!-- 22. Outpatient Record Uploads (optional in edit mode so photo isn't lost if not re-selected) -->
-      <upload ref="/data/participant/op_record_front" mediatype="image/*" orx:max-pixels="1024">
+      <upload ref="/data/participant/op_record_front" mediatype="image/*">
         <label>Outpatient Record - Front side (photo/scan)</label>
         <hint>Upload a clear photo of the front page of the outpatient record. Accepts JPG, JPEG, PNG.</hint>
       </upload>

@@ -215,6 +215,14 @@ def make_instances():
         xml.append('        </root>\\n      </instance>')
 
     add_list("gender_list", GENDERS)
+    add_list("marital_status_list", [
+        ("married", "Married"),
+        ("never_married", "Never married"),
+        ("widowed", "Widowed (spouse has died)"),
+        ("separated", "Separated (living apart, no legal divorce)"),
+        ("deserted", "Deserted (spouse left / abandoned)"),
+        ("divorced", "Divorced (legal)"),
+    ])
     add_list("assessment_for_list", ASSESSMENT_FOR)
     add_list("relation_list", RELATIONS)
     add_list("hospital_list", HOSPITALS)
@@ -276,6 +284,9 @@ def generate_create_form():
             <year_of_birth/>
             <place_of_birth/>
             <mother_name/>
+            <surname/>
+            <marital_status/>
+            <spouse_name/>
             <patient_unique_id/>
             <patient_unique_id_note/>
             <gender/>
@@ -342,6 +353,9 @@ def generate_create_form():
       <bind nodeset="/data/participant/year_of_birth" type="int" required="false()" constraint=". &gt;= 1890 and . &lt;= number(format-date(today(), '%Y'))" jr:constraintMsg="Enter a valid 4-digit year."/>
       <bind nodeset="/data/participant/place_of_birth" type="string" required="true()"/>
       <bind nodeset="/data/participant/mother_name" type="string" required="false()"/>
+      <bind nodeset="/data/participant/surname" type="string" required="true()"/>
+      <bind nodeset="/data/participant/marital_status" type="string" required="true()"/>
+      <bind nodeset="/data/participant/spouse_name" type="string" relevant="/data/participant/marital_status != '' and /data/participant/marital_status != 'never_married'" required="/data/participant/marital_status != '' and /data/participant/marital_status != 'never_married'"/>
 
       <!-- Unique ID calculation -->
       <bind nodeset="/data/uid_name" type="string" calculate="substr(concat(translate(translate(../participant/name, translate(../participant/name, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
@@ -489,9 +503,28 @@ def generate_create_form():
         <label>Place of birth (village / town)</label>
       </input>
 
-      <!-- 11. Mother's name -->
+      <!-- 11. Mother's / Father's name -->
       <input ref="/data/participant/mother_name">
-        <label>Mother's name</label>
+        <label>Mother's / Father's name</label>
+      </input>
+
+      <!-- Surname (conditional label by gender) -->
+      <input ref="/data/participant/surname">
+        <label>Surname<output value="if(/data/participant/gender = 'female', ' before marriage', '')"/></label>
+      </input>
+
+      <!-- Marital Status -->
+      <select1 ref="/data/participant/marital_status" appearance="minimal">
+        <label>What is your current marital status?</label>
+        <itemset nodeset="instance('marital_status_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+
+      <!-- Spouse Name (hidden if never_married) -->
+      <input ref="/data/participant/spouse_name">
+        <label>Spouse Name</label>
       </input>
 
       <!-- Unique ID Note -->
@@ -669,6 +702,9 @@ def generate_edit_form():
             <year_of_birth/>
             <place_of_birth/>
             <mother_name/>
+            <surname/>
+            <marital_status/>
+            <spouse_name/>
             <patient_unique_id/>
             <patient_unique_id_note/>
             <gender/>
@@ -728,6 +764,9 @@ def generate_edit_form():
       <bind nodeset="/data/participant/year_of_birth" type="int" required="false()" constraint=". &gt;= 1890 and . &lt;= number(format-date(today(), '%Y'))" jr:constraintMsg="Enter a valid 4-digit year."/>
       <bind nodeset="/data/participant/place_of_birth" type="string" required="true()"/>
       <bind nodeset="/data/participant/mother_name" type="string" required="false()"/>
+      <bind nodeset="/data/participant/surname" type="string" required="true()"/>
+      <bind nodeset="/data/participant/marital_status" type="string" required="true()"/>
+      <bind nodeset="/data/participant/spouse_name" type="string" relevant="/data/participant/marital_status != '' and /data/participant/marital_status != 'never_married'" required="/data/participant/marital_status != '' and /data/participant/marital_status != 'never_married'"/>
 
       <!-- Unique ID calculation -->
       <bind nodeset="/data/uid_name" type="string" calculate="substr(concat(translate(translate(../participant/name, translate(../participant/name, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', ''), ''), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'XXX'), 0, 3)"/>
@@ -865,9 +904,28 @@ def generate_edit_form():
         <label>Place of birth (village / town)</label>
       </input>
 
-      <!-- 11. Mother's name -->
+      <!-- 11. Mother's / Father's name -->
       <input ref="/data/participant/mother_name">
-        <label>Mother's name</label>
+        <label>Mother's / Father's name</label>
+      </input>
+
+      <!-- Surname (conditional label by gender) -->
+      <input ref="/data/participant/surname">
+        <label>Surname<output value="if(/data/participant/gender = 'female', ' before marriage', '')"/></label>
+      </input>
+
+      <!-- Marital Status -->
+      <select1 ref="/data/participant/marital_status" appearance="minimal">
+        <label>What is your current marital status?</label>
+        <itemset nodeset="instance('marital_status_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+
+      <!-- Spouse Name (hidden if never_married) -->
+      <input ref="/data/participant/spouse_name">
+        <label>Spouse Name</label>
       </input>
 
       <!-- Unique ID Note -->

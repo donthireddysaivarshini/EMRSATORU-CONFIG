@@ -704,6 +704,10 @@
       <bind nodeset="/data/band_17_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 17), if( /data/g_m144_to_156/item_79  = 'half', 1, 0) + if( /data/g_m144_to_156/item_80  = 'half', 1, 0) + if( /data/g_m144_to_156/item_81  = 'half', 1, 0) + if( /data/g_m144_to_156/item_82  = 'half', 1, 0) + if( /data/g_m144_to_156/item_83  = 'half', 1, 0), 0)"/>
       <bind nodeset="/data/band_18_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 18), if( /data/g_m156_to_180/item_84  = 'half', 1, 0) + if( /data/g_m156_to_180/item_85  = 'half', 1, 0) + if( /data/g_m156_to_180/item_86  = 'half', 1, 0) + if( /data/g_m156_to_180/item_87  = 'half', 1, 0) + if( /data/g_m156_to_180/item_88  = 'half', 1, 0), 0)"/>
       <bind nodeset="/data/total_half_items" type="string" calculate=" /data/band_1_half_count   +  /data/band_2_half_count   +  /data/band_3_half_count   +  /data/band_4_half_count   +  /data/band_5_half_count   +  /data/band_6_half_count   +  /data/band_7_half_count   +  /data/band_8_half_count   +  /data/band_9_half_count   +  /data/band_10_half_count   +  /data/band_11_half_count   +  /data/band_12_half_count   +  /data/band_13_half_count   +  /data/band_14_half_count   +  /data/band_15_half_count   +  /data/band_16_half_count   +  /data/band_17_half_count   +  /data/band_18_half_count "/>
+      <bind nodeset="/data/g_consent/consent_upload_format" type="string" required="false()"/>
+      <bind nodeset="/data/g_consent/consent_files" relevant="/data/g_consent/consent_upload_format = 'image' or /data/g_consent/consent_upload_format = 'pdf'"/>
+      <bind nodeset="/data/g_consent/consent_files/consent_image" type="binary" relevant="/data/g_consent/consent_upload_format = 'image'" required="false()"/>
+      <bind nodeset="/data/g_consent/consent_files/consent_pdf" type="binary" relevant="/data/g_consent/consent_upload_format = 'pdf'" required="false()"/>
     </model>
   </h:head>
   <h:body>

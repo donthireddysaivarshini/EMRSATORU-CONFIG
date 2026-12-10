@@ -794,6 +794,10 @@
       <bind nodeset="/data/g_supporting_docs/upload_scale_pdf" type="binary" relevant="../upload_format = 'pdf'" required="../upload_format = 'pdf'"/>
       <bind nodeset="/data/g_supporting_docs/upload_caption" type="string"/>
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
+      <bind nodeset="/data/g_consent/consent_upload_format" type="string" required="false()"/>
+      <bind nodeset="/data/g_consent/consent_files" relevant="/data/g_consent/consent_upload_format = 'image' or /data/g_consent/consent_upload_format = 'pdf'"/>
+      <bind nodeset="/data/g_consent/consent_files/consent_image" type="binary" relevant="/data/g_consent/consent_upload_format = 'image'" required="false()"/>
+      <bind nodeset="/data/g_consent/consent_files/consent_pdf" type="binary" relevant="/data/g_consent/consent_upload_format = 'pdf'" required="false()"/>
     </model>
   </h:head>
   <h:body>

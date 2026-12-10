@@ -288,7 +288,8 @@
       <bind nodeset="/data/g_timing_end/assessment_duration_display" readonly="true()" type="string" relevant="/data/g_timing_end/assessment_end_time != ''"/>
 
       <!-- Supporting Docs / Upload Format -->
-      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="true()"/>
+      <bind nodeset="/data/g_supporting_docs" relevant="false()"/>
+      <bind nodeset="/data/g_supporting_docs/upload_format" type="string" required="false()"/>
       <bind nodeset="/data/grp_easi_scale/_Notice_easi" readonly="true()" type="string"/>
 
       <bind nodeset="/data/grp_easi_scale/_Instructions_easi" readonly="true()" type="string"/>
@@ -329,6 +330,10 @@
       <bind nodeset="/data/patient_unique_id" type="string" calculate=" /data/nims_uid "/>
       <bind nodeset="/data/g_patient/display_patient_unique_id" readonly="true()" type="string" relevant=" /data/nims_uid  != ''"/>
       <bind nodeset="/data/g_patient/missing_patient_unique_id" readonly="true()" type="string" relevant=" /data/nims_uid  = ''"/>
+      <bind nodeset="/data/g_consent/consent_upload_format" type="string" required="false()"/>
+      <bind nodeset="/data/g_consent/consent_files" relevant="/data/g_consent/consent_upload_format = 'image' or /data/g_consent/consent_upload_format = 'pdf'"/>
+      <bind nodeset="/data/g_consent/consent_files/consent_image" type="binary" relevant="/data/g_consent/consent_upload_format = 'image'" required="false()"/>
+      <bind nodeset="/data/g_consent/consent_files/consent_pdf" type="binary" relevant="/data/g_consent/consent_upload_format = 'pdf'" required="false()"/>
     </model>
   </h:head>
   <h:body>
