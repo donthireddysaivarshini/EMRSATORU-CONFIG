@@ -47,6 +47,11 @@
             <assessment_date/>
             <patient_age/>
             <administered_by/>
+            <consent_upload_format/>
+            <consent_files jr:template="">
+              <consent_image type="binary"/>
+              <consent_pdf type="binary"/>
+            </consent_files>
           </g_patient>
           <g_timing_start>
             <action_start/>
@@ -881,10 +886,10 @@
       <bind nodeset="/data/band_12_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 12), if( /data/g_y11_12/item_82  = 'half', 1, 0) + if( /data/g_y11_12/item_83  = 'half', 1, 0) + if( /data/g_y11_12/item_84  = 'half', 1, 0), 0)"/>
       <bind nodeset="/data/band_13_half_count" type="string" calculate="if(( /data/g_child/show_all  = 'yes' or  /data/ca_band  &gt;= 13), if( /data/g_y12_15/item_85  = 'half', 1, 0) + if( /data/g_y12_15/item_86  = 'half', 1, 0) + if( /data/g_y12_15/item_87  = 'half', 1, 0) + if( /data/g_y12_15/item_88  = 'half', 1, 0) + if( /data/g_y12_15/item_89  = 'half', 1, 0), 0)"/>
       <bind nodeset="/data/total_half_items" type="string" calculate=" /data/band_1_half_count   +  /data/band_2_half_count   +  /data/band_3_half_count   +  /data/band_4_half_count   +  /data/band_5_half_count   +  /data/band_6_half_count   +  /data/band_7_half_count   +  /data/band_8_half_count   +  /data/band_9_half_count   +  /data/band_10_half_count   +  /data/band_11_half_count   +  /data/band_12_half_count   +  /data/band_13_half_count "/>
-      <bind nodeset="/data/g_consent/consent_upload_format" type="string" required="false()"/>
-      <bind nodeset="/data/g_consent/consent_files" relevant="/data/g_consent/consent_upload_format = 'image' or /data/g_consent/consent_upload_format = 'pdf'"/>
-      <bind nodeset="/data/g_consent/consent_files/consent_image" type="binary" relevant="/data/g_consent/consent_upload_format = 'image'" required="false()"/>
-      <bind nodeset="/data/g_consent/consent_files/consent_pdf" type="binary" relevant="/data/g_consent/consent_upload_format = 'pdf'" required="false()"/>
+      <bind nodeset="/data/g_patient/consent_upload_format" type="string" required="false()"/>
+      <bind nodeset="/data/g_patient/consent_files" relevant="/data/g_patient/consent_upload_format = 'image' or /data/g_patient/consent_upload_format = 'pdf'"/>
+      <bind nodeset="/data/g_patient/consent_files/consent_image" type="binary" relevant="/data/g_patient/consent_upload_format = 'image'" required="false()"/>
+      <bind nodeset="/data/g_patient/consent_files/consent_pdf" type="binary" relevant="/data/g_patient/consent_upload_format = 'pdf'" required="false()"/>
     </model>
   </h:head>
   <h:body>
@@ -940,6 +945,22 @@
           <label ref="label"/>
         </itemset>
       </select1>
+      <select1 ref="/data/g_patient/consent_upload_format" appearance="horizontal-compact">
+        <label>Upload Consent Form (Optional: Image or PDF)</label>
+        <item><label>Image</label><value>image</value></item>
+        <item><label>PDF</label><value>pdf</value></item>
+      </select1>
+      <group ref="/data/g_patient/consent_files">
+        <label>Consent Document(s)</label>
+        <repeat nodeset="/data/g_patient/consent_files">
+          <upload ref="/data/g_patient/consent_files/consent_image" mediatype="image/*" orx:max-pixels="1024">
+            <label>Upload Consent Image</label>
+          </upload>
+          <upload ref="/data/g_patient/consent_files/consent_pdf" mediatype="application/pdf">
+            <label>Upload Consent PDF</label>
+          </upload>
+        </repeat>
+      </group>
       <input ref="/data/g_patient/assessment_date">
         <label>Date of assessment</label>
       </input>

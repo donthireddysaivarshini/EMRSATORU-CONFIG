@@ -60,6 +60,11 @@
             <assessment_date/>
             <patient_age/>
             <administered_by/>
+            <consent_upload_format/>
+            <consent_files jr:template="">
+              <consent_image type="binary"/>
+              <consent_pdf type="binary"/>
+            </consent_files>
           </g_patient>
           <g_timing_start>
             <action_start/>
@@ -398,10 +403,10 @@
       <bind nodeset="/data/patient_unique_id" type="string" calculate=" /data/nims_uid "/>
       <bind nodeset="/data/g_patient/display_patient_unique_id" readonly="true()" type="string" relevant=" /data/nims_uid  != ''"/>
       <bind nodeset="/data/g_patient/missing_patient_unique_id" readonly="true()" type="string" relevant=" /data/nims_uid  = ''"/>
-      <bind nodeset="/data/g_consent/consent_upload_format" type="string" required="false()"/>
-      <bind nodeset="/data/g_consent/consent_files" relevant="/data/g_consent/consent_upload_format = 'image' or /data/g_consent/consent_upload_format = 'pdf'"/>
-      <bind nodeset="/data/g_consent/consent_files/consent_image" type="binary" relevant="/data/g_consent/consent_upload_format = 'image'" required="false()"/>
-      <bind nodeset="/data/g_consent/consent_files/consent_pdf" type="binary" relevant="/data/g_consent/consent_upload_format = 'pdf'" required="false()"/>
+      <bind nodeset="/data/g_patient/consent_upload_format" type="string" required="false()"/>
+      <bind nodeset="/data/g_patient/consent_files" relevant="/data/g_patient/consent_upload_format = 'image' or /data/g_patient/consent_upload_format = 'pdf'"/>
+      <bind nodeset="/data/g_patient/consent_files/consent_image" type="binary" relevant="/data/g_patient/consent_upload_format = 'image'" required="false()"/>
+      <bind nodeset="/data/g_patient/consent_files/consent_pdf" type="binary" relevant="/data/g_patient/consent_upload_format = 'pdf'" required="false()"/>
     </model>
   </h:head>
   <h:body>
@@ -463,6 +468,22 @@
           <label ref="label"/>
         </itemset>
       </select1>
+      <select1 ref="/data/g_patient/consent_upload_format" appearance="horizontal-compact">
+        <label>Upload Consent Form (Optional: Image or PDF)</label>
+        <item><label>Image</label><value>image</value></item>
+        <item><label>PDF</label><value>pdf</value></item>
+      </select1>
+      <group ref="/data/g_patient/consent_files">
+        <label>Consent Document(s)</label>
+        <repeat nodeset="/data/g_patient/consent_files">
+          <upload ref="/data/g_patient/consent_files/consent_image" mediatype="image/*" orx:max-pixels="1024">
+            <label>Upload Consent Image</label>
+          </upload>
+          <upload ref="/data/g_patient/consent_files/consent_pdf" mediatype="application/pdf">
+            <label>Upload Consent PDF</label>
+          </upload>
+        </repeat>
+      </group>
       <input ref="/data/g_patient/assessment_date">
         <label>Date of assessment</label>
       </input>
