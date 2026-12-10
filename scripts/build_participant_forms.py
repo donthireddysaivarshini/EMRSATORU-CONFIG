@@ -214,6 +214,7 @@ def make_instances():
                 xml.append(f'          <item><name>{k}</name><label>{html.escape(v)}</label></item>')
         xml.append('        </root>\\n      </instance>')
 
+    add_list("yes_no_recall", [("unable_to_recall", "Unable to recall / Unable to answer")])
     add_list("gender_list", GENDERS)
     add_list("marital_status_list", [
         ("married", "Married"),
@@ -283,6 +284,7 @@ def generate_create_form():
             <age/>
             <year_of_birth/>
             <place_of_birth/>
+            <mother_name_unknown/>
             <mother_name/>
             <surname/>
             <marital_status/>
@@ -352,7 +354,8 @@ def generate_create_form():
       <bind nodeset="/data/participant/age" type="int" required="true()" constraint=". &gt;= 0 and . &lt;= 130" jr:constraintMsg="Age must be between 0 and 130."/>
       <bind nodeset="/data/participant/year_of_birth" type="int" required="false()" constraint=". &gt;= 1890 and . &lt;= number(format-date(today(), '%Y'))" jr:constraintMsg="Enter a valid 4-digit year."/>
       <bind nodeset="/data/participant/place_of_birth" type="string" required="true()"/>
-      <bind nodeset="/data/participant/mother_name" type="string" required="false()"/>
+      <bind nodeset="/data/participant/mother_name_unknown" type="string" required="false()"/>
+      <bind nodeset="/data/participant/mother_name" type="string" relevant="not(selected(/data/participant/mother_name_unknown, 'unable_to_recall'))" required="false()"/>
       <bind nodeset="/data/participant/surname" type="string" required="true()"/>
       <bind nodeset="/data/participant/marital_status" type="string" required="true()"/>
       <bind nodeset="/data/participant/spouse_name" type="string" relevant="/data/participant/marital_status != '' and /data/participant/marital_status != 'never_married'" required="/data/participant/marital_status != '' and /data/participant/marital_status != 'never_married'"/>
@@ -504,8 +507,15 @@ def generate_create_form():
       </input>
 
       <!-- 11. Mother's / Father's name -->
-      <input ref="/data/participant/mother_name">
+      <select ref="/data/participant/mother_name_unknown">
         <label>Mother's / Father's name</label>
+        <itemset nodeset="instance('yes_no_recall')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select>
+      <input ref="/data/participant/mother_name">
+        <label>Enter Mother's / Father's name</label>
       </input>
 
       <!-- Surname (conditional label by gender) -->
@@ -701,6 +711,7 @@ def generate_edit_form():
             <age/>
             <year_of_birth/>
             <place_of_birth/>
+            <mother_name_unknown/>
             <mother_name/>
             <surname/>
             <marital_status/>
@@ -763,7 +774,8 @@ def generate_edit_form():
       <bind nodeset="/data/participant/age" type="int" required="true()" constraint=". &gt;= 0 and . &lt;= 130" jr:constraintMsg="Age must be between 0 and 130."/>
       <bind nodeset="/data/participant/year_of_birth" type="int" required="false()" constraint=". &gt;= 1890 and . &lt;= number(format-date(today(), '%Y'))" jr:constraintMsg="Enter a valid 4-digit year."/>
       <bind nodeset="/data/participant/place_of_birth" type="string" required="true()"/>
-      <bind nodeset="/data/participant/mother_name" type="string" required="false()"/>
+      <bind nodeset="/data/participant/mother_name_unknown" type="string" required="false()"/>
+      <bind nodeset="/data/participant/mother_name" type="string" relevant="not(selected(/data/participant/mother_name_unknown, 'unable_to_recall'))" required="false()"/>
       <bind nodeset="/data/participant/surname" type="string" required="true()"/>
       <bind nodeset="/data/participant/marital_status" type="string" required="true()"/>
       <bind nodeset="/data/participant/spouse_name" type="string" relevant="/data/participant/marital_status != '' and /data/participant/marital_status != 'never_married'" required="/data/participant/marital_status != '' and /data/participant/marital_status != 'never_married'"/>
@@ -905,8 +917,15 @@ def generate_edit_form():
       </input>
 
       <!-- 11. Mother's / Father's name -->
-      <input ref="/data/participant/mother_name">
+      <select ref="/data/participant/mother_name_unknown">
         <label>Mother's / Father's name</label>
+        <itemset nodeset="instance('yes_no_recall')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select>
+      <input ref="/data/participant/mother_name">
+        <label>Enter Mother's / Father's name</label>
       </input>
 
       <!-- Surname (conditional label by gender) -->

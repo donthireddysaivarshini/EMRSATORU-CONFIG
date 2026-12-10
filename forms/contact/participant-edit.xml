@@ -22,6 +22,7 @@
             <age/>
             <year_of_birth/>
             <place_of_birth/>
+            <mother_name_unknown/>
             <mother_name/>
             <surname/>
             <marital_status/>
@@ -62,6 +63,9 @@
           </meta>
         </data>
       </instance>
+      <instance id="yes_no_recall">\n        <root>
+          <item><name>unable_to_recall</name><label>Unable to recall / Unable to answer</label></item>
+        </root>\n      </instance>
       <instance id="gender_list">\n        <root>
           <item><name>male</name><label>Male</label></item>
           <item><name>female</name><label>Female</label></item>
@@ -263,7 +267,8 @@
       <bind nodeset="/data/participant/age" type="int" required="true()" constraint=". &gt;= 0 and . &lt;= 130" jr:constraintMsg="Age must be between 0 and 130."/>
       <bind nodeset="/data/participant/year_of_birth" type="int" required="false()" constraint=". &gt;= 1890 and . &lt;= number(format-date(today(), '%Y'))" jr:constraintMsg="Enter a valid 4-digit year."/>
       <bind nodeset="/data/participant/place_of_birth" type="string" required="true()"/>
-      <bind nodeset="/data/participant/mother_name" type="string" required="false()"/>
+      <bind nodeset="/data/participant/mother_name_unknown" type="string" required="false()"/>
+      <bind nodeset="/data/participant/mother_name" type="string" relevant="not(selected(/data/participant/mother_name_unknown, 'unable_to_recall'))" required="false()"/>
       <bind nodeset="/data/participant/surname" type="string" required="true()"/>
       <bind nodeset="/data/participant/marital_status" type="string" required="true()"/>
       <bind nodeset="/data/participant/spouse_name" type="string" relevant="/data/participant/marital_status != '' and /data/participant/marital_status != 'never_married'" required="/data/participant/marital_status != '' and /data/participant/marital_status != 'never_married'"/>
@@ -405,8 +410,15 @@
       </input>
 
       <!-- 11. Mother's / Father's name -->
-      <input ref="/data/participant/mother_name">
+      <select ref="/data/participant/mother_name_unknown">
         <label>Mother's / Father's name</label>
+        <itemset nodeset="instance('yes_no_recall')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select>
+      <input ref="/data/participant/mother_name">
+        <label>Enter Mother's / Father's name</label>
       </input>
 
       <!-- Surname (conditional label by gender) -->
