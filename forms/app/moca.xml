@@ -779,6 +779,284 @@
           <text id="/data/mb_g_attention/mb_total_time_sec:label">
             <value>TOTAL TIME (sec)</value>
           </text>
+          
+          <text id="/data/mbt_top_header:label">
+            <value>---
+# MONTREAL COGNITIVE ASSESSMENT - BASIC (MoCA-B Telugu)
+---</value>
+          </text>
+          <text id="/data/mbt_g_timing:label">
+            <value>TIMING (సమయం)</value>
+          </text>
+          <text id="/data/mbt_g_timing/mb_start_time:label">
+            <value>Start time (ప్రారంభ సమయం)</value>
+          </text>
+          <text id="/data/mbt_g_executive:label">
+            <value>EXECUTIVE FUNCTION</value>
+          </text>
+          <text id="/data/mbt_g_executive/mb_trail_making_inst:label">
+            <value>ఇచ్చిన బొమ్మలో ఉన్న సంఖ్యలు మరియు చుక్కలను పరిశీలించి, చూపించిన విధానాన్ని అనుసరించండి.</value>
+            <value form="image">jr://images/trail_making.png</value>
+          </text>
+          <text id="/data/mbt_g_executive/mb_trail_making:label">
+            <value>Alternating Trail Making (SCORE /1)</value>
+          </text>
+          <text id="/data/mbt_g_memory:label">
+            <value>IMMEDIATE RECALL (No points)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_memory_inst_trial1:label">
+            <value>నేను మీకు ఐదు పదాలు చెబుతాను. వాటిని జాగ్రత్తగా వినండి. నేను చెప్పిన తర్వాత ఆ పదాలను మీరు తిరిగి చెప్పండి. గమనిక: మొదటి ప్రయత్నంలోనే అన్ని పదాలు చెప్పినా, రెండవసారి కూడా ప్రయత్నం చేయించాలి.</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_memory_words:label">
+            <value>గులాబీ | కుర్చీ | చేయి | నీలం | చెంచా</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial1:label">
+            <value>మొదటి ప్రయత్నం (1st trial)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_rose:label">
+            <value>గులాబీ (మొదటి ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_chair:label">
+            <value>కుర్చీ (మొదటి ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_hand:label">
+            <value>చేయి (మొదటి ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_blue:label">
+            <value>నీలం (మొదటి ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_spoon:label">
+            <value>చెంచా (మొదటి ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial2:label">
+            <value>రెండవ ప్రయత్నం (2nd trial)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_rose:label">
+            <value>గులాబీ (రెండవ ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_chair:label">
+            <value>కుర్చీ (రెండవ ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_hand:label">
+            <value>చేయి (రెండవ ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_blue:label">
+            <value>నీలం (రెండవ ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_spoon:label">
+            <value>చెంచా (రెండవ ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_fluency:label">
+            <value>FLUENCY</value>
+          </text>
+          <text id="/data/mbt_g_fluency/mb_fluency_inst:label">
+            <value>ఒక నిమిషంలో మీకు గుర్తొచ్చినన్ని పండ్ల పేర్లు చెప్పండి. (2 points if N = 13 or more; 1 point if N = 8-12; 0 point if N = 7 or less)</value>
+          </text>
+          <text id="/data/mbt_g_fluency/mb_fluency_words:label">
+            <value>పండ్ల పేర్లు (Fruits named 1-18)</value>
+          </text>
+          <text id="/data/mbt_g_fluency/mb_fluency_count:jr:constraintMsg">
+            <value>Enter a count between 0 and 100.</value>
+          </text>
+          <text id="/data/mbt_g_fluency/mb_fluency_count:label">
+            <value>మొత్తం పండ్ల సంఖ్య (N items)</value>
+          </text>
+          <text id="/data/mbt_g_orientation:label">
+            <value>ORIENTATION</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_inst:label">
+            <value>ఇప్పుడు నేను కొన్ని ప్రశ్నలు అడుగుతాను. మీకు తెలిసిన సమాధానాలు చెప్పండి. (1 point for each correct answer)</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_time:label">
+            <value>ఇప్పుడు సుమారుగా ఎంత సమయం అయింది? (రెండు గంటల అటు ఇటుగా)</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_day:label">
+            <value>ఈ రోజు ఏ రోజు?</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_month:label">
+            <value>ఇప్పుడు ఏ నెల?</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_year:label">
+            <value>ఇప్పుడు ఏ సంవత్సరం?</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_place:label">
+            <value>మనం ప్రస్తుతం ఏ ప్రదేశంలో ఉన్నాము?</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_city:label">
+            <value>మనం ప్రస్తుతం ఏ నగరంలో ఉన్నాము?</value>
+          </text>
+          <text id="/data/mbt_g_calculation:label">
+            <value>CALCULATION</value>
+          </text>
+          <text id="/data/mbt_g_calculation/mb_calculation_inst:label">
+            <value>13 డాలర్ల విలువ ఉన్న ఒక వస్తువును కొనడానికి, ఒక డాలర్ నాణేలు, ఐదు డాలర్ల నోట్లు, పది డాలర్ల నోట్లు ఉపయోగించి మూడు వేర్వేరు విధాలుగా డబ్బు చెల్లించే పద్ధతులు చెప్పండి. (3 points if 3 ways, 2 points if 2 ways, 1 point if 1 way, 0 point if no correct way)</value>
+          </text>
+          <text id="/data/mbt_g_calculation/mb_calc_combinations:label">
+            <value>1. / 2. / 3.</value>
+          </text>
+          <text id="/data/mbt_g_calculation/mb_calculation_score_select:label">
+            <value>SCORE ( /3)</value>
+          </text>
+          <text id="/data/mbt_g_abstraction:label">
+            <value>ABSTRACTION</value>
+          </text>
+          <text id="/data/mbt_g_abstraction/mb_abstraction_inst_practice:label">
+            <value>ఈ జంటలలో ఉన్న రెండింటికీ ఒకే విధమైన పోలిక ఏమిటో చెప్పండి. ఉదాహరణ: నారింజ – అరటిపండు. ఇవి రెండూ పండ్లు.</value>
+          </text>
+          <text id="/data/mbt_g_abstraction/mb_abstraction_1:label">
+            <value>రైలు – పడవ</value>
+          </text>
+          <text id="/data/mbt_g_abstraction/mb_abstraction_2:label">
+            <value>ఉత్తరం – దక్షిణం</value>
+          </text>
+          <text id="/data/mbt_g_abstraction/mb_abstraction_3:label">
+            <value>డోలు – వేణువు</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall:label">
+            <value>DELAYED RECALL</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_inst:label">
+            <value>కొద్దిసేపటి క్రితం నేను మీకు ఐదు పదాలు చెప్పాను. ఇప్పుడు వాటిని మరోసారి గుర్తుచేసుకుని చెప్పండి. (Points are awarded for recall with No cue: 1 point for each item)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_rose:label">
+            <value>గులాబీ - ఎలాంటి సహాయం లేకుండా గుర్తుచెప్పడం (Recall with No cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_rose_cat:label">
+            <value>గులాబీ - ఆ పదం ఏ రకానికి చెందిందో సూచన ఇవ్వడం (Category cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_rose_mc:label">
+            <value>గులాబీ - కొన్ని పదాల మధ్య సరైన పదాన్ని ఎంచుకునే అవకాశం ఇవ్వడం (Multiple choice cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_chair:label">
+            <value>కుర్చీ - ఎలాంటి సహాయం లేకుండా గుర్తుచెప్పడం (Recall with No cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_chair_cat:label">
+            <value>కుర్చీ - ఆ పదం ఏ రకానికి చెందిందో సూచన ఇవ్వడం (Category cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_chair_mc:label">
+            <value>కుర్చీ - కొన్ని పదాల మధ్య సరైన పదాన్ని ఎంచుకునే అవకాశం ఇవ్వడం (Multiple choice cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_hand:label">
+            <value>చేయి - ఎలాంటి సహాయం లేకుండా గుర్తుచెప్పడం (Recall with No cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_hand_cat:label">
+            <value>చేయి - ఆ పదం ఏ రకానికి చెందిందో సూచన ఇవ్వడం (Category cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_hand_mc:label">
+            <value>చేయి - కొన్ని పదాల మధ్య సరైన పదాన్ని ఎంచుకునే అవకాశం ఇవ్వడం (Multiple choice cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_blue:label">
+            <value>నీలం - ఎలాంటి సహాయం లేకుండా గుర్తుచెప్పడం (Recall with No cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_blue_cat:label">
+            <value>నీలం - ఆ పదం ఏ రకానికి చెందిందో సూచన ఇవ్వడం (Category cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_blue_mc:label">
+            <value>నీలం - కొన్ని పదాల మధ్య సరైన పదాన్ని ఎంచుకునే అవకాశం ఇవ్వడం (Multiple choice cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_spoon:label">
+            <value>చెంచా - ఎలాంటి సహాయం లేకుండా గుర్తుచెప్పడం (Recall with No cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_spoon_cat:label">
+            <value>చెంచా - ఆ పదం ఏ రకానికి చెందిందో సూచన ఇవ్వడం (Category cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_spoon_mc:label">
+            <value>చెంచా - కొన్ని పదాల మధ్య సరైన పదాన్ని ఎంచుకునే అవకాశం ఇవ్వడం (Multiple choice cue)</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception:label">
+            <value>VISUOPERCEPTION</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_visuoperception_inst:label">
+            <value>ఈ బొమ్మలను జాగ్రత్తగా చూడండి. వీటిలో మీకు తెలిసిన వస్తువుల పేర్లు చెప్పండి. బొమ్మలను గుర్తించడానికి 60 సెకన్లకు మించి సమయం ఇవ్వకూడదు. అనుబంధ కార్యపత్రాన్ని ఉపయోగించండి. (3 points if N = 9-10; 2 points if N = 6-8; 1 point if N = 4-5; 0 point if N = 0-3)</value>
+            <value form="image">jr://images/visuoperception.png</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_scissors:label">
+            <value>కత్తెర</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_tshirt:label">
+            <value>టీ షర్టు</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_banana:label">
+            <value>అరటిపండు</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_lamp:label">
+            <value>దీపం</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_candle:label">
+            <value>కొవ్వొత్తి</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_watch:label">
+            <value>గడియారం</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_cup:label">
+            <value>కప్పు</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_leaf:label">
+            <value>ఆకు</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_key:label">
+            <value>తాళంచెవి</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_spoon:label">
+            <value>చెంచా</value>
+          </text>
+          <text id="/data/mbt_g_naming:label">
+            <value>NAMING</value>
+          </text>
+          <text id="/data/mbt_g_naming/mb_naming_inst:label">
+            <value>ఈ బొమ్మలలో కనిపిస్తున్న జంతువుల పేర్లు చెప్పండి.</value>
+            <value form="image">jr://images/naming_b.png</value>
+          </text>
+          <text id="/data/mbt_g_naming/mb_naming_zebra:label">
+            <value>జీబ్రా</value>
+          </text>
+          <text id="/data/mbt_g_naming/mb_naming_peacock:label">
+            <value>నెమలి</value>
+          </text>
+          <text id="/data/mbt_g_naming/mb_naming_tiger:label">
+            <value>పులి</value>
+          </text>
+          <text id="/data/mbt_g_naming/mb_naming_butterfly:label">
+            <value>సీతాకోకచిలుక</value>
+          </text>
+          <text id="/data/mbt_g_attention:label">
+            <value>ATTENTION</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_attention_white_inst:label">
+            <value>ఈ బొమ్మలలో గుండ్రంగా ఉన్న ఆకారాల లోపల కనిపించే సంఖ్యలను గుర్తించి చెప్పండి. అనుబంధ కార్యపత్రాన్ని చూపించండి. (No point if 2 errors or more)</value>
+            <value form="image">jr://images/attention_white.png</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_attention_white_errors:jr:constraintMsg">
+            <value>Enter errors between 0 and 50.</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_attention_white_errors:label">
+            <value>Error (తెలుపు నేపథ్యం)</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_attention_black_inst:label">
+            <value>ఈ బొమ్మలలో గుండ్రంగా మరియు చతురస్రంగా ఉన్న ఆకారాల లోపల కనిపించే సంఖ్యలను గుర్తించి చెప్పండి. అనుబంధ కార్యపత్రాన్ని చూపించండి. (2 points if 2 errors or less; 1 point if 3 errors; 0 point if 4 errors or more)</value>
+            <value form="image">jr://images/attention_black.png</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_attention_black_errors:jr:constraintMsg">
+            <value>Enter errors between 0 and 50.</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_attention_black_errors:label">
+            <value>Error (నలుపు నేపథ్యం)</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_end_time:label">
+            <value>END TIME (ముగింపు సమయం)</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_total_time_min:jr:constraintMsg">
+            <value>Enter minutes between 0 and 180.</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_total_time_min:label">
+            <value>TOTAL TIME (min)</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_total_time_sec:jr:constraintMsg">
+            <value>Enter seconds between 0 and 59.</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_total_time_sec:label">
+            <value>TOTAL TIME (sec)</value>
+          </text>
           <text id="/data/m8_top_header:label">
             <value>---
 # MONTREAL COGNITIVE ASSESSMENT (MoCA 8.2)
@@ -1876,6 +2154,279 @@
           <text id="/data/mb_g_attention/mb_total_time_sec:label">
             <value>-</value>
           </text>
+          
+          <text id="/data/mbt_top_header:label">
+            <value>---
+# MONTREAL COGNITIVE ASSESSMENT - BASIC (MoCA-B Telugu)
+---</value>
+          </text>
+          <text id="/data/mbt_g_timing:label">
+            <value>TIMING (సమయం)</value>
+          </text>
+          <text id="/data/mbt_g_timing/mb_start_time:label">
+            <value>Start time (ప్రారంభ సమయం)</value>
+          </text>
+          <text id="/data/mbt_g_executive:label">
+            <value>EXECUTIVE FUNCTION</value>
+          </text>
+          <text id="/data/mbt_g_executive/mb_trail_making_inst:label">
+            <value>ఇచ్చిన బొమ్మలో ఉన్న సంఖ్యలు మరియు చుక్కలను పరిశీలించి, చూపించిన విధానాన్ని అనుసరించండి.</value>
+          </text>
+          <text id="/data/mbt_g_executive/mb_trail_making:label">
+            <value>Alternating Trail Making (SCORE /1)</value>
+          </text>
+          <text id="/data/mbt_g_memory:label">
+            <value>IMMEDIATE RECALL (No points)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_memory_inst_trial1:label">
+            <value>నేను మీకు ఐదు పదాలు చెబుతాను. వాటిని జాగ్రత్తగా వినండి. నేను చెప్పిన తర్వాత ఆ పదాలను మీరు తిరిగి చెప్పండి. గమనిక: మొదటి ప్రయత్నంలోనే అన్ని పదాలు చెప్పినా, రెండవసారి కూడా ప్రయత్నం చేయించాలి.</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_memory_words:label">
+            <value>గులాబీ | కుర్చీ | చేయి | నీలం | చెంచా</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial1:label">
+            <value>మొదటి ప్రయత్నం (1st trial)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_rose:label">
+            <value>గులాబీ (మొదటి ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_chair:label">
+            <value>కుర్చీ (మొదటి ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_hand:label">
+            <value>చేయి (మొదటి ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_blue:label">
+            <value>నీలం (మొదటి ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_spoon:label">
+            <value>చెంచా (మొదటి ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial2:label">
+            <value>రెండవ ప్రయత్నం (2nd trial)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_rose:label">
+            <value>గులాబీ (రెండవ ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_chair:label">
+            <value>కుర్చీ (రెండవ ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_hand:label">
+            <value>చేయి (రెండవ ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_blue:label">
+            <value>నీలం (రెండవ ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_spoon:label">
+            <value>చెంచా (రెండవ ప్రయత్నం)</value>
+          </text>
+          <text id="/data/mbt_g_fluency:label">
+            <value>FLUENCY</value>
+          </text>
+          <text id="/data/mbt_g_fluency/mb_fluency_inst:label">
+            <value>ఒక నిమిషంలో మీకు గుర్తొచ్చినన్ని పండ్ల పేర్లు చెప్పండి. (2 points if N = 13 or more; 1 point if N = 8-12; 0 point if N = 7 or less)</value>
+          </text>
+          <text id="/data/mbt_g_fluency/mb_fluency_words:label">
+            <value>పండ్ల పేర్లు (Fruits named 1-18)</value>
+          </text>
+          <text id="/data/mbt_g_fluency/mb_fluency_count:jr:constraintMsg">
+            <value>-</value>
+          </text>
+          <text id="/data/mbt_g_fluency/mb_fluency_count:label">
+            <value>మొత్తం పండ్ల సంఖ్య (N items)</value>
+          </text>
+          <text id="/data/mbt_g_orientation:label">
+            <value>ORIENTATION</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_inst:label">
+            <value>ఇప్పుడు నేను కొన్ని ప్రశ్నలు అడుగుతాను. మీకు తెలిసిన సమాధానాలు చెప్పండి. (1 point for each correct answer)</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_time:label">
+            <value>ఇప్పుడు సుమారుగా ఎంత సమయం అయింది? (రెండు గంటల అటు ఇటుగా)</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_day:label">
+            <value>ఈ రోజు ఏ రోజు?</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_month:label">
+            <value>ఇప్పుడు ఏ నెల?</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_year:label">
+            <value>ఇప్పుడు ఏ సంవత్సరం?</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_place:label">
+            <value>మనం ప్రస్తుతం ఏ ప్రదేశంలో ఉన్నాము?</value>
+          </text>
+          <text id="/data/mbt_g_orientation/mb_orientation_city:label">
+            <value>మనం ప్రస్తుతం ఏ నగరంలో ఉన్నాము?</value>
+          </text>
+          <text id="/data/mbt_g_calculation:label">
+            <value>CALCULATION</value>
+          </text>
+          <text id="/data/mbt_g_calculation/mb_calculation_inst:label">
+            <value>13 డాలర్ల విలువ ఉన్న ఒక వస్తువును కొనడానికి, ఒక డాలర్ నాణేలు, ఐదు డాలర్ల నోట్లు, పది డాలర్ల నోట్లు ఉపయోగించి మూడు వేర్వేరు విధాలుగా డబ్బు చెల్లించే పద్ధతులు చెప్పండి. (3 points if 3 ways, 2 points if 2 ways, 1 point if 1 way, 0 point if no correct way)</value>
+          </text>
+          <text id="/data/mbt_g_calculation/mb_calc_combinations:label">
+            <value>1. / 2. / 3.</value>
+          </text>
+          <text id="/data/mbt_g_calculation/mb_calculation_score_select:label">
+            <value>SCORE ( /3)</value>
+          </text>
+          <text id="/data/mbt_g_abstraction:label">
+            <value>ABSTRACTION</value>
+          </text>
+          <text id="/data/mbt_g_abstraction/mb_abstraction_inst_practice:label">
+            <value>ఈ జంటలలో ఉన్న రెండింటికీ ఒకే విధమైన పోలిక ఏమిటో చెప్పండి. ఉదాహరణ: నారింజ – అరటిపండు. ఇవి రెండూ పండ్లు.</value>
+          </text>
+          <text id="/data/mbt_g_abstraction/mb_abstraction_1:label">
+            <value>రైలు – పడవ</value>
+          </text>
+          <text id="/data/mbt_g_abstraction/mb_abstraction_2:label">
+            <value>ఉత్తరం – దక్షిణం</value>
+          </text>
+          <text id="/data/mbt_g_abstraction/mb_abstraction_3:label">
+            <value>డోలు – వేణువు</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall:label">
+            <value>DELAYED RECALL</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_inst:label">
+            <value>కొద్దిసేపటి క్రితం నేను మీకు ఐదు పదాలు చెప్పాను. ఇప్పుడు వాటిని మరోసారి గుర్తుచేసుకుని చెప్పండి. (Points are awarded for recall with No cue: 1 point for each item)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_rose:label">
+            <value>గులాబీ - ఎలాంటి సహాయం లేకుండా గుర్తుచెప్పడం (Recall with No cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_rose_cat:label">
+            <value>గులాబీ - ఆ పదం ఏ రకానికి చెందిందో సూచన ఇవ్వడం (Category cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_rose_mc:label">
+            <value>గులాబీ - కొన్ని పదాల మధ్య సరైన పదాన్ని ఎంచుకునే అవకాశం ఇవ్వడం (Multiple choice cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_chair:label">
+            <value>కుర్చీ - ఎలాంటి సహాయం లేకుండా గుర్తుచెప్పడం (Recall with No cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_chair_cat:label">
+            <value>కుర్చీ - ఆ పదం ఏ రకానికి చెందిందో సూచన ఇవ్వడం (Category cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_chair_mc:label">
+            <value>కుర్చీ - కొన్ని పదాల మధ్య సరైన పదాన్ని ఎంచుకునే అవకాశం ఇవ్వడం (Multiple choice cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_hand:label">
+            <value>చేయి - ఎలాంటి సహాయం లేకుండా గుర్తుచెప్పడం (Recall with No cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_hand_cat:label">
+            <value>చేయి - ఆ పదం ఏ రకానికి చెందిందో సూచన ఇవ్వడం (Category cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_hand_mc:label">
+            <value>చేయి - కొన్ని పదాల మధ్య సరైన పదాన్ని ఎంచుకునే అవకాశం ఇవ్వడం (Multiple choice cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_blue:label">
+            <value>నీలం - ఎలాంటి సహాయం లేకుండా గుర్తుచెప్పడం (Recall with No cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_blue_cat:label">
+            <value>నీలం - ఆ పదం ఏ రకానికి చెందిందో సూచన ఇవ్వడం (Category cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_blue_mc:label">
+            <value>నీలం - కొన్ని పదాల మధ్య సరైన పదాన్ని ఎంచుకునే అవకాశం ఇవ్వడం (Multiple choice cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_spoon:label">
+            <value>చెంచా - ఎలాంటి సహాయం లేకుండా గుర్తుచెప్పడం (Recall with No cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_spoon_cat:label">
+            <value>చెంచా - ఆ పదం ఏ రకానికి చెందిందో సూచన ఇవ్వడం (Category cue)</value>
+          </text>
+          <text id="/data/mbt_g_delayed_recall/mb_delayed_spoon_mc:label">
+            <value>చెంచా - కొన్ని పదాల మధ్య సరైన పదాన్ని ఎంచుకునే అవకాశం ఇవ్వడం (Multiple choice cue)</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception:label">
+            <value>VISUOPERCEPTION</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_visuoperception_inst:label">
+            <value>ఈ బొమ్మలను జాగ్రత్తగా చూడండి. వీటిలో మీకు తెలిసిన వస్తువుల పేర్లు చెప్పండి. బొమ్మలను గుర్తించడానికి 60 సెకన్లకు మించి సమయం ఇవ్వకూడదు. అనుబంధ కార్యపత్రాన్ని ఉపయోగించండి. (3 points if N = 9-10; 2 points if N = 6-8; 1 point if N = 4-5; 0 point if N = 0-3)</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_scissors:label">
+            <value>కత్తెర</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_tshirt:label">
+            <value>టీ షర్టు</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_banana:label">
+            <value>అరటిపండు</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_lamp:label">
+            <value>దీపం</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_candle:label">
+            <value>కొవ్వొత్తి</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_watch:label">
+            <value>గడియారం</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_cup:label">
+            <value>కప్పు</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_leaf:label">
+            <value>ఆకు</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_key:label">
+            <value>తాళంచెవి</value>
+          </text>
+          <text id="/data/mbt_g_visuoperception/mb_vp_spoon:label">
+            <value>చెంచా</value>
+          </text>
+          <text id="/data/mbt_g_naming:label">
+            <value>NAMING</value>
+          </text>
+          <text id="/data/mbt_g_naming/mb_naming_inst:label">
+            <value>ఈ బొమ్మలలో కనిపిస్తున్న జంతువుల పేర్లు చెప్పండి.</value>
+          </text>
+          <text id="/data/mbt_g_naming/mb_naming_zebra:label">
+            <value>జీబ్రా</value>
+          </text>
+          <text id="/data/mbt_g_naming/mb_naming_peacock:label">
+            <value>నెమలి</value>
+          </text>
+          <text id="/data/mbt_g_naming/mb_naming_tiger:label">
+            <value>పులి</value>
+          </text>
+          <text id="/data/mbt_g_naming/mb_naming_butterfly:label">
+            <value>సీతాకోకచిలుక</value>
+          </text>
+          <text id="/data/mbt_g_attention:label">
+            <value>ATTENTION</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_attention_white_inst:label">
+            <value>ఈ బొమ్మలలో గుండ్రంగా ఉన్న ఆకారాల లోపల కనిపించే సంఖ్యలను గుర్తించి చెప్పండి. అనుబంధ కార్యపత్రాన్ని చూపించండి. (No point if 2 errors or more)</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_attention_white_errors:jr:constraintMsg">
+            <value>-</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_attention_white_errors:label">
+            <value>Error (తెలుపు నేపథ్యం)</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_attention_black_inst:label">
+            <value>ఈ బొమ్మలలో గుండ్రంగా మరియు చతురస్రంగా ఉన్న ఆకారాల లోపల కనిపించే సంఖ్యలను గుర్తించి చెప్పండి. అనుబంధ కార్యపత్రాన్ని చూపించండి. (2 points if 2 errors or less; 1 point if 3 errors; 0 point if 4 errors or more)</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_attention_black_errors:jr:constraintMsg">
+            <value>-</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_attention_black_errors:label">
+            <value>Error (నలుపు నేపథ్యం)</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_end_time:label">
+            <value>END TIME (ముగింపు సమయం)</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_total_time_min:jr:constraintMsg">
+            <value>-</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_total_time_min:label">
+            <value>TOTAL TIME (min)</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_total_time_sec:jr:constraintMsg">
+            <value>-</value>
+          </text>
+          <text id="/data/mbt_g_attention/mb_total_time_sec:label">
+            <value>TOTAL TIME (sec)</value>
+          </text>
           <text id="/data/m8_top_header:label">
             <value>-</value>
           </text>
@@ -2389,6 +2940,104 @@
             <mb_total_time_min/>
             <mb_total_time_sec/>
           </mb_g_attention>
+          <mbt_top_header/>
+          <mbt_g_timing>
+            <mbt_start_time/>
+          </mbt_g_timing>
+          <mbt_g_executive>
+            <mbt_trail_making_inst/>
+            <mbt_trail_making/>
+          </mbt_g_executive>
+          <mbt_g_memory>
+            <mbt_memory_inst_trial1/>
+            <mbt_memory_words/>
+            <mbt_mem_trial1>
+              <mbt_mem_t1_rose/>
+              <mbt_mem_t1_chair/>
+              <mbt_mem_t1_hand/>
+              <mbt_mem_t1_blue/>
+              <mbt_mem_t1_spoon/>
+            </mbt_mem_trial1>
+            <mbt_mem_trial2>
+              <mbt_mem_t2_rose/>
+              <mbt_mem_t2_chair/>
+              <mbt_mem_t2_hand/>
+              <mbt_mem_t2_blue/>
+              <mbt_mem_t2_spoon/>
+            </mbt_mem_trial2>
+          </mbt_g_memory>
+          <mbt_g_fluency>
+            <mbt_fluency_inst/>
+            <mbt_fluency_words/>
+            <mbt_fluency_count/>
+          </mbt_g_fluency>
+          <mbt_g_orientation>
+            <mbt_orientation_inst/>
+            <mbt_orientation_time/>
+            <mbt_orientation_day/>
+            <mbt_orientation_month/>
+            <mbt_orientation_year/>
+            <mbt_orientation_place/>
+            <mbt_orientation_city/>
+          </mbt_g_orientation>
+          <mbt_g_calculation>
+            <mbt_calculation_inst/>
+            <mbt_calc_combinations/>
+            <mbt_calculation_score_select/>
+          </mbt_g_calculation>
+          <mbt_g_abstraction>
+            <mbt_abstraction_inst_practice/>
+            <mbt_abstraction_1/>
+            <mbt_abstraction_2/>
+            <mbt_abstraction_3/>
+          </mbt_g_abstraction>
+          <mbt_g_delayed_recall>
+            <mbt_delayed_inst/>
+            <mbt_delayed_rose/>
+            <mbt_delayed_rose_cat/>
+            <mbt_delayed_rose_mc/>
+            <mbt_delayed_chair/>
+            <mbt_delayed_chair_cat/>
+            <mbt_delayed_chair_mc/>
+            <mbt_delayed_hand/>
+            <mbt_delayed_hand_cat/>
+            <mbt_delayed_hand_mc/>
+            <mbt_delayed_blue/>
+            <mbt_delayed_blue_cat/>
+            <mbt_delayed_blue_mc/>
+            <mbt_delayed_spoon/>
+            <mbt_delayed_spoon_cat/>
+            <mbt_delayed_spoon_mc/>
+          </mbt_g_delayed_recall>
+          <mbt_g_visuoperception>
+            <mbt_visuoperception_inst/>
+            <mbt_vp_scissors/>
+            <mbt_vp_tshirt/>
+            <mbt_vp_banana/>
+            <mbt_vp_lamp/>
+            <mbt_vp_candle/>
+            <mbt_vp_watch/>
+            <mbt_vp_cup/>
+            <mbt_vp_leaf/>
+            <mbt_vp_key/>
+            <mbt_vp_spoon/>
+          </mbt_g_visuoperception>
+          <mbt_g_naming>
+            <mbt_naming_inst/>
+            <mbt_naming_zebra/>
+            <mbt_naming_peacock/>
+            <mbt_naming_tiger/>
+            <mbt_naming_butterfly/>
+          </mbt_g_naming>
+          <mbt_g_attention>
+            <mbt_attention_white_inst/>
+            <mbt_attention_white_errors/>
+            <mbt_attention_black_inst/>
+            <mbt_attention_black_errors/>
+            <mbt_end_time/>
+            <mbt_total_time_min/>
+            <mbt_total_time_sec/>
+          </mbt_g_attention>
           <m8_top_header/>
           <m8_g_visuospatial>
             <m8_trail_inst/>
@@ -2503,6 +3152,10 @@
           <mb_education_adj/>
           <mb_literacy_adj/>
           <mb_total_score/>
+          <mbt_raw_total/>
+          <mbt_education_adj/>
+          <mbt_literacy_adj/>
+          <mbt_total_score/>
           <m8_visuospatial_total/>
           <m8_naming_total/>
           <m8_attention_total/>
@@ -2884,14 +3537,14 @@
       <bind nodeset="/data/g_sensory_conditions/factor_sedating_medication" type="string" required="true()"/>
       <bind nodeset="/data/g_sensory_conditions/factor_other" type="string" required="true()"/>
       <bind nodeset="/data/g_sensory_conditions/factor_other_details" type="string" relevant=" /data/g_sensory_conditions/factor_other  = 'yes'" required="false()"/>
-      <bind nodeset="/data/selected_instrument" type="string" calculate="if( /data/g_consent/consent_reconfirmed  != 'yes', '', if( /data/g_edu_lang_informant/education_band  = 'A', 'moca_b', if( /data/g_edu_lang_informant/test_language  = 'telugu', 'moca_telugu', if( /data/g_edu_lang_informant/test_language  = 'english' and ( /data/g_edu_lang_informant/education_band  = 'B' or  /data/g_edu_lang_informant/education_band  = 'C'), 'moca_8_2', 'none'))))"/>
+      <bind nodeset="/data/selected_instrument" type="string" calculate="if( /data/g_consent/consent_reconfirmed  != 'yes', '', if( /data/g_edu_lang_informant/education_band  = 'A' and  /data/g_edu_lang_informant/test_language  = 'telugu', 'moca_b_telugu', if( /data/g_edu_lang_informant/education_band  = 'A', 'moca_b', if( /data/g_edu_lang_informant/test_language  = 'telugu', 'moca_telugu', if( /data/g_edu_lang_informant/test_language  = 'english' and ( /data/g_edu_lang_informant/education_band  = 'B' or  /data/g_edu_lang_informant/education_band  = 'C'), 'moca_8_2', 'none')))))"/>
       <bind nodeset="/data/education_confounded" type="string" calculate="if( /data/selected_instrument  = 'moca_telugu' and  /data/g_edu_lang_informant/education_band  = 'A', 'yes', 'no')"/>
       <bind nodeset="/data/preassessment_divider" readonly="true()" type="string" relevant=" /data/g_consent/consent_reconfirmed  = 'yes'"/>
       <bind nodeset="/data/g_instrument_banner" relevant=" /data/selected_instrument  != ''"/>
       <bind nodeset="/data/g_instrument_banner/banner_telugu_a" readonly="true()" type="string" relevant=" /data/selected_instrument  = 'moca_telugu' and  /data/g_edu_lang_informant/education_band  = 'A'"/>
       <bind nodeset="/data/g_instrument_banner/banner_telugu_b" readonly="true()" type="string" relevant=" /data/selected_instrument  = 'moca_telugu' and  /data/g_edu_lang_informant/education_band  = 'B'"/>
       <bind nodeset="/data/g_instrument_banner/banner_telugu_c" readonly="true()" type="string" relevant=" /data/selected_instrument  = 'moca_telugu' and  /data/g_edu_lang_informant/education_band  = 'C'"/>
-      <bind nodeset="/data/g_instrument_banner/banner_moca_b" readonly="true()" type="string" relevant=" /data/selected_instrument  = 'moca_b'"/>
+      <bind nodeset="/data/g_instrument_banner/banner_moca_b" readonly="true()" type="string" relevant=" /data/selected_instrument  = 'moca_b' or  /data/selected_instrument  = 'moca_b_telugu'"/>
       <bind nodeset="/data/g_instrument_banner/banner_moca_8_2" readonly="true()" type="string" relevant=" /data/selected_instrument  = 'moca_8_2'"/>
       <bind nodeset="/data/g_instrument_banner/banner_none" readonly="true()" type="string" relevant=" /data/selected_instrument  = 'none'"/>
       <bind nodeset="/data/g_instrument_banner/assessment_start_time" type="time" relevant=" /data/selected_instrument  != 'none'" required="true()"/>
@@ -3047,6 +3700,89 @@
       <bind nodeset="/data/mb_g_attention/mb_end_time" type="time" required="false()"/>
       <bind nodeset="/data/mb_g_attention/mb_total_time_min" type="int" constraint=". &gt;= 0 and . &lt;= 180" jr:constraintMsg="jr:itext('/data/mb_g_attention/mb_total_time_min:jr:constraintMsg')" required="false()"/>
       <bind nodeset="/data/mb_g_attention/mb_total_time_sec" type="int" constraint=". &gt;= 0 and . &lt;= 59" jr:constraintMsg="jr:itext('/data/mb_g_attention/mb_total_time_sec:jr:constraintMsg')" required="false()"/>
+      <bind nodeset="/data/mbt_top_header" readonly="true()" type="string" relevant=" /data/selected_instrument  = 'moca_b_telugu'"/>
+      <bind nodeset="/data/mbt_g_timing" relevant=" /data/selected_instrument  = 'moca_b_telugu'"/>
+      <bind nodeset="/data/mbt_g_timing/mb_start_time" type="time" required="false()"/>
+      <bind nodeset="/data/mbt_g_executive" relevant=" /data/selected_instrument  = 'moca_b_telugu'"/>
+      <bind nodeset="/data/mbt_g_executive/mb_trail_making_inst" readonly="true()" type="string"/>
+      <bind nodeset="/data/mbt_g_executive/mb_trail_making" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_memory" relevant=" /data/selected_instrument  = 'moca_b_telugu'"/>
+      <bind nodeset="/data/mbt_g_memory/mb_memory_inst_trial1" readonly="true()" type="string"/>
+      <bind nodeset="/data/mbt_g_memory/mb_memory_words" readonly="true()" type="string"/>
+      <bind nodeset="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_rose" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_chair" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_hand" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_blue" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_spoon" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_rose" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_chair" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_hand" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_blue" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_spoon" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_fluency" relevant=" /data/selected_instrument  = 'moca_b_telugu'"/>
+      <bind nodeset="/data/mbt_g_fluency/mb_fluency_inst" readonly="true()" type="string"/>
+      <bind nodeset="/data/mbt_g_fluency/mb_fluency_words" type="string" required="false()"/>
+      <bind nodeset="/data/mbt_g_fluency/mb_fluency_count" type="int" constraint=". &gt;= 0 and . &lt;= 100" jr:constraintMsg="jr:itext('/data/mbt_g_fluency/mb_fluency_count:jr:constraintMsg')" required="true()"/>
+      <bind nodeset="/data/mbt_g_orientation" relevant=" /data/selected_instrument  = 'moca_b_telugu'"/>
+      <bind nodeset="/data/mbt_g_orientation/mb_orientation_inst" readonly="true()" type="string"/>
+      <bind nodeset="/data/mbt_g_orientation/mb_orientation_time" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_orientation/mb_orientation_day" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_orientation/mb_orientation_month" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_orientation/mb_orientation_year" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_orientation/mb_orientation_place" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_orientation/mb_orientation_city" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_calculation" relevant=" /data/selected_instrument  = 'moca_b_telugu'"/>
+      <bind nodeset="/data/mbt_g_calculation/mb_calculation_inst" readonly="true()" type="string"/>
+      <bind nodeset="/data/mbt_g_calculation/mb_calc_combinations" type="string" required="false()"/>
+      <bind nodeset="/data/mbt_g_calculation/mb_calculation_score_select" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_abstraction" relevant=" /data/selected_instrument  = 'moca_b_telugu'"/>
+      <bind nodeset="/data/mbt_g_abstraction/mb_abstraction_inst_practice" readonly="true()" type="string"/>
+      <bind nodeset="/data/mbt_g_abstraction/mb_abstraction_1" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_abstraction/mb_abstraction_2" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_abstraction/mb_abstraction_3" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall" relevant=" /data/selected_instrument  = 'moca_b_telugu'"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_inst" readonly="true()" type="string"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_rose" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_rose_cat" type="string" relevant=" /data/mbt_g_delayed_recall/mb_delayed_rose  = 'no'" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_rose_mc" type="string" relevant=" /data/mbt_g_delayed_recall/mb_delayed_rose  = 'no' and  /data/mbt_g_delayed_recall/mb_delayed_rose_cat  = 'no'" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_chair" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_chair_cat" type="string" relevant=" /data/mbt_g_delayed_recall/mb_delayed_chair  = 'no'" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_chair_mc" type="string" relevant=" /data/mbt_g_delayed_recall/mb_delayed_chair  = 'no' and  /data/mbt_g_delayed_recall/mb_delayed_chair_cat  = 'no'" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_hand" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_hand_cat" type="string" relevant=" /data/mbt_g_delayed_recall/mb_delayed_hand  = 'no'" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_hand_mc" type="string" relevant=" /data/mbt_g_delayed_recall/mb_delayed_hand  = 'no' and  /data/mbt_g_delayed_recall/mb_delayed_hand_cat  = 'no'" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_blue" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_blue_cat" type="string" relevant=" /data/mbt_g_delayed_recall/mb_delayed_blue  = 'no'" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_blue_mc" type="string" relevant=" /data/mbt_g_delayed_recall/mb_delayed_blue  = 'no' and  /data/mbt_g_delayed_recall/mb_delayed_blue_cat  = 'no'" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_spoon" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_spoon_cat" type="string" relevant=" /data/mbt_g_delayed_recall/mb_delayed_spoon  = 'no'" required="true()"/>
+      <bind nodeset="/data/mbt_g_delayed_recall/mb_delayed_spoon_mc" type="string" relevant=" /data/mbt_g_delayed_recall/mb_delayed_spoon  = 'no' and  /data/mbt_g_delayed_recall/mb_delayed_spoon_cat  = 'no'" required="true()"/>
+      <bind nodeset="/data/mbt_g_visuoperception" relevant=" /data/selected_instrument  = 'moca_b_telugu'"/>
+      <bind nodeset="/data/mbt_g_visuoperception/mb_visuoperception_inst" readonly="true()" type="string"/>
+      <bind nodeset="/data/mbt_g_visuoperception/mb_vp_scissors" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_visuoperception/mb_vp_tshirt" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_visuoperception/mb_vp_banana" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_visuoperception/mb_vp_lamp" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_visuoperception/mb_vp_candle" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_visuoperception/mb_vp_watch" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_visuoperception/mb_vp_cup" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_visuoperception/mb_vp_leaf" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_visuoperception/mb_vp_key" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_visuoperception/mb_vp_spoon" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_naming" relevant=" /data/selected_instrument  = 'moca_b_telugu'"/>
+      <bind nodeset="/data/mbt_g_naming/mb_naming_inst" readonly="true()" type="string"/>
+      <bind nodeset="/data/mbt_g_naming/mb_naming_zebra" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_naming/mb_naming_peacock" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_naming/mb_naming_tiger" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_naming/mb_naming_butterfly" type="string" required="true()"/>
+      <bind nodeset="/data/mbt_g_attention" relevant=" /data/selected_instrument  = 'moca_b_telugu'"/>
+      <bind nodeset="/data/mbt_g_attention/mb_attention_white_inst" readonly="true()" type="string"/>
+      <bind nodeset="/data/mbt_g_attention/mb_attention_white_errors" type="int" constraint=". &gt;= 0 and . &lt;= 50" jr:constraintMsg="jr:itext('/data/mbt_g_attention/mb_attention_white_errors:jr:constraintMsg')" required="true()"/>
+      <bind nodeset="/data/mbt_g_attention/mb_attention_black_inst" readonly="true()" type="string"/>
+      <bind nodeset="/data/mbt_g_attention/mb_attention_black_errors" type="int" constraint=". &gt;= 0 and . &lt;= 50" jr:constraintMsg="jr:itext('/data/mbt_g_attention/mb_attention_black_errors:jr:constraintMsg')" required="true()"/>
+      <bind nodeset="/data/mbt_g_attention/mb_end_time" type="time" required="false()"/>
+      <bind nodeset="/data/mbt_g_attention/mb_total_time_min" type="int" constraint=". &gt;= 0 and . &lt;= 180" jr:constraintMsg="jr:itext('/data/mbt_g_attention/mb_total_time_min:jr:constraintMsg')" required="false()"/>
+      <bind nodeset="/data/mbt_g_attention/mb_total_time_sec" type="int" constraint=". &gt;= 0 and . &lt;= 59" jr:constraintMsg="jr:itext('/data/mbt_g_attention/mb_total_time_sec:jr:constraintMsg')" required="false()"/>
       <bind nodeset="/data/m8_top_header" readonly="true()" type="string" relevant=" /data/selected_instrument  = 'moca_8_2'"/>
       <bind nodeset="/data/m8_g_visuospatial" relevant=" /data/selected_instrument  = 'moca_8_2'"/>
       <bind nodeset="/data/m8_g_visuospatial/m8_trail_inst" readonly="true()" type="string"/>
@@ -3148,6 +3884,10 @@
       <bind nodeset="/data/mb_education_adj" type="string" calculate="if( /data/g_edu_lang_informant/years_schooling  != &quot;&quot; and number( /data/g_edu_lang_informant/years_schooling ) &lt; 4, 1, 0)"/>
       <bind nodeset="/data/mb_literacy_adj" type="string" calculate="if( /data/g_edu_lang_informant/can_read_write  = &quot;no&quot;, 1, 0)"/>
       <bind nodeset="/data/mb_total_score" type="string" calculate="if( /data/selected_instrument  = &quot;moca_b&quot;, min( /data/mb_raw_total  +  /data/mb_education_adj  +  /data/mb_literacy_adj , 30), &quot;&quot;)"/>
+      <bind nodeset="/data/mbt_raw_total" type="string" calculate=" /data/mbt_executive_total  +  /data/mbt_fluency_total  +  /data/mbt_orientation_total  +  /data/mbt_calculation_total  +  /data/mbt_abstraction_total  +  /data/mbt_memory_total  +  /data/mbt_visuoperception_total  +  /data/mbt_naming_total  +  /data/mbt_attention_total "/>
+      <bind nodeset="/data/mbt_education_adj" type="string" calculate="if( /data/g_edu_lang_informant/years_schooling  != &quot;&quot; and number( /data/g_edu_lang_informant/years_schooling ) &lt; 4, 1, 0)"/>
+      <bind nodeset="/data/mbt_literacy_adj" type="string" calculate="if( /data/g_edu_lang_informant/can_read_write  = &quot;no&quot;, 1, 0)"/>
+      <bind nodeset="/data/mbt_total_score" type="string" calculate="if( /data/selected_instrument  = &quot;moca_b&quot;, min( /data/mbt_raw_total  +  /data/mbt_education_adj  +  /data/mbt_literacy_adj , 30), &quot;&quot;)"/>
       <bind nodeset="/data/m8_visuospatial_total" type="string" calculate="if( /data/m8_g_visuospatial/m8_trail_making  = &quot;yes&quot;, 1, 0) + if( /data/m8_g_visuospatial/m8_chair_copy  = &quot;yes&quot;, 1, 0) + if( /data/m8_g_visuospatial/m8_clock_contour  = &quot;yes&quot;, 1, 0) + if( /data/m8_g_visuospatial/m8_clock_numbers  = &quot;yes&quot;, 1, 0) + if( /data/m8_g_visuospatial/m8_clock_hands  = &quot;yes&quot;, 1, 0)"/>
       <bind nodeset="/data/m8_naming_total" type="string" calculate="if( /data/m8_g_naming/m8_naming_1  = &quot;yes&quot;, 1, 0) + if( /data/m8_g_naming/m8_naming_2  = &quot;yes&quot;, 1, 0) + if( /data/m8_g_naming/m8_naming_3  = &quot;yes&quot;, 1, 0)"/>
       <bind nodeset="/data/m8_attention_total" type="string" calculate="if( /data/m8_g_attention/m8_digit_span_fwd  = &quot;yes&quot;, 1, 0) + if( /data/m8_g_attention/m8_digit_span_bwd  = &quot;yes&quot;, 1, 0) + if( /data/m8_g_attention/m8_vigilance  = &quot;yes&quot;, 1, 0) + if( /data/m8_g_attention/m8_serial_7s  != &quot;&quot;, number( /data/m8_g_attention/m8_serial_7s ), 0)"/>
@@ -3159,13 +3899,13 @@
       <bind nodeset="/data/m8_raw_total" type="string" calculate=" /data/m8_visuospatial_total  +  /data/m8_naming_total  +  /data/m8_attention_total  +  /data/m8_language_total  +  /data/m8_abstraction_total  +  /data/m8_memory_total  +  /data/m8_orientation_total "/>
       <bind nodeset="/data/m8_education_adj" type="string" calculate="if( /data/g_edu_lang_informant/years_schooling  != &quot;&quot; and number( /data/g_edu_lang_informant/years_schooling ) &lt;= 12, 1, 0)"/>
       <bind nodeset="/data/m8_total_score" type="string" calculate="if( /data/selected_instrument  = &quot;moca_8_2&quot;, min( /data/m8_raw_total  +  /data/m8_education_adj , 30), &quot;&quot;)"/>
-      <bind nodeset="/data/moca_total_score" type="string" calculate="if( /data/selected_instrument  = &quot;moca_telugu&quot;,  /data/te_total_score , if( /data/selected_instrument  = &quot;moca_b&quot;,  /data/mb_total_score , if( /data/selected_instrument  = &quot;moca_8_2&quot;,  /data/m8_total_score , &quot;&quot;)))"/>
+      <bind nodeset="/data/moca_total_score" type="string" calculate="if( /data/selected_instrument  = &quot;moca_telugu&quot;,  /data/te_total_score , if( /data/selected_instrument  = &quot;moca_b_telugu&quot;,  /data/mbt_total_score , if( /data/selected_instrument  = &quot;moca_b&quot;,  /data/mb_total_score , if( /data/selected_instrument  = &quot;moca_8_2&quot;,  /data/m8_total_score , &quot;&quot;))))"/>
       <bind nodeset="/data/moca_mis_score" type="string" calculate="if( /data/selected_instrument  = &quot;moca_8_2&quot;,  /data/m8_mis_score , &quot;&quot;)"/>
       <bind nodeset="/data/moca_interpretation" type="string" calculate="if( /data/g_consent/consent_reconfirmed  != &quot;yes&quot;, &quot;Not assessed (no consent)&quot;, if( /data/selected_instrument  = &quot;moca_telugu&quot; or  /data/selected_instrument  = &quot;moca_8_2&quot;, if( /data/moca_total_score  &gt;= 26, &quot;Normal (&gt;= 26/30)&quot;, &quot;Below normal (&lt; 26/30)&quot;), &quot;&quot;))"/>
       <bind nodeset="/data/g_admin/administered_by" type="string" required="true()" calculate="if(. = '', /data/inputs/user/name, .)"/>
       <bind nodeset="/data/g_admin/assessment_datetime" type="dateTime" required="true()" calculate="if(. = '', now(), .)"/>
       <bind nodeset="/data/g_admin/assessment_end_time" type="time" relevant=" /data/selected_instrument  != 'none'" required="true()"/>
-      <bind nodeset="/data/g_admin/score_summary_note" readonly="true()" type="string" relevant=" /data/selected_instrument  = 'moca_telugu' or  /data/selected_instrument  = 'moca_b' or  /data/selected_instrument  = 'moca_8_2'"/>
+      <bind nodeset="/data/g_admin/score_summary_note" readonly="true()" type="string" relevant=" /data/selected_instrument  = 'moca_telugu' or  /data/selected_instrument  = 'moca_b' or  /data/selected_instrument  = 'moca_b_telugu' or  /data/selected_instrument  = 'moca_8_2'"/>
       <bind nodeset="/data/g_supporting_docs" relevant=" /data/g_consent/consent_reconfirmed  = 'yes'"/>
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
     </model>
@@ -4285,6 +5025,461 @@
       </input>
       <input ref="/data/mb_g_attention/mb_total_time_sec">
         <label ref="jr:itext('/data/mb_g_attention/mb_total_time_sec:label')"/>
+      </input>
+    </group>
+    <input ref="/data/mbt_top_header">
+      <label ref="jr:itext('/data/mbt_top_header:label')"/>
+    </input>
+    <group appearance="field-list" ref="/data/mbt_g_timing">
+      <label ref="jr:itext('/data/mbt_g_timing:label')"/>
+      <input ref="/data/mbt_g_timing/mb_start_time">
+        <label ref="jr:itext('/data/mbt_g_timing/mb_start_time:label')"/>
+      </input>
+    </group>
+    <group appearance="field-list" ref="/data/mbt_g_executive">
+      <label ref="jr:itext('/data/mbt_g_executive:label')"/>
+      <input ref="/data/mbt_g_executive/mb_trail_making_inst">
+        <label ref="jr:itext('/data/mbt_g_executive/mb_trail_making_inst:label')"/>
+      </input>
+      <select1 ref="/data/mbt_g_executive/mb_trail_making" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_executive/mb_trail_making:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+    </group>
+    <group appearance="field-list" ref="/data/mbt_g_memory">
+      <label ref="jr:itext('/data/mbt_g_memory:label')"/>
+      <input ref="/data/mbt_g_memory/mb_memory_inst_trial1">
+        <label ref="jr:itext('/data/mbt_g_memory/mb_memory_inst_trial1:label')"/>
+      </input>
+      <input ref="/data/mbt_g_memory/mb_memory_words">
+        <label ref="jr:itext('/data/mbt_g_memory/mb_memory_words:label')"/>
+      </input>
+      <group appearance="field-list" ref="/data/mbt_g_memory/mb_mem_trial1">
+        <label ref="jr:itext('/data/mbt_g_memory/mb_mem_trial1:label')"/>
+        <select1 ref="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_rose" appearance="horizontal-compact">
+          <label ref="jr:itext('/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_rose:label')"/>
+          <itemset nodeset="instance('yesno')/root/item">
+            <value ref="name"/>
+            <label ref="jr:itext(itextId)"/>
+          </itemset>
+        </select1>
+        <select1 ref="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_chair" appearance="horizontal-compact">
+          <label ref="jr:itext('/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_chair:label')"/>
+          <itemset nodeset="instance('yesno')/root/item">
+            <value ref="name"/>
+            <label ref="jr:itext(itextId)"/>
+          </itemset>
+        </select1>
+        <select1 ref="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_hand" appearance="horizontal-compact">
+          <label ref="jr:itext('/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_hand:label')"/>
+          <itemset nodeset="instance('yesno')/root/item">
+            <value ref="name"/>
+            <label ref="jr:itext(itextId)"/>
+          </itemset>
+        </select1>
+        <select1 ref="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_blue" appearance="horizontal-compact">
+          <label ref="jr:itext('/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_blue:label')"/>
+          <itemset nodeset="instance('yesno')/root/item">
+            <value ref="name"/>
+            <label ref="jr:itext(itextId)"/>
+          </itemset>
+        </select1>
+        <select1 ref="/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_spoon" appearance="horizontal-compact">
+          <label ref="jr:itext('/data/mbt_g_memory/mb_mem_trial1/mb_mem_t1_spoon:label')"/>
+          <itemset nodeset="instance('yesno')/root/item">
+            <value ref="name"/>
+            <label ref="jr:itext(itextId)"/>
+          </itemset>
+        </select1>
+      </group>
+      <group appearance="field-list" ref="/data/mbt_g_memory/mb_mem_trial2">
+        <label ref="jr:itext('/data/mbt_g_memory/mb_mem_trial2:label')"/>
+        <select1 ref="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_rose" appearance="horizontal-compact">
+          <label ref="jr:itext('/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_rose:label')"/>
+          <itemset nodeset="instance('yesno')/root/item">
+            <value ref="name"/>
+            <label ref="jr:itext(itextId)"/>
+          </itemset>
+        </select1>
+        <select1 ref="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_chair" appearance="horizontal-compact">
+          <label ref="jr:itext('/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_chair:label')"/>
+          <itemset nodeset="instance('yesno')/root/item">
+            <value ref="name"/>
+            <label ref="jr:itext(itextId)"/>
+          </itemset>
+        </select1>
+        <select1 ref="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_hand" appearance="horizontal-compact">
+          <label ref="jr:itext('/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_hand:label')"/>
+          <itemset nodeset="instance('yesno')/root/item">
+            <value ref="name"/>
+            <label ref="jr:itext(itextId)"/>
+          </itemset>
+        </select1>
+        <select1 ref="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_blue" appearance="horizontal-compact">
+          <label ref="jr:itext('/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_blue:label')"/>
+          <itemset nodeset="instance('yesno')/root/item">
+            <value ref="name"/>
+            <label ref="jr:itext(itextId)"/>
+          </itemset>
+        </select1>
+        <select1 ref="/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_spoon" appearance="horizontal-compact">
+          <label ref="jr:itext('/data/mbt_g_memory/mb_mem_trial2/mb_mem_t2_spoon:label')"/>
+          <itemset nodeset="instance('yesno')/root/item">
+            <value ref="name"/>
+            <label ref="jr:itext(itextId)"/>
+          </itemset>
+        </select1>
+      </group>
+    </group>
+    <group appearance="field-list" ref="/data/mbt_g_fluency">
+      <label ref="jr:itext('/data/mbt_g_fluency:label')"/>
+      <input ref="/data/mbt_g_fluency/mb_fluency_inst">
+        <label ref="jr:itext('/data/mbt_g_fluency/mb_fluency_inst:label')"/>
+      </input>
+      <input ref="/data/mbt_g_fluency/mb_fluency_words">
+        <label ref="jr:itext('/data/mbt_g_fluency/mb_fluency_words:label')"/>
+      </input>
+      <input ref="/data/mbt_g_fluency/mb_fluency_count">
+        <label ref="jr:itext('/data/mbt_g_fluency/mb_fluency_count:label')"/>
+      </input>
+    </group>
+    <group appearance="field-list" ref="/data/mbt_g_orientation">
+      <label ref="jr:itext('/data/mbt_g_orientation:label')"/>
+      <input ref="/data/mbt_g_orientation/mb_orientation_inst">
+        <label ref="jr:itext('/data/mbt_g_orientation/mb_orientation_inst:label')"/>
+      </input>
+      <select1 ref="/data/mbt_g_orientation/mb_orientation_time" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_orientation/mb_orientation_time:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_orientation/mb_orientation_day" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_orientation/mb_orientation_day:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_orientation/mb_orientation_month" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_orientation/mb_orientation_month:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_orientation/mb_orientation_year" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_orientation/mb_orientation_year:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_orientation/mb_orientation_place" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_orientation/mb_orientation_place:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_orientation/mb_orientation_city" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_orientation/mb_orientation_city:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+    </group>
+    <group appearance="field-list" ref="/data/mbt_g_calculation">
+      <label ref="jr:itext('/data/mbt_g_calculation:label')"/>
+      <input ref="/data/mbt_g_calculation/mb_calculation_inst">
+        <label ref="jr:itext('/data/mbt_g_calculation/mb_calculation_inst:label')"/>
+      </input>
+      <input ref="/data/mbt_g_calculation/mb_calc_combinations">
+        <label ref="jr:itext('/data/mbt_g_calculation/mb_calc_combinations:label')"/>
+      </input>
+      <select1 ref="/data/mbt_g_calculation/mb_calculation_score_select">
+        <label ref="jr:itext('/data/mbt_g_calculation/mb_calculation_score_select:label')"/>
+        <itemset nodeset="instance('calc_score')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+    </group>
+    <group appearance="field-list" ref="/data/mbt_g_abstraction">
+      <label ref="jr:itext('/data/mbt_g_abstraction:label')"/>
+      <input ref="/data/mbt_g_abstraction/mb_abstraction_inst_practice">
+        <label ref="jr:itext('/data/mbt_g_abstraction/mb_abstraction_inst_practice:label')"/>
+      </input>
+      <select1 ref="/data/mbt_g_abstraction/mb_abstraction_1" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_abstraction/mb_abstraction_1:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_abstraction/mb_abstraction_2" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_abstraction/mb_abstraction_2:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_abstraction/mb_abstraction_3" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_abstraction/mb_abstraction_3:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+    </group>
+    <group appearance="field-list" ref="/data/mbt_g_delayed_recall">
+      <label ref="jr:itext('/data/mbt_g_delayed_recall:label')"/>
+      <input ref="/data/mbt_g_delayed_recall/mb_delayed_inst">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_inst:label')"/>
+      </input>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_rose" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_rose:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_rose_cat">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_rose_cat:label')"/>
+        <itemset nodeset="instance('delayed_cue')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_rose_mc">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_rose_mc:label')"/>
+        <itemset nodeset="instance('delayed_cue')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_chair" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_chair:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_chair_cat">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_chair_cat:label')"/>
+        <itemset nodeset="instance('delayed_cue')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_chair_mc">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_chair_mc:label')"/>
+        <itemset nodeset="instance('delayed_cue')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_hand" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_hand:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_hand_cat">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_hand_cat:label')"/>
+        <itemset nodeset="instance('delayed_cue')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_hand_mc">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_hand_mc:label')"/>
+        <itemset nodeset="instance('delayed_cue')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_blue" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_blue:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_blue_cat">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_blue_cat:label')"/>
+        <itemset nodeset="instance('delayed_cue')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_blue_mc">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_blue_mc:label')"/>
+        <itemset nodeset="instance('delayed_cue')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_spoon" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_spoon:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_spoon_cat">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_spoon_cat:label')"/>
+        <itemset nodeset="instance('delayed_cue')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_delayed_recall/mb_delayed_spoon_mc">
+        <label ref="jr:itext('/data/mbt_g_delayed_recall/mb_delayed_spoon_mc:label')"/>
+        <itemset nodeset="instance('delayed_cue')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+    </group>
+    <group appearance="field-list" ref="/data/mbt_g_visuoperception">
+      <label ref="jr:itext('/data/mbt_g_visuoperception:label')"/>
+      <input ref="/data/mbt_g_visuoperception/mb_visuoperception_inst">
+        <label ref="jr:itext('/data/mbt_g_visuoperception/mb_visuoperception_inst:label')"/>
+      </input>
+      <select1 ref="/data/mbt_g_visuoperception/mb_vp_scissors" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_visuoperception/mb_vp_scissors:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_visuoperception/mb_vp_tshirt" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_visuoperception/mb_vp_tshirt:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_visuoperception/mb_vp_banana" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_visuoperception/mb_vp_banana:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_visuoperception/mb_vp_lamp" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_visuoperception/mb_vp_lamp:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_visuoperception/mb_vp_candle" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_visuoperception/mb_vp_candle:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_visuoperception/mb_vp_watch" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_visuoperception/mb_vp_watch:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_visuoperception/mb_vp_cup" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_visuoperception/mb_vp_cup:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_visuoperception/mb_vp_leaf" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_visuoperception/mb_vp_leaf:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_visuoperception/mb_vp_key" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_visuoperception/mb_vp_key:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_visuoperception/mb_vp_spoon" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_visuoperception/mb_vp_spoon:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+    </group>
+    <group appearance="field-list" ref="/data/mbt_g_naming">
+      <label ref="jr:itext('/data/mbt_g_naming:label')"/>
+      <input ref="/data/mbt_g_naming/mb_naming_inst">
+        <label ref="jr:itext('/data/mbt_g_naming/mb_naming_inst:label')"/>
+      </input>
+      <select1 ref="/data/mbt_g_naming/mb_naming_zebra" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_naming/mb_naming_zebra:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_naming/mb_naming_peacock" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_naming/mb_naming_peacock:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_naming/mb_naming_tiger" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_naming/mb_naming_tiger:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/mbt_g_naming/mb_naming_butterfly" appearance="horizontal-compact">
+        <label ref="jr:itext('/data/mbt_g_naming/mb_naming_butterfly:label')"/>
+        <itemset nodeset="instance('yesno')/root/item">
+          <value ref="name"/>
+          <label ref="jr:itext(itextId)"/>
+        </itemset>
+      </select1>
+    </group>
+    <group appearance="field-list" ref="/data/mbt_g_attention">
+      <label ref="jr:itext('/data/mbt_g_attention:label')"/>
+      <input ref="/data/mbt_g_attention/mb_attention_white_inst">
+        <label ref="jr:itext('/data/mbt_g_attention/mb_attention_white_inst:label')"/>
+      </input>
+      <input ref="/data/mbt_g_attention/mb_attention_white_errors">
+        <label ref="jr:itext('/data/mbt_g_attention/mb_attention_white_errors:label')"/>
+      </input>
+      <input ref="/data/mbt_g_attention/mb_attention_black_inst">
+        <label ref="jr:itext('/data/mbt_g_attention/mb_attention_black_inst:label')"/>
+      </input>
+      <input ref="/data/mbt_g_attention/mb_attention_black_errors">
+        <label ref="jr:itext('/data/mbt_g_attention/mb_attention_black_errors:label')"/>
+      </input>
+      <input ref="/data/mbt_g_attention/mb_end_time">
+        <label ref="jr:itext('/data/mbt_g_attention/mb_end_time:label')"/>
+      </input>
+      <input ref="/data/mbt_g_attention/mb_total_time_min">
+        <label ref="jr:itext('/data/mbt_g_attention/mb_total_time_min:label')"/>
+      </input>
+      <input ref="/data/mbt_g_attention/mb_total_time_sec">
+        <label ref="jr:itext('/data/mbt_g_attention/mb_total_time_sec:label')"/>
       </input>
     </group>
     <input ref="/data/m8_top_header">
