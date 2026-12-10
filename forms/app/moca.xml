@@ -516,7 +516,8 @@
             <value>EXECUTIVE FUNCTION</value>
           </text>
           <text id="/data/mb_g_executive/mb_trail_making_inst:label">
-            <value>Please draw a line alternating between a square with a number and a square with dots in increasing order. Begin here [1] and draw a line to [1 dot], then [2], then [2 dots], and so on. End here [6 dots]. 1 point if completed on first attempt without any errors or self-corrections.</value>
+            <value>Please draw a line alternating between a square with a number and a square with dots in increasing order. Begin here [1] and draw a line to [1 dot], then [2], then [2 dots], and so on. End here [6 dots]. 1 point if completed on first attempt without any errors or self-corrections.
+(ఇచ్చిన బొమ్మలో ఉన్న సంఖ్యలు మరియు చుక్కలను పరిశీలించి, చూపించిన విధానాన్ని అనుసరించండి.)</value>
             <value form="image">jr://images/trail_making.png</value>
           </text>
           <text id="/data/mb_g_executive/mb_trail_making:label">
