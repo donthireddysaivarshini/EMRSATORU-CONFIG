@@ -215,6 +215,8 @@ def make_instances():
         xml.append('        </root>\\n      </instance>')
 
     add_list("yes_no_recall", [("unable_to_recall", "Unable to recall / Unable to answer")])
+    add_list("patient_source_list", [("nims", "NIMS"), ("organization", "Organization"), ("other", "Other")])
+    add_list("yes_no_list", [("yes", "Yes"), ("no", "No")])
     add_list("gender_list", GENDERS)
     add_list("marital_status_list", [
         ("married", "Married"),
@@ -313,6 +315,8 @@ def generate_create_form():
             <referral_complaint/>
             <referral_complaint_other/>
             <notes/>
+            <patient_source/>
+            <has_op_record/>
             <op_record_front/>
             <op_record_back/>
           </participant>
@@ -396,8 +400,10 @@ def generate_create_form():
       <bind nodeset="/data/participant/referral_complaint_other" type="string" relevant="selected(/data/participant/referral_complaint, 'other')" required="selected(/data/participant/referral_complaint, 'other')"/>
 
       <bind nodeset="/data/participant/notes" type="string"/>
-      <bind nodeset="/data/participant/op_record_front" type="binary" required="true()"/>
-      <bind nodeset="/data/participant/op_record_back" type="binary" required="true()"/>
+      <bind nodeset="/data/participant/patient_source" type="string" required="true()"/>
+      <bind nodeset="/data/participant/has_op_record" type="string" relevant="/data/participant/patient_source = 'other'" required="/data/participant/patient_source = 'other'"/>
+      <bind nodeset="/data/participant/op_record_front" type="binary" relevant="/data/participant/patient_source = 'nims' or (/data/participant/patient_source = 'other' and /data/participant/has_op_record = 'yes')" required="/data/participant/patient_source = 'nims' or (/data/participant/patient_source = 'other' and /data/participant/has_op_record = 'yes')"/>
+      <bind nodeset="/data/participant/op_record_back" type="binary" relevant="/data/participant/patient_source = 'nims' or (/data/participant/patient_source = 'other' and /data/participant/has_op_record = 'yes')" required="/data/participant/patient_source = 'nims' or (/data/participant/patient_source = 'other' and /data/participant/has_op_record = 'yes')"/>
 
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
     </model>
@@ -668,7 +674,21 @@ def generate_create_form():
         <label>Notes (Optional)</label>
       </input>
 
-      <!-- 22. Outpatient Record Uploads -->
+      <!-- 22. Patient Source & Outpatient Record Uploads -->
+      <select1 ref="/data/participant/patient_source" appearance="minimal">
+        <label>Patient from</label>
+        <itemset nodeset="instance('patient_source_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/participant/has_op_record" appearance="horizontal-compact">
+        <label>Do you have an outpatient record?</label>
+        <itemset nodeset="instance('yes_no_list')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
       <upload ref="/data/participant/op_record_front" mediatype="image/*" orx:max-pixels="1024">
         <label>Outpatient Record - Front side (photo/scan)</label>
         <hint>Upload a clear photo of the front page of the outpatient record. Accepts JPG, JPEG, PNG.</hint>
@@ -740,6 +760,8 @@ def generate_edit_form():
             <referral_complaint/>
             <referral_complaint_other/>
             <notes/>
+            <patient_source/>
+            <has_op_record/>
             <op_record_front/>
             <op_record_back/>
           </participant>
